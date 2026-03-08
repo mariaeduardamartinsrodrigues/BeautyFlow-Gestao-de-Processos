@@ -1,23 +1,28 @@
 cff-version: 1.0.1
-message: Sistema para planejamento de viagens
-title: Mochileiros
+message: Please cite this software using these metadata.
+title: BeautyFlow
 authors:
-  - family-names: Ortega Acerbi
-    given-names: Ariel
-  - family-names: Gontijo de Castro
-    given-names: Isabela 
-  - family-names: Ferreira Amorim 
-    given-names: Pedro Henrique
-  - family-names: Rodrigues Silva de Oliveira
-    given-names: Thiago    
+  - family-names: Lima
+    given-names: Alan Severiano Dias de
+  - family-names: Silva
+    given-names: Gabriel Santos da
+  - family-names: Matos
+    given-names: Gabriel Vitor Samuel Costa de
+  - family-names: Barbosa
+    given-names: Giulia Lavinia
+  - family-names: Rodrigues
+    given-names: Maria Eduarda Martins
   - name-suffix: Professor
     affiliation: PUC Minas
-    family-names: Nunes Bezerra
-    given-names: Sinaide
+    family-names: Márcia Gomes Amaral
+    given-names: Cléia
 keywords:
-  - viagens
-  - mochileiros
-  - gastos
+  - sistema de agendamento
+  - gestão de salão de beleza
+  - controle financeiro
+  - gestão de clientes
+  - agendamento de serviços
+  - sistema web
 repository-code: https://github.com/ICEI-PUCMinas-PSG-SI-TI/PSG-SI-2025-1-P5-TIAS-6428101-mochileiros
 license: CC-BY-4.0
 version: 1.0.0
