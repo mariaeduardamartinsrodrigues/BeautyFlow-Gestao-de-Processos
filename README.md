@@ -1,23 +1,24 @@
-# TÍTULO DO PROJETO
+# BeautyFlow
 
-`CURSO`
+`Sistemas de Informação`
 
-`DISCIPLINA`
+`Trabalho Interdisciplinar: Aplicações para Processos de Negócios`
 
-`SEMESTRE`
+`3 Semestre`
 
 Descrever resumidamente, em um ou dois parágrafos, o projeto que está sendo desenvolvido.
 
 ## Integrantes
 
-* Nome completo do aluno 1
-* Nome completo do aluno 2
-* Nome completo do aluno 3
-* Nome completo do aluno 4
+* Alan Severiano Dias de Lima
+* Gabriel Santos da Silva
+* Gabriel Vitor Samuel Costa de Matos
+* Giulia Lavinia Barbosa
+* Maria Eduarda Martins Rodrigues
 
 ## Orientador
 
-* Nome completo do professor 1
+* Cléia Márcia Gomes Amaral
 
 ## Instruções de utilização
 
