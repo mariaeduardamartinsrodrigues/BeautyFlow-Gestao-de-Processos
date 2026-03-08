@@ -22,7 +22,7 @@
 
 ### Persona 3 — **Patrícia, o a Gestora do Negócio**
 - **Idade:** 42 anos
-- **Profissão: Proprietária de pequeno salão de beleza
+- **Profissão:** Proprietária de pequeno salão de beleza
 - **Objetivos:** Acompanhar o funcionamento do salão, controlar o faturamento e identificar quais serviços são mais procurados pelas clientes.
 - **Dores:** Falta de organização nas informações financeiras e dificuldade para analisar o desempenho do salão ao longo do tempo.
 - **Comportamento:** Procura registrar receitas e despesas manualmente e revisar anotações no final do dia para entender quanto o salão faturou.
