@@ -6,7 +6,9 @@
 
 `3 Semestre`
 
-Descrever resumidamente, em um ou dois parágrafos, o projeto que está sendo desenvolvido.
+O projeto consiste no desenvolvimento do BeautyFlow, um sistema de gestão para salões de manicure e pedicure. A ideia é substituir controles feitos em papel, como agenda, registro de atendimentos e anotações financeiras, que muitas vezes geram erros e dificultam a organização do salão.
+
+Com o sistema, será possível cadastrar clientes, agendar serviços, registrar atendimentos e controlar o financeiro em um único lugar. Além disso, o BeautyFlow permitirá consultar o histórico de serviços, registrar avaliações dos clientes e gerar relatórios, ajudando o proprietário a organizar melhor o negócio e acompanhar os resultados.
 
 ## Integrantes
 
