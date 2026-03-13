@@ -4,29 +4,13 @@
 
 ## Personas
 
-### Persona 1 — **Carla, a Proprietária do Salão**
+### Persona 1 — **Carla, a Proprietária, Gestora e Profissional do Salão**
 - **Idade:** 38 anos
-- **Profissão:** Manicure, pedicure e proprietária de salão
+- **Profissão:** Manicure, pedicure, proprietária e gestora do salão.
 - **Objetivos:** Organizar melhor os atendimentos do salão, registrar clientes e controlar os valores recebidos diariamente.
-- **Dores:** Atualmente utiliza agenda de papel e anotações em caderno, o que dificulta acompanhar o histórico das clientes e controlar os pagamentos realizados.
-- **Comportamento:** Agenda atendimentos por mensagens no celular e redes sociais. Muitas vezes precisa procurar informações antigas em anotações espalhadas.
+- **Dores:** Atualmente utiliza agenda de papel e anotações em cadernos, o que dificulta acompanhar o histórico das clientes, controlar pagamentos e analisar os resultados do negócio.
+- **Comportamento:** Agenda atendimentos principalmente por WhatsApp e redes sociais. Como é responsável por todas as atividades do salão, precisa organizar horários, registrar serviços e controlar o financeiro do salão.
 - **Tecnologias:** Utiliza principalmente smartphone para comunicação com clientes e redes sociais, e eventualmente computador para tarefas simples.
-
-### Persona 2 — **Mariana, a Profissional Autônoma**
-- **Idade:** 27 anos
-- **Profissão:** Manicure autônoma
-- **Objetivos:** Organizar sua agenda de atendimentos e manter um histórico de clientes e serviços realizados.
-- **Dores:** Tem dificuldade em lembrar detalhes de atendimentos anteriores e controlar quanto ganhou no final do dia.
-- **Comportamento:** Marca atendimentos por WhatsApp e faz anotações rápidas no celular ou em cadernos. Muitas vezes esquece de registrar algum atendimento ou pagamento.
-- **Tecnologias:** Usa smartphone o tempo todo para comunicação com clientes, redes sociais e organização básica de compromissos.
-
-### Persona 3 — **Patrícia, o a Gestora do Negócio**
-- **Idade:** 42 anos
-- **Profissão:** Proprietária de pequeno salão de beleza
-- **Objetivos:** Acompanhar o funcionamento do salão, controlar o faturamento e identificar quais serviços são mais procurados pelas clientes.
-- **Dores:** Falta de organização nas informações financeiras e dificuldade para analisar o desempenho do salão ao longo do tempo.
-- **Comportamento:** Procura registrar receitas e despesas manualmente e revisar anotações no final do dia para entender quanto o salão faturou.
-- **Tecnologias:** Utiliza computador e celular para atividades administrativas simples e comunicação com clientes.
 
 ---
 
