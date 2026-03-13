@@ -19,8 +19,8 @@
 |EU COMO... `PERSONA`| QUERO/PRECISO ... `FUNCIONALIDADE` |PARA ... `MOTIVO/VALOR`|
 |--------------------|------------------------------------|------------------------|
 |Carla, proprietária do salão| Cadastrar e gerenciar clientes | Manter um histórico organizado de atendimentos |
-|profissional autônoma| Registrar e visualizar agendamentos | Organizar meus horários de atendimento |
-| gestora do salão| Visualizar relatórios financeiros | Acompanhar o desempenho do negócio |
+|Carla, profissional autônoma| Registrar e visualizar agendamentos | Organizar meus horários de atendimento |
+|Carla, gestora do salão| Visualizar relatórios financeiros | Acompanhar o desempenho do negócio |
 
 ---
 
