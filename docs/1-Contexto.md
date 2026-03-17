@@ -7,11 +7,11 @@ Mesmo diante do crescimento do setor de beleza no Brasil, evidenciado por dados 
 
 # Objetivos
 
-## Objetivo Geral:
+### Objetivo Geral:
 
 Desenvolver o sistema BeautyFlow, uma plataforma de gestão interna e externa para salões de manicure e pedicure, com a finalidade de organizar e otimizar os processos administrativos do estabelecimento.
 
-## Objetivos Específicos:
+### Objetivos Específicos:
 
 - Permitir o cadastro e gerenciamento de clientes
 - Controlar os agendamentos de serviços
