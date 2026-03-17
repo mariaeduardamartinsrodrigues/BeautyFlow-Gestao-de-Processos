@@ -4,7 +4,7 @@
 
 ## Personas
 
-### Persona 1 — **Carla, a Proprietária, Gestora e Profissional do Salão**
+### Persona 1 — **Carla, a Proprietária, Gestora do Salão**
 - **Idade:** 38 anos
 - **Profissão:** Manicure, pedicure, proprietária e gestora do salão.
 - **Objetivos:** Organizar melhor os atendimentos, registrar clientes e controlar o financeiro do salão.
