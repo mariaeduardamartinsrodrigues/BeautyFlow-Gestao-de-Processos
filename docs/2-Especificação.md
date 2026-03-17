@@ -20,7 +20,7 @@
 - **Comportamento:** Agenda atendimentos principalmente por WhatsApp e redes sociais. Como é responsável por todas as atividades do salão, precisa organizar horários, registrar serviços e controlar o financeiro do salão.
 - **Tecnologias:** Utiliza smartphone durante o trabalho.
 
-- ### Persona 3 — **Ana, a Cliente do Salão**
+### Persona 3 — **Ana, a Cliente do Salão**
 - **Idade:** 32 anos
 - **Profissão:** Assistente administrativa
 - **Objetivos:** Agendar serviços com facilidade e rapidez, além de ter um atendimento organizado.
