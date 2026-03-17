@@ -4,7 +4,7 @@
 
 `Trabalho Interdisciplinar: Aplicações para Processos de Negócios`
 
-`3 Semestre`
+`Semestre: 1/2026`
 
 O projeto consiste no desenvolvimento do BeautyFlow, um sistema de gestão para salões de manicure e pedicure. A ideia é substituir controles feitos em papel, como agenda, registro de atendimentos e anotações financeiras, que muitas vezes geram erros e dificultam a organização do salão.
 
