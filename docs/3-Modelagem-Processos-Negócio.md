@@ -170,10 +170,10 @@ Entre as principais oportunidades de melhoria, destacam-se a centralização das
 
 ### 3.3. Modelagem dos processos
 
-[PROCESSO 1 - Cadastro de Cliente](./processos/processo-1-cadastro-de-clientes.md "Detalhamento do Processo 1.")
+[PROCESSO 1 - Cadastro de Cliente](docs/processos/processo-1-Cadatro-de-Clientes.md "Detalhamento do Processo 1.")
 
-[PROCESSO 2 - Agendamento de Atendimento](./processos/processo-2-agendamento-de-atendimento.md "Detalhamento do Processo 2.")
+[PROCESSO 2 - Agendamento de Atendimento](docs/processos/processo-2-Agendamento-de-Atendimento.md "Detalhamento do Processo 2.")
 
-[PROCESSO 3 - Registro de Atendimento](./processos/processo-3-registro-de-atendimento.md "Detalhamento do Processo 3.")
+[PROCESSO 3 - Registro de Atendimento](docs/processos/processo-3-Registro-de-Atendimento.md "Detalhamento do Processo 3.")
 
-[PROCESSO 4 - Controle Financeiro](./processos/processo-4-controle-financeiro.md "Detalhamento do Processo 4.")
+[PROCESSO 4 - Controle Financeiro](docs/processos/processo-4-Controle-Financeiro.md "Detalhamento do Processo 4.")
