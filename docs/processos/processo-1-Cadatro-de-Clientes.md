@@ -1,141 +1,101 @@
-### 3.3.1 Processo 1 – Gestão do Salão (TO BE)
+## 3.3.1 Processo 1 – Cadastro de Clientes (TO BE)
 
-Descrição do Processo?
+### Descrição do Processo:
 
-O processo TO BE representa a integração dos fluxos de agendamento, atendimento e controle financeiro, utilizando o sistema BeautyFlow. A proposta visa automatizar atividades, reduzir erros operacionais e centralizar informações, garantindo maior eficiência e confiabilidade na gestão do salão.
+O processo de cadastro de clientes representa o ponto de entrada do sistema BeautyFlow. A proposta visa centralizar e padronizar o registro das informações das clientes, substituindo anotações manuais por um cadastro digital estruturado, que servirá de base para todos os demais processos do sistema.
 
+### Oportunidades de melhoria:
 
-Oportunidades de melhoria:
+- Centralização e padronização dos dados das clientes
+- Eliminação de registros manuais e informais
+- Facilidade de consulta e atualização das informações
+- Criação automática de histórico por cliente
+- Base de dados organizada para apoiar os demais processos do sistema
+  
 
--Integração dos processos operacionais em uma única plataforma
--Redução de erros manuais no registro de informações
--Automatização do agendamento e confirmação de atendimentos
--Atualização da agenda em tempo real
--Criação de histórico de atendimentos por cliente
--Automatização do controle financeiro
--Geração automática de relatórios
--Apoio à tomada de decisão
+<img width="1129" height="746" alt="Captura de tela 2026-04-16 124923" src="https://github.com/user-attachments/assets/60da3b2b-a3dd-422d-862e-1c7cbc7ae205" />
 
-<img width="1536" height="1024" alt="307de2dd-393e-471e-8869-ee50e75e08a0" src="https://github.com/user-attachments/assets/6f94f82b-9fe2-4354-aed0-a5a5b2c7bdb2" />
-
-
-#### Detalhamento das atividades
-
-Atividade 1: Solicitar agendamento
-| Campo            | Tipo           | Restrições        | Valor default |
-| ---------------- | -------------- | ----------------- | ------------- |
-| Nome do cliente  | Caixa de texto | obrigatório       | —             |
-| Telefone         | Caixa de texto | formato válido    | —             |
-| Serviço desejado | Seleção única  | lista de serviços | —             |
-| Data desejada    | Data           | futura            | —             |
-
-| Comando   | Destino                     | Tipo    |
-| --------- | --------------------------- | ------- |
-| Continuar | Exibir horários disponíveis | default |
-| Cancelar  | Fim do processo             | cancel  |
+---
 
 
-
-Atividade 2: Exibir horários disponíveis
-| Campo                | Tipo          | Restrições             | Valor default |
-| -------------------- | ------------- | ---------------------- | ------------- |
-| Horários disponíveis | Seleção única | apenas horários livres | —             |
-
-| Comando    | Destino               | Tipo    |
-| ---------- | --------------------- | ------- |
-| Selecionar | Selecionar horário    | default |
-| Voltar     | Solicitar agendamento | cancel  |
+### Detalhamento das atividades:
 
 
-Atividade 3: Selecionar horário
-| Campo   | Tipo          | Restrições  | Valor default |
-| ------- | ------------- | ----------- | ------------- |
-| Horário | Seleção única | obrigatório | —             |
+#### Atividade 1: Acessar o sistema
 
-| Comando   | Destino                   | Tipo    |
-| --------- | ------------------------- | ------- |
-| Confirmar | Verificar disponibilidade | default |
+| Campo            | Tipo           | Restrições                        | Valor default |
+| ---------------- | -------------- | --------------------------------- | ------------- |
+| E-mail           | Caixa de texto | obrigatório, formato válido       | —             |
+| Senha            | Caixa de texto | obrigatório, mínimo 6 caracteres  | —             |
 
 
-Atividade 4: Verificar disponibilidade (Gateway)
-Se disponível → Registrar agendamento
-Se não disponível → Retornar para seleção
+| Comando     | Destino                           | Tipo    |
+| ----------- | --------------------------------- | ------- |
+| Entrar      | Verificar perfil do usuário       | default |
+| Cadastre-se | Preencher formulário de cadastro  | default |
 
+---
 
-Atividade 5: Registrar agendamento
-| Campo     | Tipo           | Restrições  | Valor default |
-| --------- | -------------- | ----------- | ------------- |
-| Cliente   | Caixa de texto | obrigatório | —             |
-| Serviço   | Caixa de texto | obrigatório | —             |
-| Data/Hora | Data e Hora    | obrigatório | —             |
+#### Atividade 2: Verificar perfil do usuário (Gateway)
 
-| Comando | Destino                       | Tipo    |
-| ------- | ----------------------------- | ------- |
-| Salvar  | Enviar confirmação automática | default |
+Se cliente nova → Exibir formulário de cadastro de cliente
 
+Se cliente já cadastrada → Informar que já possui cadastro e redirecionar para a tela inicial
 
+Se profissional → Exibir painel administrativo com opção de cadastrar cliente
 
-Atividade 6: Enviar confirmação automática
-| Campo         | Tipo          | Restrições  | Valor default |
-| ------------- | ------------- | ----------- | ------------- |
-| Mensagem      | Área de texto | automático  | padrão        |
-| Meio de envio | Seleção única | obrigatório | WhatsApp      |
+---
 
-| Comando   | Destino              | Tipo    |
-| --------- | -------------------- | ------- |
-| Finalizar | Realizar atendimento | default |
+### Atividade 3: Preencher formulário de cadastro
 
+| Campo               | Tipo           | Restrições                  | Valor default |
+| --------------------| -------------  | --------------------------- | ------------- |
+| Nome Completo       | Caixa de texto | obrigatório                 | —             |
+| Telefone            | Caixa de texto | obrigatório, formato válido | —             |
+| E-mail              | Caixa de texto | obrigatório, formato válido | —             |
+| Data de nascimento  | Data           | obrigatório                 | —             |
+| Observações         | Área de texto  | opcional                    | —             |
 
-Atividade 7: Realizar atendimento
-| Campo   | Tipo           | Restrições  | Valor default |
-| ------- | -------------- | ----------- | ------------- |
-| Cliente | Caixa de texto | obrigatório | —             |
-| Serviço | Caixa de texto | obrigatório | —             |
-
-| Comando  | Destino                     | Tipo    |
-| -------- | --------------------------- | ------- |
-| Concluir | Registrar serviço realizado | default |
-
-
-Atividade 8: Registrar serviço realizado
-| Campo             | Tipo           | Restrições  | Valor default |
-| ----------------- | -------------- | ----------- | ------------- |
-| Serviço realizado | Caixa de texto | obrigatório | —             |
-| Valor             | Número         | > 0         | —             |
-
-| Comando | Destino                        | Tipo    |
-| ------- | ------------------------------ | ------- |
-| Salvar  | Associar valor automaticamente | default |
-
-
-Atividade 9: Associar valor automaticamente
-| Campo | Tipo   | Restrições | Valor default |
-| ----- | ------ | ---------- | ------------- |
-| Valor | Número | automático | calculado     |
-
-| Comando   | Destino               | Tipo    |
-| --------- | --------------------- | ------- |
-| Continuar | Atualizar faturamento | default |
-
-
-Atividade 10: Atualizar faturamento
-| Campo        | Tipo   | Restrições | Valor default |
-| ------------ | ------ | ---------- | ------------- |
-| Total diário | Número | automático | acumulado     |
-
-| Comando | Destino          | Tipo    |
-| ------- | ---------------- | ------- |
-| Gerar   | Gerar relatórios | default |
-
-
-Atividade 11: Gerar relatórios
-| Campo          | Tipo          | Restrições  | Valor default |
-| -------------- | ------------- | ----------- | ------------- |
-| Tipo relatório | Seleção única | obrigatório | diário        |
 
 | Comando   | Destino         | Tipo    |
-| --------- | --------------- | ------- |
-| Finalizar | Fim do processo | default |
+| --------- | ----------------| ------- |
+| Salvar    | Validar dados   | default |
+| Cancelar  | Fim do processo | cancel  |
+
+---
+
+### Atividade 4: Validar dados (Gateway)
+
+Se dados válidos → Salvar cadastro
+
+Se dados inválidos → Retornar para preenchimento do formulário com mensagem de erro
+
+---
+
+### Atividade 5: Salvar cadastro
+
+| Campo              | Tipo     | Restrições  | Valor default |
+| ------------------ | -------- | ----------- | ------------- |
+| Dados do cliente   | —        | automático  | preenchido    |
+
+| Comando    | Destino                        | Tipo    |
+| -----------| -----------------------------  | ------- |
+| Confirmar  | Exibir confirmação de cadastro | default |
+
+---
+
+### Atividade 6: Exibir confirmação de cadastro
+
+| Campo               | Tipo           | Restrições  | Valor default                     |
+| ------------------- | -------------- | ----------- | --------------------------------- |
+| Mensagem de sucesso | Área de texto  | automático  | "Cadastro realizado com sucesso!" |
+| Nome do cliente     | Caixa de texto | automático  | preenchido                        |
+
+| Comando          | Destino                  | Tipo    |
+| ---------------- | ------------------------ | ------- |
+| Agendar serviço  | Solicitar agendamento    | default |
+| Voltar ao início | Tela inicial do sistema  | cancel  |
+
 
 
 
