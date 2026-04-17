@@ -34,6 +34,9 @@ O processo de cadastro de clientes representa o ponto de entrada do sistema Beau
 | Entrar      | Verificar perfil do usuário       | default |
 | Cadastre-se | Preencher formulário de cadastro  | default |
 
+
+<img width="400" height="500" alt="wireframe-tela1-login" src="https://github.com/user-attachments/assets/59bb00b3-a076-447f-834b-a2fdd11e4522" />
+
 ---
 
 #### Atividade 2: Verificar perfil do usuário (Gateway)
@@ -61,6 +64,9 @@ Se profissional → Exibir painel administrativo com opção de cadastrar client
 | --------- | ----------------| ------- |
 | Salvar    | Validar dados   | default |
 | Cancelar  | Fim do processo | cancel  |
+
+
+<img width="400" height="677" alt="wireframe-tela2-formulario" src="https://github.com/user-attachments/assets/39d3ffdf-0432-4529-aa67-9989514b3db9" />
 
 ---
 
@@ -97,5 +103,6 @@ Se dados inválidos → Retornar para preenchimento do formulário com mensagem 
 | Voltar ao início | Tela inicial do sistema  | cancel  |
 
 
+<img width="400" height="528" alt="wireframe-tela3-confirmacao" src="https://github.com/user-attachments/assets/d528ce78-342f-41f0-9f72-d564e46df76c" />
 
 
