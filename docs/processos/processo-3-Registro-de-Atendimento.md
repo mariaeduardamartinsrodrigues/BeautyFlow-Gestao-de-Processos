@@ -19,7 +19,7 @@ Dessa forma, o processo proposto elimina a descentralização das informações,
 
 ### Wireframes (versão atualizada)
 
-<img width="1536" height="1024" alt="Wireframe 24 de abr  de 2026, 10_54_52" src="https://github.com/user-attachments/assets/c5479d54-1007-41a7-9c7f-fde0e13ae76c" />
+<img width="1536" height="1024" alt="Wireframes 24 de abr  de 2026, 11_14_22" src="https://github.com/user-attachments/assets/f83b82c0-fc8d-4eb5-a47e-ce721bdbd76f" />
 
 # Detalhamento das Atividades 
 
