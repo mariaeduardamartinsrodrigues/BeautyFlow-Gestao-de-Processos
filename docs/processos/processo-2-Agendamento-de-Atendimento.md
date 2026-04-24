@@ -1,67 +1,88 @@
-### 3.3.2 Processo 2 – NOME DO PROCESSO
+### 3.3.2 Processo 2 – Agendamento de Atendimento
 
-_Apresente aqui o nome e as oportunidades de melhoria para o processo 2. 
-Em seguida, apresente o modelo do processo 2, descrito no padrão BPMN._
+### Descrição do Processo:
+O processo de Agendamento de Atendimento tem como objetivo permitir que clientes realizem o agendamento de serviços de forma estruturada, digital e integrada por meio do sistema BeautyFlow.
 
-![Exemplo de um Modelo BPMN do PROCESSO 2](../images/process.png "Modelo BPMN do Processo 2.")
+O processo inicia quando o cliente acessa o sistema para solicitar um agendamento. Para dar continuidade, é necessário que o cliente esteja autenticado; caso não possua cadastro, ele é redirecionado para o processo de Cadastro de Clientes. Após a autenticação, o cliente informa os dados necessários para o agendamento, como o serviço desejado e a data.
+
+Em seguida, o sistema apresenta os horários disponíveis, permitindo que o cliente selecione a melhor opção. Alternativamente, o agendamento também pode ser realizado com o auxílio de um atendente, que recebe a solicitação por canais externos (como telefone ou WhatsApp) e insere as informações no sistema.
+
+Após a seleção do horário, o atendente realiza a verificação da disponibilidade. Caso o horário esteja indisponível, o cliente deverá selecionar uma nova opção. Caso esteja disponível, o agendamento é registrado no sistema.
+
+Por fim, o sistema atualiza automaticamente a agenda e envia uma confirmação do agendamento ao cliente, garantindo organização, confiabilidade das informações e melhor experiência no atendimento.
+
+### Oportunidades de melhoria:
+- Automatização do processo de agendamento por meio de plataforma digital integrada
+- Redução de conflitos de horários com validação automática de disponibilidade
+- Centralização das solicitações de agendamento em um único sistema
+- Integração com o cadastro de clientes, evitando retrabalho e duplicidade de dados
+- Possibilidade de agendamento por múltiplos canais (sistema, telefone, WhatsApp)
+- Atualização da agenda em tempo real, garantindo maior confiabilidade das informações
+- Envio automático de confirmação de agendamento ao cliente
+- Padronização das informações registradas no processo de agendamento
+- Redução de erros operacionais causados por controles manuais
+- Melhoria na experiência do cliente com maior agilidade no atendimento
+- Apoio à organização da agenda dos profissionais
+- Base de dados estruturada para futuras análises e tomada de decisão
+
+
+<img width="1693" height="929" alt="image" src="https://github.com/user-attachments/assets/dc2abd05-ed53-4518-adb1-544f2759c366" />
+
 
 
 #### Detalhamento das atividades
 
-_Descreva aqui cada uma das propriedades das atividades do processo 2. 
-Devem estar relacionadas com o modelo de processo apresentado anteriormente._
-
-_Os tipos de dados a serem utilizados são:_
-
-_* **Área de texto** - campo texto de múltiplas linhas_
-
-_* **Caixa de texto** - campo texto de uma linha_
-
-_* **Número** - campo numérico_
-
-_* **Data** - campo do tipo data (dd-mm-aaaa)_
-
-_* **Hora** - campo do tipo hora (hh:mm:ss)_
-
-_* **Data e Hora** - campo do tipo data e hora (dd-mm-aaaa, hh:mm:ss)_
-
-_* **Imagem** - campo contendo uma imagem_
-
-_* **Seleção única** - campo com várias opções de valores que são mutuamente exclusivas (tradicional radio button ou combobox)_
-
-_* **Seleção múltipla** - campo com várias opções que podem ser selecionadas mutuamente (tradicional checkbox ou listbox)_
-
-_* **Arquivo** - campo de upload de documento_
-
-_* **Link** - campo que armazena uma URL_
-
-_* **Tabela** - campo formado por uma matriz de valores_
-
-**Nome da atividade 1**
-
-| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
-| ---             | ---              | ---            | ---               |
-| [Nome do campo] | [tipo de dados]  |                |                   |
-| ***Exemplo:***  |                  |                |                   |
-| login           | Caixa de Texto   | formato de e-mail |                |
-| senha           | Caixa de Texto   | mínimo de 8 caracteres |           |
-
-| **Comandos**         |  **Destino**                   | **Tipo** |
-| ---                  | ---                            | ---               |
-| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
-| ***Exemplo:***       |                                |                   |
-| entrar               | Fim do Processo 1              | default           |
-| cadastrar            | Início do proceso de cadastro  |                   |
+#### Atividade 1: Acessar o sistema (Login)
 
 
-**Nome da atividade 2**
+| **Campo** | **Tipo**         | **Restrições**                  | **Valor default** |
+|-----------|------------------|--------------------------------|-------------------|
+| E-mail    | Caixa de texto   | obrigatório, formato válido    | —                 |
+| Senha     | Caixa de texto   | obrigatório, mínimo 6 caracteres | —               |
 
-| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
-| ---             | ---              | ---            | ---               |
-| [Nome do campo] | [tipo de dados]  |                |                   |
-|                 |                  |                |                   |
+| **Comando**   | **Destino**                           | **Tipo** |
+|---------------|----------------------------------------|----------|
+| Entrar        | Verificar cadastro do cliente          | default  |
+| Cadastre-se   | Processo 1 – Cadastro de Clientes      | default  |
 
-| **Comandos**         |  **Destino**                   | **Tipo**          |
-| ---                  | ---                            | ---               |
-| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
-|                      |                                |                   |
+<img src="https://github.com/user-attachments/assets/4e71f428-0ece-4aa0-b67b-6fe73027eebb" width="500">
+
+
+
+
+
+#### Atividade 2: Verificar cadastro do cliente (Gateway)
+
+Regras:
+- Se cliente não cadastrado → Processo 1 – Cadastro de Clientes
+- Se cliente cadastrado → Informar dados do agendamento
+
+
+
+#### Atividade 3: Informar dados do agendamento
+
+| **Campo**            | **Tipo**          | **Restrições**     | **Valor default** |
+|---------------------|------------------|-------------------|-------------------|
+| Serviço             | Seleção única    | obrigatório       | —                 |
+| Profissional        | Seleção única    | opcional          | —                 |
+| Data desejada       | Data             | data futura       | —                 |
+
+| **Comando**   | **Destino**                         | **Tipo** |
+|---------------|------------------------------------|----------|
+| Continuar     | Selecionar canal de agendamento    | default  |
+| Cancelar      | Tela inicial do sistema            | cancel   |
+
+
+
+#### Atividade 4: Selecionar canal de agendamento
+
+| **Campo** | **Tipo**        | **Restrições** | **Valor default** |
+|-----------|----------------|---------------|-------------------|
+| Canal     | Seleção única  | obrigatório   | Sistema           |
+
+| **Comando**   | **Destino**                          | **Tipo** |
+|---------------|--------------------------------------|----------|
+| Continuar     | Fluxo de agendamento escolhido       | default  |
+
+
+<img width="968" height="1625" alt="image" src="https://github.com/user-attachments/assets/d9b377d0-ea77-4e84-9d29-0526b64c7bf8" />
