@@ -18,6 +18,7 @@ Dessa forma, o processo proposto elimina a descentralização das informações,
 <img width="1750" height="734" alt="BPMN 24 de abr  de 2026, 10_44_07" src="https://github.com/user-attachments/assets/56bf48e3-3614-4368-83f7-f2522f9e4f40" />
 
 ### Wireframes (versão atualizada)
-<img width="1536" height="1024" alt="Wireframe Image 24 de abr  de 2026, 10_20_21" src="https://github.com/user-attachments/assets/e6120442-cc6b-4a11-8a5b-54e68ab9b4cd" />
+
+<img width="1536" height="1024" alt="Wireframe 24 de abr  de 2026, 10_54_52" src="https://github.com/user-attachments/assets/c5479d54-1007-41a7-9c7f-fde0e13ae76c" />
 
 
