@@ -14,3 +14,6 @@ Em seguida, a profissional pode, opcionalmente, adicionar observações relevant
 Com a confirmação, o sistema armazena o atendimento de forma centralizada, vinculando-o ao histórico da cliente e permitindo consultas futuras de maneira rápida e organizada. Simultaneamente, o valor do serviço é automaticamente integrado ao módulo financeiro, contribuindo para a atualização do faturamento do salão em tempo real.
 
 Dessa forma, o processo proposto elimina a descentralização das informações, garante a padronização dos registros, estabelece o vínculo entre cliente e serviço e possibilita a criação de um histórico estruturado, contribuindo para um melhor controle das atividades e para a tomada de decisões gerenciais.
+
+<img width="1750" height="899" alt="ChatGPT Image 24 de abr  de 2026, 10_44_07" src="https://github.com/user-attachments/assets/d72a33be-3b67-4c91-b133-bed11d07c0f5" />
+
