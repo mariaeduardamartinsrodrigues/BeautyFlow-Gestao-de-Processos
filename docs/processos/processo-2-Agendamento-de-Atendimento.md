@@ -85,4 +85,6 @@ Regras:
 | Continuar     | Fluxo de agendamento escolhido       | default  |
 
 
-<img width="968" height="1625" alt="image" src="https://github.com/user-attachments/assets/d9b377d0-ea77-4e84-9d29-0526b64c7bf8" />
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/e9344f9c-968c-4430-8f89-ef3fe79e6f43" />
+
+
