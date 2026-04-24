@@ -1,4 +1,5 @@
-###  Descrição do Processo 
+###  3.3.3 Processo 3 - Registro de Atendimento
+### Descrição do Processo 
 
 O processo de registro de atendimento tem como objetivo garantir o armazenamento estruturado, padronizado e centralizado das informações referentes aos serviços realizados no salão, assegurando o vínculo direto entre a cliente atendida, o serviço prestado e o valor correspondente, além de alimentar automaticamente o controle financeiro do sistema.
 
