@@ -45,10 +45,6 @@ Por fim, o sistema atualiza automaticamente a agenda e envia uma confirmação d
 | Entrar        | Verificar cadastro do cliente          | default  |
 | Cadastre-se   | Processo 1 – Cadastro de Clientes      | default  |
 
-<img src="https://github.com/user-attachments/assets/4e71f428-0ece-4aa0-b67b-6fe73027eebb" width="500">
-
-
-
 
 
 #### Atividade 2: Verificar cadastro do cliente (Gateway)
@@ -84,6 +80,86 @@ Regras:
 |---------------|--------------------------------------|----------|
 | Continuar     | Fluxo de agendamento escolhido       | default  |
 
+
+
+#### Atividade 5: Exibir horários disponíveis
+
+| **Campo**               | **Tipo**          | **Restrições**        | **Valor default** |
+|------------------------|------------------|----------------------|-------------------|
+| Lista de horários      | Seleção única    | apenas disponíveis   | —                 |
+
+| **Comando**   | **Destino**             | **Tipo** |
+|---------------|--------------------------|----------|
+| Selecionar    | Selecionar horário       | default  |
+| Voltar        | Informar dados           | cancel   |
+
+
+
+#### Atividade 6: Selecionar horário
+
+| **Campo**      | **Tipo**          | **Restrições** | **Valor default** |
+|----------------|------------------|---------------|-------------------|
+| Horário        | Seleção única    | obrigatório   | —                 |
+
+| **Comando**   | **Destino**                       | **Tipo** |
+|---------------|----------------------------------|----------|
+| Confirmar     | Verificar disponibilidade        | default  |
+| Voltar        | Exibir horários                  | cancel   |
+
+
+
+#### Atividade 7: Verificar disponibilidade (Gateway)
+
+Sem campos
+
+Regras:
+- Se não disponível → Informar indisponibilidade
+- Se disponível → Registrar agendamento
+
+
+
+#### Atividade 8: Informar indisponibilidade
+
+| **Campo**         | **Tipo**          | **Restrições** | **Valor default** |
+|------------------|------------------|---------------|-------------------|
+| Mensagem         | Área de texto    | automático    | Horário indisponível |
+| Sugestões        | Seleção múltipla | opcional      | —                 |
+
+| **Comando**   | **Destino**               | **Tipo** |
+|---------------|----------------------------|----------|
+| Selecionar novo horário | Selecionar horário | default  |
+
+
+
+#### Atividade 9: Registrar agendamento
+
+| **Campo**       | **Tipo**        | **Restrições** | **Valor default** |
+|----------------|----------------|---------------|-------------------|
+| Cliente        | Caixa de texto | automático    | preenchido        |
+| Serviço        | Caixa de texto | obrigatório   | —                 |
+| Data/Hora      | Data e Hora    | obrigatório   | —                 |
+
+| **Comando**   | **Destino**                  | **Tipo** |
+|---------------|------------------------------|----------|
+| Confirmar     | Atualizar agenda             | default  |
+
+
+
+#### Atividade 10: Atualizar agenda
+Sistema (sem interação)
+
+
+
+#### Atividade 11: Enviar confirmação automática
+
+| **Campo**        | **Tipo**          | **Restrições** | **Valor default** |
+|-----------------|------------------|---------------|-------------------|
+| Mensagem        | Área de texto    | automático    | padrão            |
+| Canal           | Seleção única    | obrigatório   | WhatsApp          |
+
+| **Comando**   | **Destino**          | **Tipo** |
+|---------------|----------------------|----------|
+| Finalizar     | Fim do processo      | default  |
 
 <img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/e9344f9c-968c-4430-8f89-ef3fe79e6f43" />
 
