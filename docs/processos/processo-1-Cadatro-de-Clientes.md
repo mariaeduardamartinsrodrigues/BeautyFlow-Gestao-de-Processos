@@ -39,17 +39,7 @@ O processo de cadastro de clientes representa o ponto de entrada do sistema Beau
 
 ---
 
-#### Atividade 2: Verificar perfil do usuário (Gateway)
-
-Se cliente nova → Exibir formulário de cadastro de cliente
-
-Se cliente já cadastrada → Informar que já possui cadastro e redirecionar para a tela inicial
-
-Se profissional → Exibir painel administrativo com opção de cadastrar cliente
-
----
-
-### Atividade 3: Preencher formulário de cadastro
+### Atividade 2: Preencher formulário de cadastro
 
 | Campo               | Tipo           | Restrições                  | Valor default |
 | --------------------| -------------  | --------------------------- | ------------- |
@@ -70,27 +60,7 @@ Se profissional → Exibir painel administrativo com opção de cadastrar client
 
 ---
 
-### Atividade 4: Validar dados (Gateway)
-
-Se dados válidos → Salvar cadastro
-
-Se dados inválidos → Retornar para preenchimento do formulário com mensagem de erro
-
----
-
-### Atividade 5: Salvar cadastro
-
-| Campo              | Tipo     | Restrições  | Valor default |
-| ------------------ | -------- | ----------- | ------------- |
-| Dados do cliente   | —        | automático  | preenchido    |
-
-| Comando    | Destino                        | Tipo    |
-| -----------| -----------------------------  | ------- |
-| Confirmar  | Exibir confirmação de cadastro | default |
-
----
-
-### Atividade 6: Exibir confirmação de cadastro
+### Atividade 3: Exibir confirmação de cadastro
 
 | Campo               | Tipo           | Restrições  | Valor default                     |
 | ------------------- | -------------- | ----------- | --------------------------------- |
