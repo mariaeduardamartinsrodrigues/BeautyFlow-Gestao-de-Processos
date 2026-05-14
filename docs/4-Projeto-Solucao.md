@@ -20,6 +20,8 @@ A comunicação entre as camadas ocorrerá através de requisições HTTP, nas q
  **Exemplo do diagrama de Arquitetura**:
  
  ![Exemplo de Arquitetura](./images/arquitetura-exemplo.png)
+ <img width="1564" height="1006" alt="image" src="https://github.com/user-attachments/assets/3bf5a1b1-8c29-47fa-ab44-4fcdce37b27b" />
+
  
 O diagrama apresentado demonstra a estrutura da solução proposta para o sistema BeautyFlow. O usuário acessa a aplicação através da interface web desenvolvida em HTML, CSS e JavaScript. As ações realizadas pelo usuário são enviadas ao back-end por meio de requisições HTTP.
 
