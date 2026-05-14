@@ -19,7 +19,6 @@ A comunicação entre as camadas ocorrerá através de requisições HTTP, nas q
 
  **Exemplo do diagrama de Arquitetura**:
  
- ![Exemplo de Arquitetura](./images/arquitetura-exemplo.png)
  <img width="1564" height="1006" alt="image" src="https://github.com/user-attachments/assets/3bf5a1b1-8c29-47fa-ab44-4fcdce37b27b" />
 
  
