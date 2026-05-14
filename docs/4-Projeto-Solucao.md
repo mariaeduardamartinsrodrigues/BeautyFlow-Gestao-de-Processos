@@ -5,14 +5,28 @@
 ## 4.1. Arquitetura da solução
 
 
-......  COLOQUE AQUI O SEU TEXTO E O DIAGRAMA DE ARQUITETURA .......
+A arquitetura da solução do sistema BeautyFlow foi projetada seguindo o modelo de aplicação web em camadas, separando as responsabilidades entre interface do usuário, regras de negócio e armazenamento de dados.
 
- Inclua um diagrama da solução e descreva os módulos e as tecnologias
- que fazem parte da solução. Discorra sobre o diagrama.
- 
+O sistema contará com um front-end desenvolvido utilizando HTML, CSS e JavaScript, responsável pela interação entre o usuário e a plataforma, permitindo acesso às funcionalidades de cadastro, login, agendamento e gerenciamento dos serviços.
+
+O back-end será desenvolvido utilizando Java com o framework Spring Boot, responsável pelo processamento das regras de negócio, autenticação dos usuários, integração com o banco de dados e gerenciamento das informações do sistema.
+
+Para o armazenamento dos dados será utilizado o SGBD MySQL, responsável por armazenar informações como usuários, agendamentos, serviços, profissionais e pagamentos.
+
+O versionamento do projeto será realizado através do GitHub, permitindo o gerenciamento colaborativo do desenvolvimento da aplicação. A solução poderá ser disponibilizada futuramente em ambiente web através de serviços de deploy e hospedagem.
+
+A comunicação entre as camadas ocorrerá através de requisições HTTP, nas quais o front-end enviará solicitações ao back-end, que processará as informações e realizará operações no banco de dados antes de retornar uma resposta ao usuário.
+
  **Exemplo do diagrama de Arquitetura**:
  
  ![Exemplo de Arquitetura](./images/arquitetura-exemplo.png)
+ 
+O diagrama apresentado demonstra a estrutura da solução proposta para o sistema BeautyFlow. O usuário acessa a aplicação através da interface web desenvolvida em HTML, CSS e JavaScript. As ações realizadas pelo usuário são enviadas ao back-end por meio de requisições HTTP.
+
+O back-end, desenvolvido em Java Spring Boot, é responsável por validar os dados, executar as regras de negócio e realizar operações de cadastro, consulta, edição e exclusão das informações do sistema.
+
+Após o processamento das solicitações, o sistema se comunica com o banco de dados MySQL, responsável pelo armazenamento persistente das informações da aplicação. Em seguida, a resposta é retornada ao front-end e exibida ao usuário.
+
  
 
 ### 4.2. Protótipos de telas
