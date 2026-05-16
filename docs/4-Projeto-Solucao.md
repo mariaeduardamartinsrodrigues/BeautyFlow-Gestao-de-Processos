@@ -77,6 +77,9 @@ _Apresente o modelo de dados por meio de um modelo relacional que contemple todo
 
 O Modelo ER representa através de um diagrama como as entidades (coisas, objetos) se relacionam entre si na aplicação interativa.]
 
+<img width="1161" height="658" alt="Captura de tela 2026-05-16 000654" src="https://github.com/user-attachments/assets/f45768c1-c156-4159-ba2a-00c4550253a7" />
+
+
 As referências abaixo irão auxiliá-lo na geração do artefato “Modelo ER”.
 
 > - [Como fazer um diagrama entidade relacionamento | Lucidchart](https://www.lucidchart.com/pages/pt/como-fazer-um-diagrama-entidade-relacionamento)
@@ -95,13 +98,7 @@ As referências abaixo irão auxiliá-lo na geração do artefato “Esquema Rel
 
 #### 4.3.3 Modelo Físico
 
-Insira aqui o script de criação das tabelas do banco de dados.
-
-Veja um exemplo:
-
 <code>
-
-# 4.3.3 Modelo Físico – BeautyFlow
 
 ```sql
 CREATE DATABASE beautyflow;
