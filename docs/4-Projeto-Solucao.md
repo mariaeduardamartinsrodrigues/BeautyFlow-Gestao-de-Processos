@@ -101,44 +101,186 @@ Veja um exemplo:
 
 <code>
 
- -- Criação da tabela Médico
-CREATE TABLE Medico (
-    MedCodigo INTEGER PRIMARY KEY,
-    MedNome VARCHAR(100)
+# 4.3.3 Modelo Físico – BeautyFlow
+
+```sql
+CREATE DATABASE beautyflow;
+USE beautyflow;
+
+-- TABELA DE USUÁRIOS / PROFISSIONAIS
+CREATE TABLE usuario (
+    id_usuario INT PRIMARY KEY AUTO_INCREMENT,
+    nome VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    senha VARCHAR(255) NOT NULL,
+    telefone VARCHAR(20),
+    perfil ENUM('ADMIN', 'PROFISSIONAL', 'ATENDENTE') DEFAULT 'PROFISSIONAL',
+    data_cadastro TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
-
--- Criação da tabela Paciente
-CREATE TABLE Paciente (
-    PacCodigo INTEGER PRIMARY KEY,
-    PacNome VARCHAR(100)
+-- TABELA DE CLIENTES
+CREATE TABLE cliente (
+    id_cliente INT PRIMARY KEY AUTO_INCREMENT,
+    nome_completo VARCHAR(150) NOT NULL,
+    telefone VARCHAR(20) NOT NULL,
+    email VARCHAR(100),
+    cpf VARCHAR(14),
+    data_nascimento DATE,
+    observacoes TEXT,
+    data_cadastro TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Criação da tabela Consulta
-CREATE TABLE Consulta (
-    ConCodigo INTEGER PRIMARY KEY,
-    MedCodigo INTEGER,
-    PacCodigo INTEGER,
-    Data DATE,
-    FOREIGN KEY (MedCodigo) REFERENCES Medico(MedCodigo),
-    FOREIGN KEY (PacCodigo) REFERENCES Paciente(PacCodigo)
+-- TABELA DE CATEGORIAS DE SERVIÇOS
+CREATE TABLE categoria_servico (
+    id_categoria INT PRIMARY KEY AUTO_INCREMENT,
+    nome_categoria VARCHAR(100) NOT NULL,
+    descricao TEXT
 );
 
--- Criação da tabela Medicamento
-CREATE TABLE Medicamento (
-    MdcCodigo INTEGER PRIMARY KEY,
-    MdcNome VARCHAR(100)
+-- TABELA DE SERVIÇOS
+CREATE TABLE servico (
+    id_servico INT PRIMARY KEY AUTO_INCREMENT,
+    nome_servico VARCHAR(100) NOT NULL,
+    descricao TEXT,
+    valor DECIMAL(10,2) NOT NULL,
+    duracao_minutos INT,
+    id_categoria INT,
+
+    CONSTRAINT fk_servico_categoria
+        FOREIGN KEY (id_categoria)
+        REFERENCES categoria_servico(id_categoria)
 );
 
--- Criação da tabela Prescricao
-CREATE TABLE Prescricao (
-    ConCodigo INTEGER,
-    MdcCodigo INTEGER,
-    Posologia VARCHAR(200),
-    PRIMARY KEY (ConCodigo, MdcCodigo),
-    FOREIGN KEY (ConCodigo) REFERENCES Consulta(ConCodigo),
-    FOREIGN KEY (MdcCodigo) REFERENCES Medicamento(MdcCodigo)
+-- TABELA DE AGENDAMENTOS
+CREATE TABLE agendamento (
+    id_agendamento INT PRIMARY KEY AUTO_INCREMENT,
+    id_cliente INT NOT NULL,
+    id_servico INT NOT NULL,
+    id_profissional INT,
+    data_agendamento DATE NOT NULL,
+    horario TIME NOT NULL,
+    canal_agendamento ENUM('SISTEMA', 'WHATSAPP', 'TELEFONE', 'PRESENCIAL') DEFAULT 'SISTEMA',
+    status_agendamento ENUM('PENDENTE', 'CONFIRMADO', 'CANCELADO', 'FINALIZADO') DEFAULT 'PENDENTE',
+    observacoes TEXT,
+    data_criacao TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_agendamento_cliente
+        FOREIGN KEY (id_cliente)
+        REFERENCES cliente(id_cliente),
+
+    CONSTRAINT fk_agendamento_servico
+        FOREIGN KEY (id_servico)
+        REFERENCES servico(id_servico),
+
+    CONSTRAINT fk_agendamento_profissional
+        FOREIGN KEY (id_profissional)
+        REFERENCES usuario(id_usuario)
 );
+
+-- TABELA DE ATENDIMENTOS
+CREATE TABLE atendimento (
+    id_atendimento INT PRIMARY KEY AUTO_INCREMENT,
+    id_cliente INT NOT NULL,
+    id_servico INT NOT NULL,
+    id_profissional INT NOT NULL,
+    id_agendamento INT,
+    valor_servico DECIMAL(10,2) NOT NULL,
+    desconto DECIMAL(10,2) DEFAULT 0,
+    valor_final DECIMAL(10,2) NOT NULL,
+    forma_pagamento ENUM('DINHEIRO', 'PIX', 'CARTAO_CREDITO', 'CARTAO_DEBITO') NOT NULL,
+    observacoes TEXT,
+    data_atendimento TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_atendimento_cliente
+        FOREIGN KEY (id_cliente)
+        REFERENCES cliente(id_cliente),
+
+    CONSTRAINT fk_atendimento_servico
+        FOREIGN KEY (id_servico)
+        REFERENCES servico(id_servico),
+
+    CONSTRAINT fk_atendimento_profissional
+        FOREIGN KEY (id_profissional)
+        REFERENCES usuario(id_usuario),
+
+    CONSTRAINT fk_atendimento_agendamento
+        FOREIGN KEY (id_agendamento)
+        REFERENCES agendamento(id_agendamento)
+);
+
+-- TABELA FINANCEIRA
+CREATE TABLE financeiro (
+    id_lancamento INT PRIMARY KEY AUTO_INCREMENT,
+    id_atendimento INT,
+    descricao VARCHAR(255) NOT NULL,
+    categoria VARCHAR(100) NOT NULL,
+    forma_pagamento ENUM('DINHEIRO', 'PIX', 'CARTAO_CREDITO', 'CARTAO_DEBITO') NOT NULL,
+    valor DECIMAL(10,2) NOT NULL,
+    data_lancamento TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    tipo_lancamento ENUM('RECEITA', 'DESPESA') DEFAULT 'RECEITA',
+    observacoes TEXT,
+
+    CONSTRAINT fk_financeiro_atendimento
+        FOREIGN KEY (id_atendimento)
+        REFERENCES atendimento(id_atendimento)
+);
+
+-- TABELA DE CONFIRMAÇÕES DE AGENDAMENTO
+CREATE TABLE confirmacao_agendamento (
+    id_confirmacao INT PRIMARY KEY AUTO_INCREMENT,
+    id_agendamento INT NOT NULL,
+    canal_envio ENUM('WHATSAPP', 'EMAIL', 'SMS') DEFAULT 'WHATSAPP',
+    mensagem TEXT,
+    data_envio TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    status_envio ENUM('ENVIADO', 'PENDENTE', 'ERRO') DEFAULT 'ENVIADO',
+
+    CONSTRAINT fk_confirmacao_agendamento
+        FOREIGN KEY (id_agendamento)
+        REFERENCES agendamento(id_agendamento)
+);
+
+-- INSERÇÃO DE DADOS DE EXEMPLO
+
+INSERT INTO categoria_servico (nome_categoria, descricao)
+VALUES
+('Unhas', 'Serviços de manicure e pedicure'),
+('Cabelo', 'Serviços capilares'),
+('Estética', 'Serviços estéticos');
+
+INSERT INTO servico (nome_servico, descricao, valor, duracao_minutos, id_categoria)
+VALUES
+('Manicure', 'Serviço de manicure completa', 45.00, 60, 1),
+('Pedicure', 'Serviço de pedicure completa', 55.00, 70, 1),
+('Escova', 'Escova simples', 70.00, 90, 2);
+
+INSERT INTO usuario (nome, email, senha, telefone, perfil)
+VALUES
+('Maria Profissional', 'maria@beautyflow.com', '123456', '(31)99999-9999', 'PROFISSIONAL');
+
+INSERT INTO cliente (nome_completo, telefone, email)
+VALUES
+('Ana Clara', '(31)98888-8888', 'ana@email.com');
+
+```
+
+## Explicação do Modelo Físico
+
+O modelo físico do sistema BeautyFlow foi desenvolvido utilizando o SGBD MySQL e contempla todas as entidades necessárias para o funcionamento da aplicação.
+
+A tabela `cliente` armazena os dados cadastrais das clientes do salão. A tabela `usuario` representa as profissionais e usuários do sistema.
+
+Os serviços disponíveis são cadastrados na tabela `servico`, que possui relacionamento com a tabela `categoria_servico`, permitindo organizar os serviços por categorias.
+
+A tabela `agendamento` controla os horários marcados pelas clientes, vinculando cliente, serviço e profissional responsável.
+
+A tabela `atendimento` registra os serviços efetivamente realizados, armazenando informações financeiras, forma de pagamento e observações.
+
+O módulo financeiro é representado pela tabela `financeiro`, responsável pelo controle automatizado das receitas geradas pelos atendimentos.
+
+Por fim, a tabela `confirmacao_agendamento` permite registrar o envio de confirmações automáticas aos clientes.
+
+Todas as tabelas utilizam chaves primárias e estrangeiras para garantir a integridade e o relacionamento adequado entre os dados do sistema.
+
 
 </code>
 
