@@ -239,28 +239,6 @@ CREATE TABLE confirmacao_agendamento (
         REFERENCES agendamento(id_agendamento)
 );
 
--- INSERÇÃO DE DADOS DE EXEMPLO
-
-INSERT INTO categoria_servico (nome_categoria, descricao)
-VALUES
-('Unhas', 'Serviços de manicure e pedicure'),
-('Cabelo', 'Serviços capilares'),
-('Estética', 'Serviços estéticos');
-
-INSERT INTO servico (nome_servico, descricao, valor, duracao_minutos, id_categoria)
-VALUES
-('Manicure', 'Serviço de manicure completa', 45.00, 60, 1),
-('Pedicure', 'Serviço de pedicure completa', 55.00, 70, 1),
-('Escova', 'Escova simples', 70.00, 90, 2);
-
-INSERT INTO usuario (nome, email, senha, telefone, perfil)
-VALUES
-('Maria Profissional', 'maria@beautyflow.com', '123456', '(31)99999-9999', 'PROFISSIONAL');
-
-INSERT INTO cliente (nome_completo, telefone, email)
-VALUES
-('Ana Clara', '(31)98888-8888', 'ana@email.com');
-
 ```
 
 ## Explicação do Modelo Físico
