@@ -67,9 +67,6 @@ As referências abaixo irão auxiliá-lo na geração do artefato “Modelo ER�
 > - [Como fazer um diagrama entidade relacionamento | Lucidchart](https://www.lucidchart.com/pages/pt/como-fazer-um-diagrama-entidade-relacionamento)
 >
 
-<img width="1536" height="1024" alt="2478c06f-e324-4fe4-bafe-d1a023470c50" src="https://github.com/user-attachments/assets/36cbde68-c8f5-4dfb-90e2-45125493c817" />
-
-
 ### 4.3. Modelo de dados
 
 O desenvolvimento da solução proposta requer a existência de bases de dados que permitam efetuar os cadastros de dados e controles associados aos processos identificados, assim como recuperações.
@@ -80,7 +77,7 @@ _Apresente o modelo de dados por meio de um modelo relacional que contemple todo
 
 O Modelo ER representa através de um diagrama como as entidades (coisas, objetos) se relacionam entre si na aplicação interativa.]
 
-<img width="1161" height="658" alt="Captura de tela 2026-05-16 000654" src="https://github.com/user-attachments/assets/f45768c1-c156-4159-ba2a-00c4550253a7" />
+<img width="1536" height="1024" alt="2478c06f-e324-4fe4-bafe-d1a023470c50" src="https://github.com/user-attachments/assets/36cbde68-c8f5-4dfb-90e2-45125493c817" />
 
 
 As referências abaixo irão auxiliá-lo na geração do artefato “Modelo ER”.
