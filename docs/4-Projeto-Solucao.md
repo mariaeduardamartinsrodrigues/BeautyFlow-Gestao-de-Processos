@@ -35,7 +35,6 @@ Após o processamento das solicitações, o sistema se comunica com o banco de d
 Visão geral da interação do usuário pelas telas do sistema e protótipo interativo das telas com as funcionalidades que fazem parte do sistema (wireframes).
 Apresente as principais interfaces da plataforma. Discuta como ela foi elaborada de forma a atender os requisitos funcionais, não funcionais e histórias de usuário abordados nas <a href="02-Especificação do Projeto.md"> Especificação do Projeto</a>.
 A partir das atividades de usuário identificadas na seção anterior, elabore o protótipo de tela de cada uma delas.
-![Exemplo de Wireframe](images/wireframe-example.png)
 
 <img width="400" height="500" alt="image" src="https://github.com/user-attachments/assets/3ffbdb9f-dee0-48a0-b58a-1cbfb3f39391" />
 <img width="400" height="677" alt="image" src="https://github.com/user-attachments/assets/25469cc7-6b35-43ca-a425-820f2e408bc9" />
@@ -43,24 +42,6 @@ A partir das atividades de usuário identificadas na seção anterior, elabore o
 <img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/5efe4e9c-c0e7-4d27-a12d-7cd54f9fd5f3" />
 <img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/a6254c62-9af9-4333-b7ea-79474d329e11" />
 <img width="1738" height="905" alt="image" src="https://github.com/user-attachments/assets/419cba34-697a-440d-8d02-c920bdde15ea" />
-
-
-
-
-
-
-
-São protótipos usados em design de interface para sugerir a estrutura de um site web e seu relacionamentos entre suas páginas. Um wireframe web é uma ilustração semelhante do layout de elementos fundamentais na interface.
- 
-> **Links Úteis**:
-> - [Protótipos vs Wireframes](https://www.nngroup.com/videos/prototypes-vs-wireframes-ux-projects/)
-> - [Ferramentas de Wireframes](https://rockcontent.com/blog/wireframes/)
-> - [MarvelApp](https://marvelapp.com/developers/documentation/tutorials/)
-> - [Figma](https://www.figma.com/)
-> - [Adobe XD](https://www.adobe.com/br/products/xd.html#scroll)
-> - [Axure](https://www.axure.com/edu) (Licença Educacional)
-> - [InvisionApp](https://www.invisionapp.com/) (Licença Educacional)
-
 
 ## Diagrama de Classes
 
@@ -74,11 +55,6 @@ As referências abaixo irão auxiliá-lo na geração do artefato “Diagrama de
 ## Modelo ER
 
 O Modelo ER representa através de um diagrama como as entidades (coisas, objetos) se relacionam entre si na aplicação interativa.]
-
-As referências abaixo irão auxiliá-lo na geração do artefato “Modelo ER”.
-
-> - [Como fazer um diagrama entidade relacionamento | Lucidchart](https://www.lucidchart.com/pages/pt/como-fazer-um-diagrama-entidade-relacionamento)
->
 
 ### 4.3. Modelo de dados
 
@@ -274,12 +250,9 @@ Este script deverá ser incluído em um arquivo .sql na pasta src\bd.
 
 
 
-
 ### 4.4. Tecnologias
 
-_Descreva qual(is) tecnologias você vai usar para resolver o seu problema, ou seja, implementar a sua solução. Liste todas as tecnologias envolvidas, linguagens a serem utilizadas, serviços web, frameworks, bibliotecas, IDEs de desenvolvimento, e ferramentas._
-
-Apresente também uma figura explicando como as tecnologias estão relacionadas ou como uma interação do usuário com o sistema vai ser conduzida, por onde ela passa até retornar uma resposta ao usuário.
+A arquitetura do sistema BeautyFlow é composta por três camadas principais: front-end, back-end e banco de dados. O usuário acessa o sistema através da interface web desenvolvida em HTML, CSS e JavaScript. As requisições realizadas pelo usuário são processadas pelo back-end desenvolvido em Java Spring Boot, responsável pelas regras de negócio e integração com o banco de dados MySQL. Após o processamento das informações, os dados retornam ao usuário através da interface do sistema, permitindo o gerenciamento eficiente dos serviços oferecidos pelo salão de beleza.
 
 
 | **Dimensão**   | **Tecnologia**  |
