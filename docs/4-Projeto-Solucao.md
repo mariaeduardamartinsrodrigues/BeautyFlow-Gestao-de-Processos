@@ -37,6 +37,19 @@ Apresente as principais interfaces da plataforma. Discuta como ela foi elaborada
 A partir das atividades de usuário identificadas na seção anterior, elabore o protótipo de tela de cada uma delas.
 ![Exemplo de Wireframe](images/wireframe-example.png)
 
+<img width="400" height="500" alt="image" src="https://github.com/user-attachments/assets/3ffbdb9f-dee0-48a0-b58a-1cbfb3f39391" />
+<img width="400" height="677" alt="image" src="https://github.com/user-attachments/assets/25469cc7-6b35-43ca-a425-820f2e408bc9" />
+<img width="400" height="528" alt="image" src="https://github.com/user-attachments/assets/a0f97d25-97ad-4290-bf30-f83423d77983" />
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/5efe4e9c-c0e7-4d27-a12d-7cd54f9fd5f3" />
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/a6254c62-9af9-4333-b7ea-79474d329e11" />
+<img width="1738" height="905" alt="image" src="https://github.com/user-attachments/assets/419cba34-697a-440d-8d02-c920bdde15ea" />
+
+
+
+
+
+
+
 São protótipos usados em design de interface para sugerir a estrutura de um site web e seu relacionamentos entre suas páginas. Um wireframe web é uma ilustração semelhante do layout de elementos fundamentais na interface.
  
 > **Links Úteis**:
