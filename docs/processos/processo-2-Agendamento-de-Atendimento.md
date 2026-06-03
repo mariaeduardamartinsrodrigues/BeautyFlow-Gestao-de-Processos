@@ -33,6 +33,7 @@ Por fim, o sistema atualiza automaticamente a agenda e envia uma confirmação d
 #### Detalhamento das atividades
 
 #### Atividade 1: Acessar o sistema (Login)
+📌 Tipo: Usuário 👤
 
 
 | **Campo** | **Tipo**         | **Restrições**                  | **Valor default** |
@@ -50,12 +51,13 @@ Por fim, o sistema atualiza automaticamente a agenda e envia uma confirmação d
 #### Atividade 2: Verificar cadastro do cliente (Gateway)
 
 Regras:
-- Se cliente não cadastrado → Processo 1 – Cadastro de Clientes
-- Se cliente cadastrado → Informar dados do agendamento
+- Se cliente não cadastrado → Processo 1 – Cadastro de Clientes - Cliente 👤, que realiza o agendamento pelo sistema
+- Se cliente cadastrado → Informar dados do agendamento - Atendente 👩‍💼, que registra a solicitação recebida por canais externos
 
 
 
 #### Atividade 3: Informar dados do agendamento
+📌 Tipo: Usuário 👤 / 👩‍💼
 
 | **Campo**            | **Tipo**          | **Restrições**     | **Valor default** |
 |---------------------|------------------|-------------------|-------------------|
@@ -71,6 +73,7 @@ Regras:
 
 
 #### Atividade 4: Selecionar canal de agendamento
+📌 Tipo: Usuário 👤 / 👩‍💼
 
 | **Campo** | **Tipo**        | **Restrições** | **Valor default** |
 |-----------|----------------|---------------|-------------------|
@@ -78,7 +81,7 @@ Regras:
 
 | **Comando**   | **Destino**                          | **Tipo** |
 |---------------|--------------------------------------|----------|
-| Continuar     | Fluxo de agendamento escolhido       | default  |
+| Continuar     | Exibir horários disponíveis      | default  |
 
 
 
