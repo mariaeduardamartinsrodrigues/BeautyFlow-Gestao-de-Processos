@@ -48,7 +48,8 @@ Por fim, o sistema atualiza automaticamente a agenda e envia uma confirmação d
 
 
 
-#### Atividade 2: Verificar cadastro do cliente (Gateway)
+#### Atividade 2: Verificar cadastro do cliente 
+📌 Tipo: Sistema ⚙️(Gateway)
 
 Regras:
 - Se cliente não cadastrado → Processo 1 – Cadastro de Clientes - Cliente 👤, que realiza o agendamento pelo sistema
@@ -57,7 +58,7 @@ Regras:
 
 
 #### Atividade 3: Informar dados do agendamento
-📌 Tipo: Usuário 👤 / 👩‍💼
+📌 Tipo: Usuário 👤 
 
 | **Campo**            | **Tipo**          | **Restrições**     | **Valor default** |
 |---------------------|------------------|-------------------|-------------------|
@@ -73,7 +74,7 @@ Regras:
 
 
 #### Atividade 4: Selecionar canal de agendamento
-📌 Tipo: Usuário 👤 / 👩‍💼
+📌 Tipo: Usuário 👤 
 
 | **Campo** | **Tipo**        | **Restrições** | **Valor default** |
 |-----------|----------------|---------------|-------------------|
@@ -86,6 +87,7 @@ Regras:
 
 
 #### Atividade 5: Exibir horários disponíveis
+📌 Tipo: Sistema ⚙️
 
 | **Campo**               | **Tipo**          | **Restrições**        | **Valor default** |
 |------------------------|------------------|----------------------|-------------------|
@@ -111,7 +113,8 @@ Regras:
 
 
 
-#### Atividade 7: Verificar disponibilidade (Gateway)
+#### Atividade 7: Verificar disponibilidade 
+📌 Tipo: Sistema ⚙️(Gateway)
 
 Sem campos
 
@@ -122,6 +125,7 @@ Regras:
 
 
 #### Atividade 8: Informar indisponibilidade
+📌 Tipo: Sistema ⚙️
 
 | **Campo**         | **Tipo**          | **Restrições** | **Valor default** |
 |------------------|------------------|---------------|-------------------|
@@ -135,6 +139,8 @@ Regras:
 
 
 #### Atividade 9: Registrar agendamento
+Atividade 4: Selecionar canal de agendament
+📌 Tipo: Usuário 👤 
 
 | **Campo**       | **Tipo**        | **Restrições** | **Valor default** |
 |----------------|----------------|---------------|-------------------|
@@ -149,11 +155,12 @@ Regras:
 
 
 #### Atividade 10: Atualizar agenda
-Sistema (sem interação)
+📌 Tipo: Sistema ⚙️
 
 
 
 #### Atividade 11: Enviar confirmação automática
+📌 Tipo: Sistema ⚙️
 
 | **Campo**        | **Tipo**          | **Restrições** | **Valor default** |
 |-----------------|------------------|---------------|-------------------|
@@ -162,7 +169,7 @@ Sistema (sem interação)
 
 | **Comando**   | **Destino**          | **Tipo** |
 |---------------|----------------------|----------|
-| Finalizar     | Fim do processo      | default  |
+| Finalizar     | Cliente (fim do processo)     | default  |
 
 <img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/e9344f9c-968c-4430-8f89-ef3fe79e6f43" />
 
