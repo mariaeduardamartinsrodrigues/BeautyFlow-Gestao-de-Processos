@@ -22,6 +22,7 @@ O processo de cadastro de clientes representa o ponto de entrada do sistema Beau
 
 
 #### Atividade 1: Acessar o sistema
+📌 Tipo de atividade: Tarefa de usuário 👤
 
 | Campo            | Tipo           | Restrições                        | Valor default |
 | ---------------- | -------------- | --------------------------------- | ------------- |
@@ -40,6 +41,7 @@ O processo de cadastro de clientes representa o ponto de entrada do sistema Beau
 ---
 
 ### Atividade 2: Preencher formulário de cadastro
+📌 Tipo de atividade: Tarefa de usuário 👤
 
 | Campo               | Tipo           | Restrições                  | Valor default |
 | --------------------| -------------  | --------------------------- | ------------- |
@@ -61,6 +63,7 @@ O processo de cadastro de clientes representa o ponto de entrada do sistema Beau
 ---
 
 ### Atividade 3: Exibir confirmação de cadastro
+📌 Tipo de atividade: Sistema ⚙️
 
 | Campo               | Tipo           | Restrições  | Valor default                     |
 | ------------------- | -------------- | ----------- | --------------------------------- |
