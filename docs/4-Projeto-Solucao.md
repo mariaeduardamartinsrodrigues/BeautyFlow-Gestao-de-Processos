@@ -56,6 +56,7 @@ As referências abaixo irão auxiliá-lo na geração do artefato “Diagrama de
 
 O Modelo ER representa através de um diagrama como as entidades (coisas, objetos) se relacionam entre si na aplicação interativa.]
 
+
 ### 4.3. Modelo de dados
 
 O desenvolvimento da solução proposta requer a existência de bases de dados que permitam efetuar os cadastros de dados e controles associados aos processos identificados, assim como recuperações.
@@ -78,6 +79,7 @@ As referências abaixo irão auxiliá-lo na geração do artefato “Modelo ER�
 O Esquema Relacional corresponde à representação dos dados em tabelas juntamente com as restrições de integridade e chave primária.
  
 <img width="1601" height="728" alt="Captura de tela 2026-05-22 114620" src="https://github.com/user-attachments/assets/d13596ef-8044-4c42-8309-6222e2d96206" />
+<img width="835" height="837" alt="image" src="https://github.com/user-attachments/assets/6df93aa4-187b-4fea-9c48-173fe2e92792" />
 
 
 ---
