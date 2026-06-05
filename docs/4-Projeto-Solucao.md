@@ -52,7 +52,8 @@ As referências abaixo irão auxiliá-lo na geração do artefato “Diagrama de
 > - [Diagramas de Classes - Documentação da IBM](https://www.ibm.com/docs/pt-br/rational-soft-arch/9.6.1?topic=diagrams-class)
 > - [O que é um diagrama de classe UML? | Lucidchart](https://www.lucidchart.com/pages/pt/o-que-e-diagrama-de-classe-uml)
 
-<img width="648" height="617" alt="image" src="https://github.com/user-attachments/assets/96504431-a782-49d9-b76e-d8746c472d3b" />
+<img width="1144" height="733" alt="image" src="https://github.com/user-attachments/assets/c3e06f3c-9867-48f1-b059-c82069a42b67" />
+
 
 
 ## Modelo ER
