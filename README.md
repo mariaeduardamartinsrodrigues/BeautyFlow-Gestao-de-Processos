@@ -37,6 +37,7 @@ Assim que a primeira versão do sistema estiver disponível, deverá complementa
 <li><a href="docs/6-Interface-Sistema.md"> Interface do Sistema</a></li>
 <li><a href="docs/7-Conclusão.md"> Conclusão</a></li>
 <li><a href="docs/8-Referências.md"> Referências</a></li>
+<li><a href="docs/9-Indicadores-Relatorios.md"> Indicadores de Desempenho e Relatórios</a></li>
 </ol>
 
 # Código
