@@ -158,24 +158,6 @@ CREATE TABLE confirmacao_agendamento (
 );
 
 
--- ---------------------------------------------------------------------
--- AVALIACAO  (RF-007 - avaliacao do cliente sobre o atendimento)
--- ---------------------------------------------------------------------
-CREATE TABLE avaliacao (
-    id_avaliacao INT PRIMARY KEY AUTO_INCREMENT,
-    id_atendimento INT NOT NULL,
-    nota TINYINT NOT NULL,
-    comentario TEXT,
-    data_avaliacao TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-
-    CONSTRAINT fk_avaliacao_atendimento
-        FOREIGN KEY (id_atendimento)
-        REFERENCES atendimento(id_atendimento),
-    CONSTRAINT uq_avaliacao_atendimento UNIQUE (id_atendimento),
-    CONSTRAINT chk_avaliacao_nota CHECK (nota BETWEEN 1 AND 5)
-);
-
-
 -- =====================================================================
 -- INSERÇÃO DE REGISTROS (CARGA DE DADOS - SPRINT 6)
 -- =====================================================================
@@ -286,17 +268,6 @@ INSERT INTO confirmacao_agendamento (id_agendamento, canal_envio, mensagem, stat
 (9,  'WHATSAPP', 'Olá Isabela! Confirmamos seu horário em 03/06 às 16:00.',                   'ENVIADO'),
 (11, 'WHATSAPP', 'Olá Ana! Confirmamos seu horário de Pedicure com Spa em 10/06 às 10:00.',   'PENDENTE');
 
--- ---------------------------------------------------------------------
--- 9) AVALIAÇÕES  (RF-007 - 6 registros)
--- ---------------------------------------------------------------------
-INSERT INTO avaliacao (id_atendimento, nota, comentario) VALUES
-(1, 5, 'Adorei o atendimento, super caprichosa!'),
-(2, 4, 'Muito bom, só achei a espera um pouco longa.'),
-(3, 5, 'Sempre impecável, recomendo demais.'),
-(6, 5, 'A decoração personalizada ficou perfeita!'),
-(8, 3, 'Atendimento ok, mas o esmalte descascou rápido.'),
-(10, 5, 'Excelente profissional, super atenciosa.');
-
 
 -- =====================================================================
 -- RESUMO DA CARGA DE DADOS
@@ -309,9 +280,8 @@ INSERT INTO avaliacao (id_atendimento, nota, comentario) VALUES
 -- atendimento:             10 registros
 -- financeiro:              11 registros
 -- confirmacao_agendamento:  5 registros
--- avaliacao:                6 registros
 -- ---------------------------------------------------------------
--- TOTAL:                   69 registros (acima do mínimo de 30 exigido)
+-- TOTAL:                   63 registros (acima do mínimo de 30 exigido)
 -- =====================================================================
 
 
@@ -411,12 +381,3 @@ SELECT
     , 2) AS taxa_confirmacao_percentual
 FROM agendamento a
 LEFT JOIN confirmacao_agendamento c ON c.id_agendamento = a.id_agendamento;
-
--- ---------------------------------------------------------------------
--- INDICADOR 6: Nota media de avaliacao dos atendimentos (RF-007)
--- ---------------------------------------------------------------------
-SELECT
-    COUNT(*)                       AS total_avaliacoes,
-    ROUND(AVG(nota), 2)            AS nota_media,
-    SUM(CASE WHEN nota <= 2 THEN 1 ELSE 0 END) AS total_avaliacoes_baixas
-FROM avaliacao;
