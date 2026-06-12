@@ -11,6 +11,8 @@ _Visão geral da interação do usuário por meio das telas do sistema. Apresent
 
 [`Tela principal (Início)`](../src/interface-beautyflow.html)
 
+<img width="1100" alt="Tela principal (Início) do BeautyFlow" src="images/06-tela-principal.png" />
+
 A tela principal apresenta uma visão geral do dia para a profissional logada, funcionando como ponto de partida para os demais processos.
 
 No topo são exibidos quatro indicadores: **faturamento do dia**, **atendimentos realizados**, **quantidade de próximos agendamentos** e **despesas do dia** — calculados a partir dos lançamentos registrados nos processos 3 e 4.
@@ -29,6 +31,8 @@ Na lateral, os **atalhos** permitem acesso direto a:
 A tela de Cadastro de Clientes foi implementada como um fluxo de 3 etapas, seguindo exatamente o detalhamento das atividades em [`docs/processos/processo-1-Cadatro-de-Clientes.md`](processos/processo-1-Cadatro-de-Clientes.md).
 
 [`Fluxo de Cadastro de Clientes`](../src/interface-beautyflow.html)
+
+<img width="1100" alt="Tela de acesso ao sistema - Cadastro de Clientes" src="images/06-processo1-cadastro.png" />
 
 ### Atividade 1 — Acessar o sistema
 
@@ -57,6 +61,8 @@ A tela de Agendamento foi implementada como um fluxo de 4 etapas, seguindo o det
 
 [`Fluxo de Agendamento de Atendimento`](../src/interface-beautyflow.html)
 
+<img width="1100" alt="Tela de dados do agendamento" src="images/06-processo2-agendamento-dados.png" />
+
 ### Etapa 1 — Informar dados do agendamento (Atividade 3)
 
 _Descrição da tela relativa à atividade 1._
@@ -70,6 +76,8 @@ _Descrição da tela relativa à atividade 2._
 Define como o agendamento está sendo realizado: **Sistema** (valor padrão), **WhatsApp**, **Telefone** ou **Presencial**, representando os diferentes canais pelos quais a solicitação pode chegar à profissional.
 
 ### Etapa 3 — Exibir horários disponíveis (Atividades 5, 6, 7 e 8)
+
+<img width="1100" alt="Tela de horários disponíveis para agendamento" src="images/06-processo2-agendamento-horarios.png" />
 
 A tela apresenta uma grade com os horários do dia. Horários já ocupados são exibidos com texto tachado e não podem ser selecionados — ao tentar selecioná-los, o sistema exibe a mensagem de **indisponibilidade** (Atividade 8) e orienta a escolha de outro horário entre os disponíveis (Atividade 7 — verificação de disponibilidade). Ao escolher um horário livre, ele é destacado e o fluxo avança.
 
@@ -87,11 +95,15 @@ A tela de Registro de Atendimento foi implementada como um assistente (wizard) d
 
 [`Wizard de Registro de Atendimento`](../src/interface-beautyflow.html)
 
+<img width="1100" alt="Etapa 1 - Selecionar cliente no Registro de Atendimento" src="images/06-processo3-atendimento-cliente.png" />
+
 ### Etapa 1 — Selecionar cliente
 
 Permite buscar uma cliente já cadastrada por nome, telefone ou CPF, exibindo a lista de resultados para seleção. Caso a cliente não esteja cadastrada, a profissional pode expandir a opção "+ Nova cliente" e preencher um formulário rápido (nome completo, telefone, CPF, data de nascimento e observações), conforme os campos definidos na Atividade 3 do processo 3. A cliente recém-cadastrada é automaticamente selecionada e fica disponível para o restante do fluxo.
 
 ### Etapa 2 — Selecionar serviço realizado
+
+<img width="1100" alt="Etapa 2 - Selecionar serviço no Registro de Atendimento" src="images/06-processo3-atendimento-servico.png" />
 
 Apresenta os serviços cadastrados em formato de cartões, organizados por categoria (Manicure, Pedicure e Estética), cada uma identificada por um indicador de cor. Ao selecionar um serviço, o sistema associa automaticamente o valor cadastrado, eliminando a digitação manual prevista na Atividade 5. Nesta etapa também é selecionada a profissional responsável pelo atendimento.
 
@@ -117,6 +129,8 @@ O usuário pode voltar para corrigir etapas anteriores ou cancelar o registro a 
 A tela de Controle Financeiro foi implementada como um painel (dashboard), conforme [`docs/processos/processo-4-Controle-Financeiro.md`](processos/processo-4-Controle-Financeiro.md), permitindo o acompanhamento do faturamento e a gestão dos lançamentos do salão.
 
 [`Painel de Controle Financeiro`](../src/interface-beautyflow.html)
+
+<img width="1100" alt="Painel de Controle Financeiro" src="images/06-processo4-financeiro.png" />
 
 ### Indicadores (KPIs)
 
