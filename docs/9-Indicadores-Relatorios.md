@@ -14,7 +14,6 @@ Esta seção apresenta os principais indicadores de desempenho do BeautyFlow, de
 | Desempenho de faturamento por profissional | Avaliar a contribuição individual de cada profissional para o faturamento, apoiando decisões sobre escala e metas | Mede o valor total e o percentual de receita gerados por cada profissional | Tabelas `atendimento`, `usuario` | `(SUM(valor_final) do profissional / SUM(valor_final) total) * 100` |
 | Taxa de cancelamento de agendamentos | Avaliar a eficiência do processo de agendamento e identificar possíveis falhas de comunicação | Mede o percentual de agendamentos cancelados em relação ao total de agendamentos do período | Tabela `agendamento` | `(COUNT(status_agendamento = 'CANCELADO') / COUNT(*)) * 100` |
 | Taxa de envio de confirmação de agendamento | Avaliar a confiabilidade do processo de notificação automática às clientes | Mede o percentual de agendamentos cujas confirmações foram enviadas com sucesso | Tabelas `agendamento`, `confirmacao_agendamento` | `(COUNT(status_envio = 'ENVIADO') / COUNT(id_agendamento)) * 100` |
-| Nota média de avaliação dos atendimentos | Avaliar a satisfação das clientes com os atendimentos realizados (RF-007) | Mede a nota média (1 a 5) atribuída pelas clientes aos atendimentos avaliados | Tabela `avaliacao` | `AVG(nota)` |
 
 ### Metas propostas
 
@@ -25,7 +24,6 @@ Esta seção apresenta os principais indicadores de desempenho do BeautyFlow, de
 | Desempenho de faturamento por profissional | Reduzir a diferença percentual entre profissionais para no máximo 20 pontos percentuais, indicando distribuição equilibrada da demanda |
 | Taxa de cancelamento de agendamentos | Manter abaixo de 10% do total de agendamentos |
 | Taxa de envio de confirmação de agendamento | Manter em 100%, garantindo que toda cliente receba a confirmação automática |
-| Nota média de avaliação dos atendimentos | Manter média igual ou superior a 4,5, com acompanhamento de notas iguais ou menores que 2 |
 
 As consultas SQL correspondentes a cada indicador estão disponíveis em [`src/db/beautyflow.sql`](../src/db/beautyflow.sql), na seção "Queries de indicadores e relatórios".
 
