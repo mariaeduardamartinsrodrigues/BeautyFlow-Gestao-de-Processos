@@ -94,6 +94,61 @@ public class AgendamentoService {
     }
 
     /**
+     * RF-003 - Cancela um agendamento existente, alterando seu status
+     * para CANCELADO (mantido no historico, sem exclusao do registro).
+     */
+    @Transactional
+    public AgendamentoDTO.Response cancelar(Integer id) {
+        Agendamento agendamento = agendamentoRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Agendamento nao encontrado"));
+
+        if (agendamento.getStatusAgendamento() == Agendamento.StatusAgendamento.FINALIZADO) {
+            throw new IllegalStateException("Nao e possivel cancelar um agendamento ja finalizado");
+        }
+
+        agendamento.setStatusAgendamento(Agendamento.StatusAgendamento.CANCELADO);
+        agendamento = agendamentoRepository.save(agendamento);
+        return toResponse(agendamento);
+    }
+
+    /**
+     * RF-003 - Altera data, horario, servico e/ou profissional de um
+     * agendamento pendente/confirmado (reagendamento).
+     */
+    @Transactional
+    public AgendamentoDTO.Response atualizar(Integer id, AgendamentoDTO.Request req) {
+        Agendamento agendamento = agendamentoRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Agendamento nao encontrado"));
+
+        if (agendamento.getStatusAgendamento() == Agendamento.StatusAgendamento.FINALIZADO
+                || agendamento.getStatusAgendamento() == Agendamento.StatusAgendamento.CANCELADO) {
+            throw new IllegalStateException("Nao e possivel alterar um agendamento finalizado ou cancelado");
+        }
+
+        if (req.getIdServico() != null) {
+            Servico servico = servicoRepository.findById(req.getIdServico())
+                    .orElseThrow(() -> new IllegalArgumentException("Servico nao encontrado"));
+            agendamento.setServico(servico);
+        }
+        if (req.getIdProfissional() != null) {
+            Usuario profissional = usuarioRepository.findById(req.getIdProfissional()).orElse(null);
+            agendamento.setProfissional(profissional);
+        }
+        if (req.getDataAgendamento() != null) {
+            agendamento.setDataAgendamento(req.getDataAgendamento());
+        }
+        if (req.getHorario() != null) {
+            agendamento.setHorario(req.getHorario());
+        }
+        if (req.getCanalAgendamento() != null) {
+            agendamento.setCanalAgendamento(Agendamento.CanalAgendamento.valueOf(req.getCanalAgendamento()));
+        }
+
+        agendamento = agendamentoRepository.save(agendamento);
+        return toResponse(agendamento);
+    }
+
+    /**
      * Retorna os horarios ja ocupados em uma data, para suporte a
      * Atividade 5/7 (exibir horarios disponiveis / verificar disponibilidade).
      */
@@ -106,7 +161,9 @@ public class AgendamentoService {
                 a.getId(),
                 a.getCliente().getNomeCompleto(),
                 a.getServico().getNomeServico(),
+                a.getServico().getId(),
                 a.getProfissional() != null ? a.getProfissional().getNome() : null,
+                a.getProfissional() != null ? a.getProfissional().getId() : null,
                 a.getDataAgendamento(),
                 a.getHorario(),
                 a.getCanalAgendamento().name(),

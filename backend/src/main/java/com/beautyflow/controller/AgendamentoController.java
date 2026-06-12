@@ -42,4 +42,16 @@ public class AgendamentoController {
     public AgendamentoDTO.Response registrar(@RequestBody AgendamentoDTO.Request request) {
         return agendamentoService.registrar(request);
     }
+
+    /** PUT /api/agendamentos/{id} -> RF-003: altera data/horario/servico/profissional (reagendamento) */
+    @PutMapping("/{id}")
+    public AgendamentoDTO.Response atualizar(@PathVariable Integer id, @RequestBody AgendamentoDTO.Request request) {
+        return agendamentoService.atualizar(id, request);
+    }
+
+    /** PATCH /api/agendamentos/{id}/cancelar -> RF-003: cancela um agendamento existente */
+    @PatchMapping("/{id}/cancelar")
+    public AgendamentoDTO.Response cancelar(@PathVariable Integer id) {
+        return agendamentoService.cancelar(id);
+    }
 }

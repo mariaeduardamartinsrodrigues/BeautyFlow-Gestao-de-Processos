@@ -24,17 +24,20 @@ public class DashboardService {
     private final FinanceiroRepository financeiroRepository;
     private final AgendamentoRepository agendamentoRepository;
     private final ConfirmacaoAgendamentoRepository confirmacaoRepository;
+    private final com.beautyflow.repository.AvaliacaoRepository avaliacaoRepository;
     private final AgendamentoService agendamentoService;
 
     public DashboardService(AtendimentoRepository atendimentoRepository,
                              FinanceiroRepository financeiroRepository,
                              AgendamentoRepository agendamentoRepository,
                              ConfirmacaoAgendamentoRepository confirmacaoRepository,
+                             com.beautyflow.repository.AvaliacaoRepository avaliacaoRepository,
                              AgendamentoService agendamentoService) {
         this.atendimentoRepository = atendimentoRepository;
         this.financeiroRepository = financeiroRepository;
         this.agendamentoRepository = agendamentoRepository;
         this.confirmacaoRepository = confirmacaoRepository;
+        this.avaliacaoRepository = avaliacaoRepository;
         this.agendamentoService = agendamentoService;
     }
 
@@ -86,6 +89,9 @@ public class DashboardService {
                 .count();
         BigDecimal taxaConfirmacao = percentual(confirmacoesEnviadas, totalAgendamentos);
 
+        BigDecimal notaMedia = BigDecimal.valueOf(avaliacaoRepository.notaMedia()).setScale(2, RoundingMode.HALF_UP);
+        long totalAvaliacoes = avaliacaoRepository.count();
+
         return new DashboardDTO.Indicadores(
                 ticketMedio,
                 faturamentoPorCategoria(),
@@ -93,7 +99,9 @@ public class DashboardService {
                 ranking,
                 taxaCancelamento,
                 taxaConfirmacao,
-                faturamentoPorFormaPagamento()
+                faturamentoPorFormaPagamento(),
+                notaMedia,
+                totalAvaliacoes
         );
     }
 

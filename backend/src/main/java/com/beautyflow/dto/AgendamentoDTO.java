@@ -30,7 +30,9 @@ public class AgendamentoDTO {
         private Integer id;
         private String cliente;
         private String servico;
+        private Integer idServico;
         private String profissional;
+        private Integer idProfissional;
         private LocalDate dataAgendamento;
         private LocalTime horario;
         private String canalAgendamento;

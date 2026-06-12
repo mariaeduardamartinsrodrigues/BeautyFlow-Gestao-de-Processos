@@ -37,6 +37,8 @@ public class DashboardDTO {
         private BigDecimal taxaCancelamentoAgendamentos;
         private BigDecimal taxaConfirmacaoAgendamentos;
         private Map<String, BigDecimal> faturamentoPorFormaPagamento;
+        private BigDecimal notaMediaAvaliacoes;
+        private long totalAvaliacoes;
     }
 
     @Getter

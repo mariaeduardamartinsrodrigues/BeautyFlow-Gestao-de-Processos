@@ -516,6 +516,37 @@
       </div>
 
     </div>
+
+    <h3 class="section-title">Meus agendamentos (RF-003)</h3>
+    <p class="lead" style="margin-bottom:14px;">Reagende ou cancele agendamentos pendentes/confirmados. Atendimentos já finalizados não podem ser alterados.</p>
+    <table class="ledger">
+      <thead>
+        <tr><th>Cliente</th><th>Serviço</th><th>Data</th><th>Horário</th><th>Status</th><th>Ações</th></tr>
+      </thead>
+      <tbody id="ag-lista-body"></tbody>
+    </table>
+
+    <div class="card" id="ag-edit-card" style="display:none; margin-top:14px;">
+      <h3>Reagendar</h3>
+      <div class="grid-3" style="margin-top:14px;">
+        <div class="field">
+          <label for="edit-data">Nova data</label>
+          <input type="date" id="edit-data" />
+        </div>
+        <div class="field">
+          <label for="edit-horario">Novo horário</label>
+          <input type="time" id="edit-horario" />
+        </div>
+        <div class="field">
+          <label for="edit-servico">Serviço</label>
+          <select id="edit-servico"></select>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn ghost" id="edit-btn-cancelar" type="button">Cancelar edição</button>
+        <button class="btn primary" id="edit-btn-salvar" type="button">Salvar alterações</button>
+      </div>
+    </div>
   </section>
 
   <!-- ======================= PROCESSO 3 — REGISTRO DE ATENDIMENTO ======================= -->
@@ -530,6 +561,7 @@
       <div class="step-pill" data-step="3"><span class="num">3</span> Pagamento</div>
       <div class="step-pill" data-step="4"><span class="num">4</span> Observações</div>
       <div class="step-pill" data-step="5"><span class="num">5</span> Confirmação</div>
+      <div class="step-pill" data-step="6"><span class="num">6</span> Avaliação</div>
     </div>
 
     <div class="card">
@@ -629,12 +661,39 @@
         </table>
       </div>
 
-      <div class="actions">
+      <div class="step-panel" data-step="6">
+        <div class="success-box" style="text-align:left;">
+          <div class="check" style="margin:0 0 14px;">✓</div>
+          <h3>Atendimento registrado!</h3>
+          <p>Avaliação da cliente sobre este atendimento (RF-007). Esta etapa é opcional.</p>
+        </div>
+        <div class="field">
+          <label>Nota</label>
+          <div class="star-rating" id="avaliacao-estrelas" style="display:flex; gap:6px; font-size:28px; cursor:pointer;">
+            <span class="estrela" data-nota="1">☆</span>
+            <span class="estrela" data-nota="2">☆</span>
+            <span class="estrela" data-nota="3">☆</span>
+            <span class="estrela" data-nota="4">☆</span>
+            <span class="estrela" data-nota="5">☆</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="avaliacao-comentario">Comentário (opcional)</label>
+          <textarea id="avaliacao-comentario" placeholder="O que a cliente achou do atendimento?"></textarea>
+        </div>
+      </div>
+
+      <div class="actions" id="step-actions-padrao">
         <button class="btn ghost" id="btn-voltar" type="button">Voltar</button>
         <div style="display:flex; gap:10px;">
           <button class="btn" id="btn-cancelar" type="button">Cancelar</button>
           <button class="btn primary" id="btn-avancar" type="button">Avançar</button>
         </div>
+      </div>
+
+      <div class="actions" id="step-actions-avaliacao" style="display:none;">
+        <button class="btn" id="btn-pular-avaliacao" type="button">Pular</button>
+        <button class="btn primary" id="btn-salvar-avaliacao" type="button">Salvar avaliação e concluir</button>
       </div>
 
     </div>
@@ -753,19 +812,28 @@
     hideApiBanner();
     return res.json();
   }
-  async function apiPost(path, body){
-    const res = await fetch(API + path, {
-      method:'POST',
-      headers:{ 'Content-Type':'application/json' },
-      body: JSON.stringify(body)
-    });
+  async function apiSend(method, path, body){
+    const opts = { method };
+    if (body !== undefined) {
+      opts.headers = { 'Content-Type':'application/json' };
+      opts.body = JSON.stringify(body);
+    }
+    const res = await fetch(API + path, opts);
     if(!res.ok){
-      const text = await res.text();
-      throw new Error(text || ('Erro ao salvar em ' + path));
+      let msg = 'Erro ao processar ' + path;
+      try{
+        const data = await res.json();
+        if (data && data.erro) msg = data.erro;
+      } catch(_e){ /* resposta sem corpo JSON */ }
+      throw new Error(msg);
     }
     hideApiBanner();
+    if (res.status === 204) return null;
     return res.json();
   }
+  async function apiPost(path, body){ return apiSend('POST', path, body); }
+  async function apiPut(path, body){ return apiSend('PUT', path, body); }
+  async function apiPatch(path){ return apiSend('PATCH', path); }
   function showApiBanner(){
     document.getElementById('api-banner').style.display = 'block';
   }
@@ -812,7 +880,7 @@
 
     if (name === 'financeiro') loadFinanceiro();
     if (name === 'inicio') loadInicio();
-    if (name === 'agenda') loadAgendaSelects();
+    if (name === 'agenda'){ loadAgendaSelects(); loadAgendaLista(); }
   }
   tabBtns.forEach(btn => btn.addEventListener('click', () => goToScreen(btn.dataset.screen)));
   document.querySelectorAll('[data-go]').forEach(btn => btn.addEventListener('click', () => goToScreen(btn.dataset.go)));
@@ -1027,9 +1095,99 @@
       document.getElementById('ag-profissional').value = '';
       document.getElementById('ag-indispo').style.display = 'none';
       goToAgStep(1);
+      loadAgendaLista();
     } catch(e){
       showToast('Erro ao confirmar agendamento: ' + e.message, true);
       showApiBanner();
+    }
+  });
+
+  // ---------------------------------------------------------------
+  // RF-003 — GERENCIAR AGENDAMENTOS (cancelar / reagendar)
+  // ---------------------------------------------------------------
+  let editingAgendamentoId = null;
+
+  async function loadAgendaLista(){
+    const body = document.getElementById('ag-lista-body');
+    body.innerHTML = '<tr><td colspan="6" class="empty">Carregando...</td></tr>';
+    try{
+      const lista = await apiGet('/agendamentos');
+      body.innerHTML = '';
+      if (!lista.length){
+        body.innerHTML = '<tr><td colspan="6" class="empty">Nenhum agendamento pendente ou confirmado.</td></tr>';
+        return;
+      }
+      lista.forEach(a => {
+        const tr = document.createElement('tr');
+        const cls = statusClassMap[a.statusAgendamento] || 'status-pendente';
+        const label = statusLabel[a.statusAgendamento] || a.statusAgendamento;
+        tr.innerHTML = `
+          <td>${a.cliente}</td>
+          <td>${a.servico}</td>
+          <td>${formatDate(a.dataAgendamento)}</td>
+          <td>${formatTime(a.horario)}</td>
+          <td><span class="tag ${cls}">${label}</span></td>
+          <td style="white-space:nowrap;">
+            <button class="btn ghost" data-action="editar" data-id="${a.id}" type="button" style="padding:6px 10px; font-size:12px;">Reagendar</button>
+            <button class="btn ghost" data-action="cancelar" data-id="${a.id}" type="button" style="padding:6px 10px; font-size:12px; color:var(--despesa);">Cancelar</button>
+          </td>`;
+        body.appendChild(tr);
+
+        tr.querySelector('[data-action="cancelar"]').addEventListener('click', () => cancelarAgendamento(a.id));
+        tr.querySelector('[data-action="editar"]').addEventListener('click', () => abrirEdicaoAgendamento(a));
+      });
+    } catch(e){
+      body.innerHTML = '<tr><td colspan="6" class="empty">Erro ao carregar agendamentos.</td></tr>';
+      showApiBanner();
+    }
+  }
+
+  async function cancelarAgendamento(id){
+    if (!confirm('Cancelar este agendamento? Esta ação não pode ser desfeita.')) return;
+    try{
+      await apiPatch('/agendamentos/' + id + '/cancelar');
+      showToast('Agendamento cancelado.');
+      loadAgendaLista();
+      loadInicio();
+    } catch(e){
+      showToast('Erro ao cancelar: ' + e.message, true);
+    }
+  }
+
+  async function abrirEdicaoAgendamento(a){
+    editingAgendamentoId = a.id;
+    document.getElementById('ag-edit-card').style.display = 'block';
+    document.getElementById('edit-data').value = a.dataAgendamento;
+    document.getElementById('edit-horario').value = a.horario;
+    try{
+      if (!servicosCache.length) servicosCache = await apiGet('/servicos');
+      document.getElementById('edit-servico').innerHTML = servicosCache.map(s =>
+        `<option value="${s.id}" ${s.id === a.idServico ? 'selected' : ''}>${s.nomeServico}</option>`
+      ).join('');
+    } catch(e){ showApiBanner(); }
+    document.getElementById('ag-edit-card').scrollIntoView({ behavior:'smooth', block:'center' });
+  }
+
+  document.getElementById('edit-btn-cancelar').addEventListener('click', () => {
+    editingAgendamentoId = null;
+    document.getElementById('ag-edit-card').style.display = 'none';
+  });
+
+  document.getElementById('edit-btn-salvar').addEventListener('click', async () => {
+    if (!editingAgendamentoId) return;
+    try{
+      await apiPut('/agendamentos/' + editingAgendamentoId, {
+        dataAgendamento: document.getElementById('edit-data').value,
+        horario: document.getElementById('edit-horario').value + ':00',
+        idServico: Number(document.getElementById('edit-servico').value)
+      });
+      showToast('Agendamento reagendado com sucesso.');
+      editingAgendamentoId = null;
+      document.getElementById('ag-edit-card').style.display = 'none';
+      loadAgendaLista();
+      loadInicio();
+    } catch(e){
+      showToast('Erro ao reagendar: ' + e.message, true);
     }
   });
 
@@ -1143,6 +1301,21 @@
     document.getElementById('conf-valor').textContent = formatMoney(Math.max(valor - desconto, 0));
   }
 
+  let avaliacaoNota = 0;
+  let lastAtendimentoId = null;
+
+  function pintarEstrelas(nota){
+    document.querySelectorAll('#avaliacao-estrelas .estrela').forEach(el => {
+      el.textContent = Number(el.dataset.nota) <= nota ? '★' : '☆';
+    });
+  }
+  document.querySelectorAll('#avaliacao-estrelas .estrela').forEach(el => {
+    el.addEventListener('click', () => {
+      avaliacaoNota = Number(el.dataset.nota);
+      pintarEstrelas(avaliacaoNota);
+    });
+  });
+
   function goToStep(step){
     currentStep = step;
     document.querySelectorAll('#screen-atendimento .step-panel').forEach(p => p.classList.toggle('active', Number(p.dataset.step) === step));
@@ -1151,8 +1324,10 @@
       p.classList.toggle('current', n === step);
       p.classList.toggle('done', n < step);
     });
-    document.getElementById('btn-voltar').disabled = step === 1;
+    document.getElementById('btn-voltar').disabled = step === 1 || step === 6;
     document.getElementById('btn-avancar').textContent = step === totalSteps ? 'Confirmar atendimento' : 'Avançar';
+    document.getElementById('step-actions-padrao').style.display = step === 6 ? 'none' : 'flex';
+    document.getElementById('step-actions-avaliacao').style.display = step === 6 ? 'flex' : 'none';
     if (step === 5) updateConfirmacao();
   }
 
@@ -1168,7 +1343,7 @@
     const profSel = document.getElementById('profissional');
 
     try{
-      await apiPost('/atendimentos', {
+      const resp = await apiPost('/atendimentos', {
         idCliente: selectedClient.id,
         idServico: selectedService.id,
         idProfissional: Number(profSel.value),
@@ -1178,16 +1353,46 @@
       });
 
       showToast('Atendimento registrado. Financeiro atualizado.');
+      lastAtendimentoId = resp.id;
 
       selectedClient = null; selectedService = null;
       document.getElementById('busca-cliente').value = '';
       document.getElementById('desconto').value = 0;
       document.getElementById('obs-atendimento').value = '';
+      avaliacaoNota = 0;
+      pintarEstrelas(0);
+      document.getElementById('avaliacao-comentario').value = '';
       renderClientList(); renderServiceGrid(); updatePagamentoResumo();
-      goToStep(1);
+      goToStep(6);
     } catch(e){
       showToast('Erro ao registrar atendimento: ' + e.message, true);
       showApiBanner();
+    }
+  });
+
+  document.getElementById('btn-pular-avaliacao').addEventListener('click', () => {
+    lastAtendimentoId = null;
+    goToStep(1);
+    loadFinanceiro();
+    loadInicio();
+  });
+
+  document.getElementById('btn-salvar-avaliacao').addEventListener('click', async () => {
+    if (!lastAtendimentoId){ goToStep(1); return; }
+    if (!avaliacaoNota){ showToast('Selecione uma nota de 1 a 5 estrelas (ou clique em Pular).', true); return; }
+    try{
+      await apiPost('/avaliacoes', {
+        idAtendimento: lastAtendimentoId,
+        nota: avaliacaoNota,
+        comentario: document.getElementById('avaliacao-comentario').value.trim() || null
+      });
+      showToast('Avaliação registrada. Obrigado!');
+      lastAtendimentoId = null;
+      goToStep(1);
+      loadFinanceiro();
+      loadInicio();
+    } catch(e){
+      showToast('Erro ao salvar avaliação: ' + e.message, true);
     }
   });
 
