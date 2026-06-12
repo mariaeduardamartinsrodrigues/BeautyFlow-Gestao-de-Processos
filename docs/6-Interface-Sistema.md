@@ -7,8 +7,6 @@ _Visão geral da interação do usuário por meio das telas do sistema. Apresent
 
 > O protótipo navegável referente a este documento está disponível em [`src/interface-beautyflow.html`](../src/interface-beautyflow.html). Ele implementa a tela principal e as telas dos processos 1, 2, 3 e 4, integradas ao modelo de dados apresentado no item 4.3 e à carga de dados em [`src/db/beautyflow.sql`](../src/db/beautyflow.sql). A navegação entre telas é feita pelas abas no topo: **Início**, **Cadastro**, **Agenda**, **Atendimento** e **Financeiro**.
 
-> **Aplicação real:** as mesmas telas descritas abaixo foram implementadas como uma aplicação completa (frontend + API Java Spring Boot + MySQL) em [`backend/`](../backend/), substituindo os dados fixos do protótipo por persistência real no banco de dados. Veja [`backend/README.md`](../backend/README.md) para executar.
-
 ## 6.1. Tela principal do sistema
 
 [`Tela principal (Início)`](../src/interface-beautyflow.html)
