@@ -24,7 +24,16 @@ Com o sistema, será possível cadastrar clientes, agendar serviços, registrar 
 
 ## Instruções de utilização
 
-Assim que a primeira versão do sistema estiver disponível, deverá complementar com as instruções de utilização. Descreva como instalar eventuais dependências e como executar a aplicação.
+O BeautyFlow possui uma aplicação completa (frontend + backend + banco de dados) na pasta [`backend/`](backend/).
+
+1. Crie o banco com `mysql -u root -p < src/db/beautyflow.sql`
+2. Ajuste as credenciais em `backend/src/main/resources/application.properties`, se necessário
+3. Execute `mvn spring-boot:run` dentro de `backend/`
+4. Acesse **http://localhost:8080** — a interface e a API ficam disponíveis no mesmo endereço
+
+Instruções completas, endpoints da API e estrutura do projeto em [`backend/README.md`](backend/README.md).
+
+Também existe um protótipo estático (sem backend), apenas para visualização rápida da interface, em [`src/interface-beautyflow.html`](src/interface-beautyflow.html).
 
 # Documentação
 
