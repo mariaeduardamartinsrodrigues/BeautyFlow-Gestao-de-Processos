@@ -5,39 +5,87 @@
 
 _Visão geral da interação do usuário por meio das telas do sistema. Apresente as principais interfaces da plataforma._
 
-> O protótipo navegável referente às seções 6.4 e 6.5 está disponível em [`src/interface-atendimento-financeiro.html`](../src/interface-atendimento-financeiro.html). Ele implementa as telas dos processos 3 e 4, integradas ao modelo de dados apresentado no item 4.3 e à carga de dados em [`src/db/beautyflow.sql`](../src/db/beautyflow.sql).
+> O protótipo navegável referente a este documento está disponível em [`src/interface-beautyflow.html`](../src/interface-beautyflow.html). Ele implementa a tela principal e as telas dos processos 1, 2, 3 e 4, integradas ao modelo de dados apresentado no item 4.3 e à carga de dados em [`src/db/beautyflow.sql`](../src/db/beautyflow.sql). A navegação entre telas é feita pelas abas no topo: **Início**, **Cadastro**, **Agenda**, **Atendimento** e **Financeiro**.
 
 ## 6.1. Tela principal do sistema
 
-_Descrição da tela principal do sistema._
+[`Tela principal (Início)`](../src/interface-beautyflow.html)
 
-[`Tela principal do sistema`](images/)
+A tela principal apresenta uma visão geral do dia para a profissional logada, funcionando como ponto de partida para os demais processos.
 
-## 6.2. Telas do processo 1
+No topo são exibidos quatro indicadores: **faturamento do dia**, **atendimentos realizados**, **quantidade de próximos agendamentos** e **despesas do dia** — calculados a partir dos lançamentos registrados nos processos 3 e 4.
+
+Abaixo, a seção **Próximos agendamentos** lista os agendamentos pendentes ou confirmados (cliente, serviço, data, horário e status), alimentada pelo processo 2.
+
+Na lateral, os **atalhos** permitem acesso direto a:
+
+- Cadastrar nova cliente (processo 1)
+- Novo agendamento (processo 2)
+- Registrar atendimento (processo 3)
+- Ver financeiro (processo 4)
+
+## 6.2. Telas do processo 1 — Cadastro de Clientes
+
+A tela de Cadastro de Clientes foi implementada como um fluxo de 3 etapas, seguindo exatamente o detalhamento das atividades em [`docs/processos/processo-1-Cadatro-de-Clientes.md`](processos/processo-1-Cadatro-de-Clientes.md).
+
+[`Fluxo de Cadastro de Clientes`](../src/interface-beautyflow.html)
+
+### Atividade 1 — Acessar o sistema
 
 _Descrição da tela relativa à atividade 1._
 
-[`Tela da atividade 1`](images/)
+Tela de login com os campos **e-mail** e **senha**, ambos obrigatórios. O botão **Entrar** valida o acesso de clientes já cadastradas; o botão **Cadastre-se** direciona para o formulário de cadastro (Atividade 2).
+
+### Atividade 2 — Preencher formulário de cadastro
 
 _Descrição da tela relativa à atividade 2._
 
-[`Tela da atividade 2`](images/)
+Formulário com os campos **nome completo**, **telefone**, **e-mail**, **data de nascimento** (todos obrigatórios) e **observações** (opcional). O botão **Salvar** valida os dados e avança para a confirmação; o botão **Cancelar** limpa o formulário e retorna à etapa inicial.
 
-## 6.3. Telas do processo 2
+### Atividade 3 — Exibir confirmação de cadastro
+
+Ao salvar, o sistema exibe a mensagem **"Cadastro realizado com sucesso!"** com o nome da cliente recém-cadastrada. A partir dessa tela, a usuária pode:
+
+- **Agendar serviço** → direciona para o processo 2 (Agendamento);
+- **Voltar ao início** → retorna para a tela principal.
+
+A cliente cadastrada fica imediatamente disponível para seleção nos processos 2 e 3.
+
+## 6.3. Telas do processo 2 — Agendamento de Atendimento
+
+A tela de Agendamento foi implementada como um fluxo de 4 etapas, seguindo o detalhamento das atividades em [`docs/processos/processo-2-Agendamento-de-Atendimento.md`](processos/processo-2-Agendamento-de-Atendimento.md).
+
+[`Fluxo de Agendamento de Atendimento`](../src/interface-beautyflow.html)
+
+### Etapa 1 — Informar dados do agendamento (Atividade 3)
 
 _Descrição da tela relativa à atividade 1._
 
-[`Tela da atividade 1`](images/)
+Permite selecionar a **cliente** (lista de clientes cadastradas no processo 1), o **serviço desejado**, o **profissional** (opcional) e a **data desejada**. O botão **Continuar** avança para a seleção do canal; **Cancelar** retorna à tela principal.
+
+### Etapa 2 — Selecionar canal de agendamento (Atividade 4)
 
 _Descrição da tela relativa à atividade 2._
 
-[`Tela da atividade 2`](images/)
+Define como o agendamento está sendo realizado: **Sistema** (valor padrão), **WhatsApp**, **Telefone** ou **Presencial**, representando os diferentes canais pelos quais a solicitação pode chegar à profissional.
+
+### Etapa 3 — Exibir horários disponíveis (Atividades 5, 6, 7 e 8)
+
+A tela apresenta uma grade com os horários do dia. Horários já ocupados são exibidos com texto tachado e não podem ser selecionados — ao tentar selecioná-los, o sistema exibe a mensagem de **indisponibilidade** (Atividade 8) e orienta a escolha de outro horário entre os disponíveis (Atividade 7 — verificação de disponibilidade). Ao escolher um horário livre, ele é destacado e o fluxo avança.
+
+### Etapa 4 — Confirmar agendamento (Atividades 9, 10 e 11)
+
+Exibe um resumo com cliente, serviço, profissional, data, horário e canal selecionados. Ao confirmar:
+
+- o agendamento é **registrado** e adicionado à agenda (Atividade 9/10);
+- uma **confirmação automática** é enviada à cliente pelo canal selecionado (Atividade 11), simulada por uma notificação na interface;
+- o agendamento passa a aparecer na lista de **próximos agendamentos** da tela principal.
 
 ## 6.4. Telas do processo 3 — Registro de Atendimento
 
 A tela de Registro de Atendimento foi implementada como um assistente (wizard) de 5 etapas, refletindo diretamente a sequência de atividades descrita em [`docs/processos/processo-3-Registro-de-Atendimento.md`](processos/processo-3-Registro-de-Atendimento.md). A barra de progresso no topo indica a etapa atual e as etapas já concluídas, orientando a profissional durante o preenchimento.
 
-[`Wizard de Registro de Atendimento`](../src/interface-atendimento-financeiro.html)
+[`Wizard de Registro de Atendimento`](../src/interface-beautyflow.html)
 
 ### Etapa 1 — Selecionar cliente
 
@@ -68,7 +116,7 @@ O usuário pode voltar para corrigir etapas anteriores ou cancelar o registro a 
 
 A tela de Controle Financeiro foi implementada como um painel (dashboard), conforme [`docs/processos/processo-4-Controle-Financeiro.md`](processos/processo-4-Controle-Financeiro.md), permitindo o acompanhamento do faturamento e a gestão dos lançamentos do salão.
 
-[`Painel de Controle Financeiro`](../src/interface-atendimento-financeiro.html)
+[`Painel de Controle Financeiro`](../src/interface-beautyflow.html)
 
 ### Indicadores (KPIs)
 
@@ -95,11 +143,14 @@ Dois gráficos de barras horizontais exibem, respectivamente, a participação d
 
 | Tela / Componente | Tabelas do banco de dados envolvidas |
 |---|---|
-| Seleção/cadastro de cliente | `cliente` |
-| Seleção de serviço | `servico`, `categoria_servico` |
-| Confirmação do atendimento | `atendimento`, `agendamento`, `usuario` |
-| Lançamentos do dia | `financeiro` |
-| Lançamento manual | `financeiro` |
-| Indicadores e gráficos | `atendimento`, `financeiro`, `servico`, `usuario` |
+| Tela principal (Início) | `atendimento`, `financeiro`, `agendamento` |
+| Cadastro de cliente (Processo 1) | `cliente` |
+| Agendamento (Processo 2) | `agendamento`, `cliente`, `servico`, `usuario`, `confirmacao_agendamento` |
+| Seleção/cadastro de cliente (Processo 3) | `cliente` |
+| Seleção de serviço (Processo 3) | `servico`, `categoria_servico` |
+| Confirmação do atendimento (Processo 3) | `atendimento`, `agendamento`, `usuario` |
+| Lançamentos do dia (Processo 4) | `financeiro` |
+| Lançamento manual (Processo 4) | `financeiro` |
+| Indicadores e gráficos (Processo 4) | `atendimento`, `financeiro`, `servico`, `usuario` |
 
 Essa relação garante que toda informação exibida na interface tenha correspondência direta com o modelo físico apresentado no item 4.3.3 e com a carga de dados disponível em `src/db/beautyflow.sql`.
