@@ -358,3 +358,26 @@ FROM financeiro
 WHERE tipo_lancamento = 'RECEITA'
 GROUP BY categoria
 ORDER BY total_valor DESC;
+
+-- ---------------------------------------------------------------------
+-- INDICADOR 4: Taxa de cancelamento de agendamentos
+-- ---------------------------------------------------------------------
+SELECT
+    COUNT(*)                                                              AS total_agendamentos,
+    SUM(CASE WHEN status_agendamento = 'CANCELADO' THEN 1 ELSE 0 END)     AS total_cancelados,
+    ROUND(
+        SUM(CASE WHEN status_agendamento = 'CANCELADO' THEN 1 ELSE 0 END) / COUNT(*) * 100
+    , 2) AS taxa_cancelamento_percentual
+FROM agendamento;
+
+-- ---------------------------------------------------------------------
+-- INDICADOR 5: Taxa de envio de confirmação de agendamento
+-- ---------------------------------------------------------------------
+SELECT
+    COUNT(a.id_agendamento)                                                              AS total_agendamentos,
+    SUM(CASE WHEN c.status_envio = 'ENVIADO' THEN 1 ELSE 0 END)                          AS total_confirmados,
+    ROUND(
+        SUM(CASE WHEN c.status_envio = 'ENVIADO' THEN 1 ELSE 0 END) / COUNT(a.id_agendamento) * 100
+    , 2) AS taxa_confirmacao_percentual
+FROM agendamento a
+LEFT JOIN confirmacao_agendamento c ON c.id_agendamento = a.id_agendamento;
