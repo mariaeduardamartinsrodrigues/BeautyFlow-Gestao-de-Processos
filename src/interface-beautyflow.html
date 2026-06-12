@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BeautyFlow — Protótipo do Sistema</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF5EF;
+    --surface:#FFFFFF;
+    --ink:#2B2126;
+    --ink-soft:#6E6166;
+    --berry:#7D2E46;
+    --berry-dark:#5E2034;
+    --line:#E7DCD3;
+    --coral:#E0815A;
+    --coral-bg:#FBEAE1;
+    --sage:#7E9C7B;
+    --sage-bg:#E9F0E6;
+    --gold:#C99A3F;
+    --gold-bg:#FAF0DC;
+    --rose:#F3DCD4;
+    --despesa:#A6453F;
+    --despesa-bg:#FBEAE8;
+    --radius:14px;
+    --radius-sm:8px;
+  }
+
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3{ font-family:'Fraunces', serif; font-weight:600; margin:0; }
+
+  .topbar{
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    padding:18px 32px; border-bottom:1px solid var(--line);
+    background:var(--surface);
+    position:sticky; top:0; z-index:10; flex-wrap:wrap;
+  }
+  .brand{ display:flex; align-items:baseline; gap:10px; }
+  .brand .mark{
+    width:30px; height:30px; border-radius:50%;
+    background:linear-gradient(135deg, var(--coral) 0 33%, var(--sage) 33% 66%, var(--gold) 66% 100%);
+    flex:none;
+  }
+  .brand h1{ font-size:22px; letter-spacing:.01em; }
+  .brand .tag{ font-size:12px; color:var(--ink-soft); font-family:'JetBrains Mono', monospace; }
+
+  .tabs{ display:flex; gap:6px; background:var(--rose); border-radius:999px; padding:4px; overflow-x:auto; }
+  .tab-btn{
+    border:none; background:transparent; cursor:pointer;
+    font-family:'Work Sans', sans-serif; font-size:14px; font-weight:500;
+    color:var(--berry-dark); padding:9px 18px; border-radius:999px;
+    transition:background .15s ease, color .15s ease; white-space:nowrap;
+  }
+  .tab-btn.active{ background:var(--berry); color:#fff; }
+  .tab-btn:focus-visible{ outline:2px solid var(--berry); outline-offset:2px; }
+
+  .user-chip{
+    display:flex; align-items:center; gap:10px;
+    font-size:13px; color:var(--ink-soft);
+  }
+  .avatar{
+    width:32px; height:32px; border-radius:50%; background:var(--berry);
+    color:#fff; display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces', serif; font-size:13px; font-weight:600; flex:none;
+  }
+
+  main{ max-width:1040px; margin:0 auto; padding:28px 32px 80px; }
+
+  .screen{ display:none; }
+  .screen.active{ display:block; }
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace; font-size:12px;
+    letter-spacing:.08em; text-transform:uppercase; color:var(--berry);
+    margin:0 0 6px;
+  }
+  .lead{ color:var(--ink-soft); font-size:15px; max-width:640px; margin:6px 0 28px; }
+
+  /* ---------- Step wizard ---------- */
+  .steps{
+    display:flex; gap:6px; margin-bottom:28px; overflow-x:auto;
+  }
+  .step-pill{
+    display:flex; align-items:center; gap:8px;
+    padding:8px 14px; border-radius:999px; border:1px solid var(--line);
+    background:var(--surface); font-size:13px; color:var(--ink-soft);
+    flex:none; white-space:nowrap;
+  }
+  .step-pill .num{
+    width:20px; height:20px; border-radius:50%; background:var(--line);
+    color:var(--ink-soft); font-family:'JetBrains Mono', monospace; font-size:11px;
+    display:flex; align-items:center; justify-content:center; flex:none;
+  }
+  .step-pill.current{ border-color:var(--berry); color:var(--berry-dark); background:var(--rose); }
+  .step-pill.current .num{ background:var(--berry); color:#fff; }
+  .step-pill.done .num{ background:var(--sage); color:#fff; }
+  .step-pill.done{ color:var(--ink); }
+
+  .card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:24px;
+  }
+  .card + .card{ margin-top:18px; }
+
+  .step-panel{ display:none; }
+  .step-panel.active{ display:block; }
+
+  .field{ margin-bottom:16px; }
+  .field label{ display:block; font-size:13px; font-weight:500; margin-bottom:6px; color:var(--ink); }
+  .hint{ font-size:12px; color:var(--ink-soft); margin-top:4px; }
+
+  input[type=text], input[type=tel], input[type=date], input[type=time], input[type=number], input[type=password], input[type=email], select, textarea{
+    width:100%; font-family:'Work Sans', sans-serif; font-size:14px;
+    padding:10px 12px; border:1px solid var(--line); border-radius:var(--radius-sm);
+    background:var(--cream); color:var(--ink);
+  }
+  input:focus, select:focus, textarea:focus{
+    outline:2px solid var(--berry); outline-offset:1px; border-color:var(--berry);
+  }
+  textarea{ resize:vertical; min-height:70px; }
+
+  .grid-2{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .grid-3{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; }
+  @media (max-width:640px){ .grid-2, .grid-3{ grid-template-columns:1fr; } }
+
+  .client-list{ display:flex; flex-direction:column; gap:8px; max-height:230px; overflow-y:auto; }
+  .client-row{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:10px 12px; border:1px solid var(--line); border-radius:var(--radius-sm);
+    background:var(--cream); cursor:pointer; font-size:14px;
+  }
+  .client-row:hover{ border-color:var(--berry); }
+  .client-row.selected{ border-color:var(--berry); background:var(--rose); }
+  .client-row .meta{ color:var(--ink-soft); font-size:12px; }
+
+  .service-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(190px,1fr)); gap:12px; }
+  .service-card{
+    border:1px solid var(--line); border-radius:var(--radius-sm); padding:14px;
+    cursor:pointer; background:var(--cream); display:flex; flex-direction:column; gap:6px;
+  }
+  .service-card:hover{ border-color:var(--berry); }
+  .service-card.selected{ border-color:var(--berry); background:var(--rose); }
+  .swatch{ width:14px; height:14px; border-radius:50%; display:inline-block; margin-right:6px; vertical-align:-2px; }
+  .swatch.manicure{ background:var(--coral); }
+  .swatch.pedicure{ background:var(--sage); }
+  .swatch.estetica{ background:var(--gold); }
+  .service-card .name{ font-weight:500; font-size:14px; }
+  .service-card .cat{ font-size:12px; color:var(--ink-soft); }
+  .service-card .price{ font-family:'JetBrains Mono', monospace; font-size:15px; margin-top:4px; }
+
+  .summary-table{ width:100%; font-size:14px; border-collapse:collapse; }
+  .summary-table td{ padding:8px 0; border-bottom:1px solid var(--line); }
+  .summary-table td:last-child{ text-align:right; font-family:'JetBrains Mono', monospace; }
+  .summary-table tr:last-child td{ border-bottom:none; font-weight:600; font-size:16px; padding-top:12px; }
+
+  .actions{ display:flex; justify-content:space-between; gap:12px; margin-top:24px; }
+  .btn{
+    font-family:'Work Sans', sans-serif; font-size:14px; font-weight:500;
+    padding:11px 22px; border-radius:999px; border:1px solid var(--line);
+    background:var(--surface); color:var(--ink); cursor:pointer;
+    transition:transform .1s ease;
+  }
+  .btn:active{ transform:scale(.98); }
+  .btn:focus-visible{ outline:2px solid var(--berry); outline-offset:2px; }
+  .btn.primary{ background:var(--berry); color:#fff; border-color:var(--berry); }
+  .btn.primary:hover{ background:var(--berry-dark); }
+  .btn.ghost{ background:transparent; color:var(--ink-soft); border-color:transparent; }
+  .btn[disabled]{ opacity:.45; cursor:not-allowed; }
+
+  .toast{
+    position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(20px);
+    background:var(--ink); color:#fff; padding:12px 22px; border-radius:999px;
+    font-size:13px; opacity:0; pointer-events:none; transition:opacity .25s ease, transform .25s ease;
+    font-family:'Work Sans', sans-serif; max-width:90%; text-align:center;
+  }
+  .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+  /* ---------- Financeiro ---------- */
+  .kpi-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(160px,1fr)); gap:14px; margin-bottom:22px; }
+  .kpi{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:16px 18px;
+  }
+  .kpi .label{ font-size:12px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.06em; font-family:'JetBrains Mono', monospace; }
+  .kpi .value{ font-family:'Fraunces', serif; font-size:26px; margin-top:6px; }
+  .kpi.receita .value{ color:var(--sage); }
+  .kpi.despesa .value{ color:var(--despesa); }
+
+  .section-title{ font-size:16px; margin:30px 0 12px; }
+
+  table.ledger{ width:100%; border-collapse:collapse; font-size:13.5px; }
+  table.ledger th{
+    text-align:left; font-family:'JetBrains Mono', monospace; font-size:11px;
+    text-transform:uppercase; letter-spacing:.06em; color:var(--ink-soft);
+    padding:8px 10px; border-bottom:1px solid var(--line);
+  }
+  table.ledger td{ padding:10px; border-bottom:1px solid var(--line); }
+  table.ledger td.num{ text-align:right; font-family:'JetBrains Mono', monospace; }
+  table.ledger tr:last-child td{ border-bottom:none; }
+  .tag{
+    display:inline-flex; align-items:center; gap:4px; font-size:11px; padding:3px 8px;
+    border-radius:999px; font-family:'JetBrains Mono', monospace;
+  }
+  .tag.receita{ background:var(--sage-bg); color:#3F5C3D; }
+  .tag.despesa{ background:var(--despesa-bg); color:var(--despesa); }
+  .tag.cat-manicure{ background:var(--coral-bg); color:#8A4324; }
+  .tag.cat-pedicure{ background:var(--sage-bg); color:#3F5C3D; }
+  .tag.cat-estetica{ background:var(--gold-bg); color:#7C5A1E; }
+  .tag.cat-suprimentos{ background:#EFEAE5; color:var(--ink-soft); }
+  .tag.status-confirmado{ background:var(--sage-bg); color:#3F5C3D; }
+  .tag.status-pendente{ background:var(--gold-bg); color:#7C5A1E; }
+
+  .manual-form{ display:grid; grid-template-columns:2fr 1fr 1fr 1fr auto; gap:10px; align-items:end; margin-top:14px; }
+  @media (max-width:760px){ .manual-form{ grid-template-columns:1fr 1fr; } }
+  .manual-form .field{ margin-bottom:0; }
+
+  .bars{ display:flex; flex-direction:column; gap:10px; }
+  .bar-row{ display:flex; align-items:center; gap:10px; font-size:13px; }
+  .bar-row .name{ width:160px; flex:none; }
+  .bar-track{ flex:1; height:8px; background:var(--rose); border-radius:999px; overflow:hidden; }
+  .bar-fill{ height:100%; border-radius:999px; background:var(--berry); }
+  .bar-row .val{ width:90px; flex:none; text-align:right; font-family:'JetBrains Mono', monospace; }
+
+  .two-col{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  @media (max-width:760px){ .two-col{ grid-template-columns:1fr; } }
+
+  .empty{ font-size:13px; color:var(--ink-soft); padding:18px 0; text-align:center; }
+
+  /* ---------- Tela inicial / Cadastro / Agenda ---------- */
+  .home-grid{ display:grid; grid-template-columns:2fr 1fr; gap:18px; }
+  @media (max-width:760px){ .home-grid{ grid-template-columns:1fr; } }
+  .quick-links{ display:flex; flex-direction:column; gap:10px; }
+  .quick-link{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:14px 16px; border:1px solid var(--line); border-radius:var(--radius-sm);
+    background:var(--surface); cursor:pointer; font-size:14px; font-weight:500; text-align:left;
+    font-family:'Work Sans', sans-serif; color:var(--ink); width:100%;
+  }
+  .quick-link:hover{ border-color:var(--berry); background:var(--rose); }
+  .quick-link .arrow{ color:var(--berry); font-family:'JetBrains Mono', monospace; }
+
+  .time-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(78px,1fr)); gap:10px; margin-top:14px; }
+  .time-slot{
+    padding:10px; text-align:center; border:1px solid var(--line); border-radius:var(--radius-sm);
+    background:var(--cream); cursor:pointer; font-family:'JetBrains Mono', monospace; font-size:13px;
+  }
+  .time-slot:hover{ border-color:var(--berry); }
+  .time-slot.selected{ border-color:var(--berry); background:var(--rose); color:var(--berry-dark); }
+  .time-slot.busy{ color:var(--ink-soft); text-decoration:line-through; cursor:not-allowed; background:#F4EFE9; }
+
+  .auth-toggle{ display:flex; gap:8px; margin-bottom:18px; }
+  .auth-toggle .btn{ flex:1; }
+  .auth-toggle .btn.active{ background:var(--berry); color:#fff; border-color:var(--berry); }
+
+  .success-box{
+    text-align:center; padding:24px 12px;
+  }
+  .success-box .check{
+    width:48px; height:48px; border-radius:50%; background:var(--sage-bg); color:#3F5C3D;
+    display:flex; align-items:center; justify-content:center; margin:0 auto 14px;
+    font-family:'Fraunces', serif; font-size:24px;
+  }
+  .success-box h3{ margin-bottom:6px; }
+  .success-box p{ color:var(--ink-soft); margin:0 0 20px; }
+  .success-box .actions{ justify-content:center; }
+
+  .indispo-box{
+    border:1px solid var(--gold); background:var(--gold-bg); border-radius:var(--radius-sm);
+    padding:14px 16px; margin-top:14px; font-size:13.5px; color:#7C5A1E;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <h1>BeautyFlow</h1>
+    <span class="tag">v1.0 · sprint 5</span>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Navegação principal">
+    <button class="tab-btn active" data-screen="inicio" role="tab" aria-selected="true">Início</button>
+    <button class="tab-btn" data-screen="cadastro" role="tab" aria-selected="false">Cadastro</button>
+    <button class="tab-btn" data-screen="agenda" role="tab" aria-selected="false">Agenda</button>
+    <button class="tab-btn" data-screen="atendimento" role="tab" aria-selected="false">Atendimento</button>
+    <button class="tab-btn" data-screen="financeiro" role="tab" aria-selected="false">Financeiro</button>
+  </nav>
+  <div class="user-chip">
+    <div class="avatar">FL</div>
+    <span>Fernanda Lima<br>Profissional</span>
+  </div>
+</header>
+
+<main>
+
+  <!-- ======================= TELA PRINCIPAL ======================= -->
+  <section class="screen active" id="screen-inicio">
+    <p class="eyebrow">Tela principal</p>
+    <h2>Visão geral do salão</h2>
+    <p class="lead">Resumo do dia e acesso rápido aos processos do sistema. Os indicadores são atualizados automaticamente conforme os registros de atendimento e financeiro.</p>
+
+    <div class="kpi-grid">
+      <div class="kpi receita">
+        <div class="label">Faturamento do dia</div>
+        <div class="value" id="home-kpi-faturamento">R$ 0,00</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Atendimentos hoje</div>
+        <div class="value" id="home-kpi-atendimentos">0</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Próximos agendamentos</div>
+        <div class="value" id="home-kpi-agendamentos">0</div>
+      </div>
+      <div class="kpi despesa">
+        <div class="label">Despesas do dia</div>
+        <div class="value" id="home-kpi-despesas">R$ 0,00</div>
+      </div>
+    </div>
+
+    <div class="home-grid">
+      <div>
+        <h3 class="section-title" style="margin-top:0;">Próximos agendamentos</h3>
+        <table class="ledger">
+          <thead>
+            <tr><th>Cliente</th><th>Serviço</th><th>Data</th><th>Horário</th><th>Status</th></tr>
+          </thead>
+          <tbody id="home-agenda-body"></tbody>
+        </table>
+      </div>
+      <div>
+        <h3 class="section-title" style="margin-top:0;">Atalhos</h3>
+        <div class="quick-links">
+          <button class="quick-link" data-go="cadastro">Cadastrar nova cliente <span class="arrow">→</span></button>
+          <button class="quick-link" data-go="agenda">Novo agendamento <span class="arrow">→</span></button>
+          <button class="quick-link" data-go="atendimento">Registrar atendimento <span class="arrow">→</span></button>
+          <button class="quick-link" data-go="financeiro">Ver financeiro <span class="arrow">→</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= PROCESSO 1 — CADASTRO DE CLIENTES ======================= -->
+  <section class="screen" id="screen-cadastro">
+    <p class="eyebrow">Processo 1</p>
+    <h2>Cadastro de clientes</h2>
+    <p class="lead">Ponto de entrada do sistema. O cadastro digital substitui as anotações manuais e serve de base para os demais processos.</p>
+
+    <div class="steps" id="cad-step-pills">
+      <div class="step-pill current" data-step="1"><span class="num">1</span> Acessar sistema</div>
+      <div class="step-pill" data-step="2"><span class="num">2</span> Formulário de cadastro</div>
+      <div class="step-pill" data-step="3"><span class="num">3</span> Confirmação</div>
+    </div>
+
+    <div class="card">
+
+      <!-- Atividade 1: Acessar o sistema -->
+      <div class="step-panel active" data-step="1">
+        <h3>Acessar o sistema</h3>
+        <p class="hint">Clientes já cadastradas entram com e-mail e senha. Novas clientes podem iniciar o cadastro.</p>
+        <div class="grid-2" style="margin-top:14px;">
+          <div class="field">
+            <label for="cad-email">E-mail</label>
+            <input type="email" id="cad-email" placeholder="nome@email.com" />
+          </div>
+          <div class="field">
+            <label for="cad-senha">Senha</label>
+            <input type="password" id="cad-senha" placeholder="mínimo 6 caracteres" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Atividade 2: Formulário de cadastro -->
+      <div class="step-panel" data-step="2">
+        <h3>Preencher formulário de cadastro</h3>
+        <div class="grid-2" style="margin-top:14px;">
+          <div class="field">
+            <label for="cad-nome">Nome completo</label>
+            <input type="text" id="cad-nome" placeholder="Nome da cliente" />
+          </div>
+          <div class="field">
+            <label for="cad-tel">Telefone</label>
+            <input type="tel" id="cad-tel" placeholder="(31) 90000-0000" />
+          </div>
+          <div class="field">
+            <label for="cad-email2">E-mail</label>
+            <input type="email" id="cad-email2" placeholder="nome@email.com" />
+          </div>
+          <div class="field">
+            <label for="cad-nasc">Data de nascimento</label>
+            <input type="date" id="cad-nasc" />
+          </div>
+          <div class="field" style="grid-column:1 / -1;">
+            <label for="cad-obs">Observações (opcional)</label>
+            <textarea id="cad-obs" placeholder="Preferências, alergias, etc."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Atividade 3: Confirmação -->
+      <div class="step-panel" data-step="3">
+        <div class="success-box">
+          <div class="check">✓</div>
+          <h3>Cadastro realizado com sucesso!</h3>
+          <p id="cad-confirma-nome">Cliente cadastrada.</p>
+          <div class="actions">
+            <button class="btn primary" type="button" data-go="agenda">Agendar serviço</button>
+            <button class="btn" type="button" data-go="inicio">Voltar ao início</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions" id="cad-nav-actions">
+        <button class="btn ghost" id="cad-btn-voltar" type="button">Voltar</button>
+        <div style="display:flex; gap:10px;">
+          <button class="btn" id="cad-btn-cancelar" type="button">Cancelar</button>
+          <button class="btn primary" id="cad-btn-avancar" type="button">Cadastre-se</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================= PROCESSO 2 — AGENDAMENTO ======================= -->
+  <section class="screen" id="screen-agenda">
+    <p class="eyebrow">Processo 2</p>
+    <h2>Agendamento de atendimento</h2>
+    <p class="lead">Permite agendar um serviço de forma digital, verificando automaticamente a disponibilidade de horários e enviando confirmação à cliente.</p>
+
+    <div class="steps" id="ag-step-pills">
+      <div class="step-pill current" data-step="1"><span class="num">1</span> Dados do agendamento</div>
+      <div class="step-pill" data-step="2"><span class="num">2</span> Canal</div>
+      <div class="step-pill" data-step="3"><span class="num">3</span> Horários disponíveis</div>
+      <div class="step-pill" data-step="4"><span class="num">4</span> Confirmação</div>
+    </div>
+
+    <div class="card">
+
+      <!-- Atividade 3: Informar dados do agendamento -->
+      <div class="step-panel active" data-step="1">
+        <h3>Informar dados do agendamento</h3>
+        <div class="grid-3" style="margin-top:14px;">
+          <div class="field">
+            <label for="ag-cliente">Cliente</label>
+            <select id="ag-cliente"></select>
+          </div>
+          <div class="field">
+            <label for="ag-servico">Serviço desejado</label>
+            <select id="ag-servico"></select>
+          </div>
+          <div class="field">
+            <label for="ag-profissional">Profissional (opcional)</label>
+            <select id="ag-profissional">
+              <option value="">Sem preferência</option>
+              <option>Fernanda Lima</option>
+              <option>Juliana Alves</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="ag-data">Data desejada</label>
+          <input type="date" id="ag-data" />
+        </div>
+      </div>
+
+      <!-- Atividade 4: Selecionar canal de agendamento -->
+      <div class="step-panel" data-step="2">
+        <h3>Selecionar canal de agendamento</h3>
+        <p class="hint">Define como o agendamento está sendo realizado. Por padrão, o sistema assume "Sistema".</p>
+        <div class="field" style="margin-top:14px;">
+          <label for="ag-canal">Canal</label>
+          <select id="ag-canal">
+            <option value="SISTEMA">Sistema</option>
+            <option value="WHATSAPP">WhatsApp</option>
+            <option value="TELEFONE">Telefone</option>
+            <option value="PRESENCIAL">Presencial</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Atividade 5/6/7/8: Exibir horários, selecionar, verificar disponibilidade -->
+      <div class="step-panel" data-step="3">
+        <h3>Horários disponíveis</h3>
+        <p class="hint">Horários marcados com risco já estão ocupados. Ao selecionar um horário ocupado, o sistema informa a indisponibilidade e sugere alternativas.</p>
+        <div class="time-grid" id="ag-time-grid"></div>
+        <div class="indispo-box" id="ag-indispo" style="display:none;">
+          Horário indisponível. Selecione outro horário entre as opções livres acima.
+        </div>
+      </div>
+
+      <!-- Atividade 9/10/11: Registrar agendamento, atualizar agenda, enviar confirmação -->
+      <div class="step-panel" data-step="4">
+        <h3>Confirmar agendamento</h3>
+        <table class="summary-table" style="margin-top:14px;">
+          <tr><td>Cliente</td><td id="ag-conf-cliente">—</td></tr>
+          <tr><td>Serviço</td><td id="ag-conf-servico">—</td></tr>
+          <tr><td>Profissional</td><td id="ag-conf-profissional">—</td></tr>
+          <tr><td>Data</td><td id="ag-conf-data">—</td></tr>
+          <tr><td>Horário</td><td id="ag-conf-horario">—</td></tr>
+          <tr><td>Canal</td><td id="ag-conf-canal">—</td></tr>
+        </table>
+        <p class="hint" style="margin-top:10px;">Ao confirmar, a agenda é atualizada e uma mensagem de confirmação é enviada automaticamente à cliente.</p>
+      </div>
+
+      <div class="actions">
+        <button class="btn ghost" id="ag-btn-voltar" type="button">Voltar</button>
+        <div style="display:flex; gap:10px;">
+          <button class="btn" id="ag-btn-cancelar" type="button">Cancelar</button>
+          <button class="btn primary" id="ag-btn-avancar" type="button">Continuar</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================= PROCESSO 3 — REGISTRO DE ATENDIMENTO ======================= -->
+  <section class="screen" id="screen-atendimento">
+    <p class="eyebrow">Processo 3</p>
+    <h2>Registro de atendimento</h2>
+    <p class="lead">Vincule o serviço realizado à cliente atendida. O valor é preenchido automaticamente e o lançamento financeiro é gerado ao confirmar.</p>
+
+    <div class="steps" id="step-pills">
+      <div class="step-pill current" data-step="1"><span class="num">1</span> Cliente</div>
+      <div class="step-pill" data-step="2"><span class="num">2</span> Serviço</div>
+      <div class="step-pill" data-step="3"><span class="num">3</span> Pagamento</div>
+      <div class="step-pill" data-step="4"><span class="num">4</span> Observações</div>
+      <div class="step-pill" data-step="5"><span class="num">5</span> Confirmação</div>
+    </div>
+
+    <div class="card">
+
+      <!-- STEP 1: cliente -->
+      <div class="step-panel active" data-step="1">
+        <h3>Selecionar cliente</h3>
+        <p class="hint">Pesquise por nome, telefone ou CPF. Se a cliente ainda não estiver cadastrada, use "Nova cliente".</p>
+        <div class="field" style="margin-top:14px;">
+          <label for="busca-cliente">Buscar cliente</label>
+          <input type="text" id="busca-cliente" placeholder="Ex.: Ana, (31) 99111..." />
+        </div>
+        <div class="client-list" id="client-list"></div>
+
+        <details style="margin-top:16px;">
+          <summary style="cursor:pointer; font-size:13px; color:var(--berry-dark); font-weight:500;">+ Nova cliente</summary>
+          <div class="grid-2" style="margin-top:14px;">
+            <div class="field">
+              <label for="nc-nome">Nome completo</label>
+              <input type="text" id="nc-nome" placeholder="Nome da cliente" />
+            </div>
+            <div class="field">
+              <label for="nc-tel">Telefone</label>
+              <input type="tel" id="nc-tel" placeholder="(31) 90000-0000" />
+            </div>
+            <div class="field">
+              <label for="nc-cpf">CPF (opcional)</label>
+              <input type="text" id="nc-cpf" placeholder="000.000.000-00" />
+            </div>
+            <div class="field">
+              <label for="nc-nasc">Data de nascimento (opcional)</label>
+              <input type="date" id="nc-nasc" />
+            </div>
+            <div class="field" style="grid-column:1 / -1;">
+              <label for="nc-obs">Observações da cliente</label>
+              <textarea id="nc-obs" placeholder="Preferências, alergias, etc."></textarea>
+            </div>
+          </div>
+          <button class="btn primary" type="button" id="btn-salvar-cliente">Salvar cliente</button>
+        </details>
+      </div>
+
+      <!-- STEP 2: serviço -->
+      <div class="step-panel" data-step="2">
+        <h3>Selecionar serviço realizado</h3>
+        <p class="hint">O valor do serviço é associado automaticamente. A categoria indica o módulo do financeiro afetado.</p>
+        <div class="service-grid" id="service-grid" style="margin-top:14px;"></div>
+        <div class="field" style="margin-top:18px;">
+          <label for="profissional">Profissional responsável</label>
+          <select id="profissional">
+            <option>Fernanda Lima</option>
+            <option>Juliana Alves</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- STEP 3: pagamento -->
+      <div class="step-panel" data-step="3">
+        <h3>Pagamento e desconto</h3>
+        <div class="grid-2" style="margin-top:14px;">
+          <div class="field">
+            <label for="forma-pagamento">Forma de pagamento</label>
+            <select id="forma-pagamento">
+              <option value="DINHEIRO">Dinheiro</option>
+              <option value="PIX">Pix</option>
+              <option value="CARTAO_DEBITO">Cartão de débito</option>
+              <option value="CARTAO_CREDITO">Cartão de crédito</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="desconto">Desconto (R$)</label>
+            <input type="number" id="desconto" min="0" step="0.5" value="0" />
+          </div>
+        </div>
+        <div class="card" style="background:var(--cream); border-style:dashed;">
+          <table class="summary-table">
+            <tr><td>Valor do serviço</td><td id="resumo-valor-servico">R$ 0,00</td></tr>
+            <tr><td>Desconto aplicado</td><td id="resumo-desconto">- R$ 0,00</td></tr>
+            <tr><td>Valor final</td><td id="resumo-valor-final">R$ 0,00</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- STEP 4: observações -->
+      <div class="step-panel" data-step="4">
+        <h3>Observações do atendimento</h3>
+        <p class="hint">Opcional. Detalhes específicos do serviço prestado nesta visita.</p>
+        <div class="field" style="margin-top:14px;">
+          <label for="obs-atendimento">Observações</label>
+          <textarea id="obs-atendimento" placeholder="Ex.: decoração personalizada, pedido especial..."></textarea>
+        </div>
+      </div>
+
+      <!-- STEP 5: confirmação -->
+      <div class="step-panel" data-step="5">
+        <h3>Confirmar registro</h3>
+        <p class="hint">Revise as informações antes de salvar. Ao confirmar, o histórico da cliente e o financeiro são atualizados automaticamente.</p>
+        <table class="summary-table" style="margin-top:14px;">
+          <tr><td>Cliente</td><td id="conf-cliente">—</td></tr>
+          <tr><td>Serviço</td><td id="conf-servico">—</td></tr>
+          <tr><td>Profissional</td><td id="conf-profissional">—</td></tr>
+          <tr><td>Forma de pagamento</td><td id="conf-pagamento">—</td></tr>
+          <tr><td>Observações</td><td id="conf-obs">—</td></tr>
+          <tr><td>Valor final</td><td id="conf-valor">R$ 0,00</td></tr>
+        </table>
+      </div>
+
+      <div class="actions">
+        <button class="btn ghost" id="btn-voltar" type="button">Voltar</button>
+        <div style="display:flex; gap:10px;">
+          <button class="btn" id="btn-cancelar" type="button">Cancelar</button>
+          <button class="btn primary" id="btn-avancar" type="button">Avançar</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================= PROCESSO 4 — CONTROLE FINANCEIRO ======================= -->
+  <section class="screen" id="screen-financeiro">
+    <p class="eyebrow">Processo 4</p>
+    <h2>Controle financeiro</h2>
+    <p class="lead">Lançamentos gerados automaticamente pelos atendimentos, ajustes manuais e indicadores de desempenho do salão.</p>
+
+    <div class="kpi-grid">
+      <div class="kpi receita">
+        <div class="label">Faturamento bruto</div>
+        <div class="value" id="kpi-faturamento">R$ 0,00</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Total de atendimentos</div>
+        <div class="value" id="kpi-atendimentos">0</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Ticket médio</div>
+        <div class="value" id="kpi-ticket">R$ 0,00</div>
+      </div>
+      <div class="kpi despesa">
+        <div class="label">Despesas</div>
+        <div class="value" id="kpi-despesas">R$ 0,00</div>
+      </div>
+    </div>
+
+    <h3 class="section-title">Lançamentos do dia</h3>
+    <table class="ledger">
+      <thead>
+        <tr><th>Descrição</th><th>Categoria</th><th>Pagamento</th><th>Tipo</th><th style="text-align:right;">Valor</th></tr>
+      </thead>
+      <tbody id="ledger-body"></tbody>
+    </table>
+
+    <h3 class="section-title">Adicionar lançamento manual</h3>
+    <div class="manual-form">
+      <div class="field">
+        <label for="man-desc">Descrição</label>
+        <input type="text" id="man-desc" placeholder="Ex.: Compra de produtos" />
+      </div>
+      <div class="field">
+        <label for="man-cat">Categoria</label>
+        <select id="man-cat">
+          <option>Suprimentos</option>
+          <option>Manutenção</option>
+          <option>Marketing</option>
+          <option>Outros</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="man-tipo">Tipo</label>
+        <select id="man-tipo">
+          <option value="DESPESA">Despesa</option>
+          <option value="RECEITA">Receita</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="man-valor">Valor (R$)</label>
+        <input type="number" id="man-valor" min="0" step="0.5" placeholder="0,00" />
+      </div>
+      <button class="btn primary" id="btn-add-lancamento" type="button">Salvar lançamento</button>
+    </div>
+
+    <div class="two-col" style="margin-top:34px;">
+      <div>
+        <h3 class="section-title" style="margin-top:0;">Faturamento por categoria</h3>
+        <div class="bars" id="bars-categoria"></div>
+      </div>
+      <div>
+        <h3 class="section-title" style="margin-top:0;">Desempenho por profissional</h3>
+        <div class="bars" id="bars-profissional"></div>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // ---------------------------------------------------------------
+  // Dados de exemplo (alinhados ao script src/db/beautyflow.sql)
+  // ---------------------------------------------------------------
+  const clientes = [
+    { id:1, nome:'Ana Beatriz Costa', telefone:'(31) 99111-1111', cpf:'111.111.111-11' },
+    { id:2, nome:'Bruna Ferreira', telefone:'(31) 99222-2222', cpf:'222.222.222-22' },
+    { id:3, nome:'Carla Mendes', telefone:'(31) 99333-3333', cpf:'333.333.333-33' },
+    { id:4, nome:'Débora Martins', telefone:'(31) 99444-4444', cpf:'444.444.444-44' },
+    { id:5, nome:'Eduarda Rocha', telefone:'(31) 99555-5555', cpf:'555.555.555-55' },
+    { id:6, nome:'Fabiana Pires', telefone:'(31) 99666-6666', cpf:'666.666.666-66' },
+    { id:7, nome:'Gabriela Tavares', telefone:'(31) 99777-7777', cpf:'777.777.777-77' },
+    { id:8, nome:'Helena Castro', telefone:'(31) 99888-8888', cpf:'888.888.888-88' },
+  ];
+
+  const servicos = [
+    { id:1, nome:'Manicure Simples', categoria:'Manicure', valor:30.00 },
+    { id:2, nome:'Manicure em Gel', categoria:'Manicure', valor:50.00 },
+    { id:3, nome:'Pedicure Simples', categoria:'Pedicure', valor:35.00 },
+    { id:4, nome:'Pedicure com Spa', categoria:'Pedicure', valor:60.00 },
+    { id:5, nome:'Esmaltação em Gel', categoria:'Manicure', valor:45.00 },
+    { id:6, nome:'Alongamento em Fibra', categoria:'Manicure', valor:90.00 },
+    { id:7, nome:'Design de Sobrancelha', categoria:'Estética', valor:25.00 },
+    { id:8, nome:'Massagem Relaxante de Pés', categoria:'Estética', valor:40.00 },
+  ];
+
+  const catClass = { Manicure:'cat-manicure', Pedicure:'cat-pedicure', 'Estética':'cat-estetica', Suprimentos:'cat-suprimentos' };
+  const catSwatch = { Manicure:'manicure', Pedicure:'pedicure', 'Estética':'estetica' };
+
+  // Lançamentos iniciais do dia (refletem a carga do banco)
+  let lancamentos = [
+    { desc:'Manicure em Gel - Carla Mendes', cat:'Manicure', pagamento:'Cartão de débito', tipo:'RECEITA', valor:45.00, profissional:'Fernanda Lima' },
+    { desc:'Pedicure com Spa - Eduarda Rocha', cat:'Pedicure', pagamento:'Cartão de crédito', tipo:'RECEITA', valor:60.00, profissional:'Fernanda Lima' },
+    { desc:'Alongamento em Fibra - Fabiana Pires', cat:'Manicure', pagamento:'Pix', tipo:'RECEITA', valor:80.00, profissional:'Juliana Alves' },
+    { desc:'Design de Sobrancelha - Gabriela Tavares', cat:'Estética', pagamento:'Dinheiro', tipo:'RECEITA', valor:25.00, profissional:'Fernanda Lima' },
+    { desc:'Compra de esmaltes e produtos', cat:'Suprimentos', pagamento:'Pix', tipo:'DESPESA', valor:120.00, profissional:null },
+  ];
+
+  let atendimentos = [
+    { profissional:'Fernanda Lima', valor:45.00 },
+    { profissional:'Fernanda Lima', valor:60.00 },
+    { profissional:'Juliana Alves', valor:80.00 },
+    { profissional:'Fernanda Lima', valor:25.00 },
+  ];
+
+  // Agenda inicial (Processo 2)
+  let agendamentos = [
+    { cliente:'Ana Beatriz Costa', servico:'Pedicure com Spa', data:'2026-06-10', horario:'10:00', status:'CONFIRMADO' },
+    { cliente:'Carla Mendes', servico:'Esmaltação em Gel', data:'2026-06-12', horario:'13:00', status:'PENDENTE' },
+  ];
+
+  const horariosBase = ['09:00','09:30','10:00','10:30','11:00','11:30','14:00','14:30','15:00','15:30','16:00','16:30'];
+  const horariosOcupados = ['10:00','15:00'];
+
+  // ---------------------------------------------------------------
+  // Navegação entre telas
+  // ---------------------------------------------------------------
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  function goToScreen(name){
+    tabBtns.forEach(b => {
+      const active = b.dataset.screen === name;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('screen-' + name).classList.add('active');
+    if (name === 'financeiro') renderFinanceiro();
+    if (name === 'inicio') renderInicio();
+    if (name === 'agenda') populateAgendaSelects();
+  }
+  tabBtns.forEach(btn => btn.addEventListener('click', () => goToScreen(btn.dataset.screen)));
+  document.querySelectorAll('[data-go]').forEach(btn => btn.addEventListener('click', () => goToScreen(btn.dataset.go)));
+
+  // ---------------------------------------------------------------
+  // TELA PRINCIPAL
+  // ---------------------------------------------------------------
+  function renderInicio(){
+    const receitas = lancamentos.filter(l => l.tipo === 'RECEITA');
+    const despesas = lancamentos.filter(l => l.tipo === 'DESPESA');
+    const faturamento = receitas.reduce((s,l) => s + l.valor, 0);
+    const totalDespesas = despesas.reduce((s,l) => s + l.valor, 0);
+
+    document.getElementById('home-kpi-faturamento').textContent = formatMoney(faturamento);
+    document.getElementById('home-kpi-atendimentos').textContent = atendimentos.length;
+    document.getElementById('home-kpi-agendamentos').textContent = agendamentos.length;
+    document.getElementById('home-kpi-despesas').textContent = formatMoney(totalDespesas);
+
+    const body = document.getElementById('home-agenda-body');
+    body.innerHTML = '';
+    if (!agendamentos.length){
+      body.innerHTML = '<tr><td colspan="5" class="empty">Nenhum agendamento futuro.</td></tr>';
+      return;
+    }
+    agendamentos.forEach(a => {
+      const tr = document.createElement('tr');
+      const statusClass = a.status === 'CONFIRMADO' ? 'status-confirmado' : 'status-pendente';
+      const statusLabel = a.status === 'CONFIRMADO' ? 'Confirmado' : 'Pendente';
+      tr.innerHTML = `
+        <td>${a.cliente}</td>
+        <td>${a.servico}</td>
+        <td>${formatDate(a.data)}</td>
+        <td>${a.horario}</td>
+        <td><span class="tag ${statusClass}">${statusLabel}</span></td>`;
+      body.appendChild(tr);
+    });
+  }
+
+  function formatDate(iso){
+    const [y,m,d] = iso.split('-');
+    return `${d}/${m}/${y}`;
+  }
+
+  // ---------------------------------------------------------------
+  // PROCESSO 1 — CADASTRO DE CLIENTES
+  // ---------------------------------------------------------------
+  let cadStep = 1;
+  const cadTotalSteps = 3;
+
+  function goToCadStep(step){
+    cadStep = step;
+    document.querySelectorAll('#screen-cadastro .step-panel').forEach(p => p.classList.toggle('active', Number(p.dataset.step) === step));
+    document.querySelectorAll('#cad-step-pills .step-pill').forEach(p => {
+      const n = Number(p.dataset.step);
+      p.classList.toggle('current', n === step);
+      p.classList.toggle('done', n < step);
+    });
+    const nav = document.getElementById('cad-nav-actions');
+    const avancar = document.getElementById('cad-btn-avancar');
+    document.getElementById('cad-btn-voltar').disabled = step === 1;
+
+    if (step === 1){ avancar.textContent = 'Cadastre-se'; nav.style.display = 'flex'; }
+    else if (step === 2){ avancar.textContent = 'Salvar'; nav.style.display = 'flex'; }
+    else { nav.style.display = 'none'; }
+  }
+
+  document.getElementById('cad-btn-voltar').addEventListener('click', () => { if (cadStep > 1) goToCadStep(cadStep - 1); });
+  document.getElementById('cad-btn-cancelar').addEventListener('click', () => {
+    document.getElementById('cad-email').value = '';
+    document.getElementById('cad-senha').value = '';
+    document.getElementById('cad-nome').value = '';
+    document.getElementById('cad-tel').value = '';
+    document.getElementById('cad-email2').value = '';
+    document.getElementById('cad-nasc').value = '';
+    document.getElementById('cad-obs').value = '';
+    goToCadStep(1);
+    showToast('Cadastro cancelado.');
+  });
+
+  document.getElementById('cad-btn-avancar').addEventListener('click', () => {
+    if (cadStep === 1){ goToCadStep(2); return; }
+    if (cadStep === 2){
+      const nome = document.getElementById('cad-nome').value.trim();
+      const tel = document.getElementById('cad-tel').value.trim();
+      if (!nome || !tel){ showToast('Informe ao menos nome e telefone.'); return; }
+      const novo = { id: clientes.length + 1, nome, telefone: tel, cpf: '' };
+      clientes.unshift(novo);
+      document.getElementById('cad-confirma-nome').textContent = `${nome} já pode ser selecionada para agendamentos e atendimentos.`;
+      renderClientList();
+      populateAgendaSelects();
+      goToCadStep(3);
+    }
+  });
+
+  // ---------------------------------------------------------------
+  // PROCESSO 2 — AGENDAMENTO
+  // ---------------------------------------------------------------
+  let agStep = 1;
+  const agTotalSteps = 4;
+  let selectedHorario = null;
+
+  function populateAgendaSelects(){
+    const clienteSel = document.getElementById('ag-cliente');
+    clienteSel.innerHTML = clientes.map(c => `<option>${c.nome}</option>`).join('');
+    const servicoSel = document.getElementById('ag-servico');
+    servicoSel.innerHTML = servicos.map(s => `<option>${s.nome}</option>`).join('');
+  }
+
+  function renderTimeGrid(){
+    const grid = document.getElementById('ag-time-grid');
+    grid.innerHTML = '';
+    horariosBase.forEach(h => {
+      const busy = horariosOcupados.includes(h);
+      const slot = document.createElement('div');
+      slot.className = 'time-slot' + (busy ? ' busy' : '') + (selectedHorario === h && !busy ? ' selected' : '');
+      slot.textContent = h;
+      slot.addEventListener('click', () => {
+        const indispo = document.getElementById('ag-indispo');
+        if (busy){ indispo.style.display = 'block'; return; }
+        indispo.style.display = 'none';
+        selectedHorario = h;
+        renderTimeGrid();
+      });
+      grid.appendChild(slot);
+    });
+  }
+
+  function goToAgStep(step){
+    agStep = step;
+    document.querySelectorAll('#screen-agenda .step-panel').forEach(p => p.classList.toggle('active', Number(p.dataset.step) === step));
+    document.querySelectorAll('#ag-step-pills .step-pill').forEach(p => {
+      const n = Number(p.dataset.step);
+      p.classList.toggle('current', n === step);
+      p.classList.toggle('done', n < step);
+    });
+    document.getElementById('ag-btn-voltar').disabled = step === 1;
+    document.getElementById('ag-btn-avancar').textContent = step === agTotalSteps ? 'Confirmar agendamento' : 'Continuar';
+    if (step === 3) renderTimeGrid();
+    if (step === 4) updateAgConfirmacao();
+  }
+
+  function updateAgConfirmacao(){
+    document.getElementById('ag-conf-cliente').textContent = document.getElementById('ag-cliente').value;
+    document.getElementById('ag-conf-servico').textContent = document.getElementById('ag-servico').value;
+    const prof = document.getElementById('ag-profissional').value;
+    document.getElementById('ag-conf-profissional').textContent = prof || 'Sem preferência';
+    const data = document.getElementById('ag-data').value;
+    document.getElementById('ag-conf-data').textContent = data ? formatDate(data) : '—';
+    document.getElementById('ag-conf-horario').textContent = selectedHorario || '—';
+    const canalSel = document.getElementById('ag-canal');
+    document.getElementById('ag-conf-canal').textContent = canalSel.options[canalSel.selectedIndex].text;
+  }
+
+  document.getElementById('ag-btn-voltar').addEventListener('click', () => { if (agStep > 1) goToAgStep(agStep - 1); });
+
+  document.getElementById('ag-btn-cancelar').addEventListener('click', () => {
+    selectedHorario = null;
+    document.getElementById('ag-data').value = '';
+    document.getElementById('ag-profissional').value = '';
+    document.getElementById('ag-indispo').style.display = 'none';
+    goToAgStep(1);
+    showToast('Agendamento cancelado.');
+  });
+
+  document.getElementById('ag-btn-avancar').addEventListener('click', () => {
+    if (agStep === 1){
+      if (!document.getElementById('ag-data').value){ showToast('Informe a data desejada.'); return; }
+      goToAgStep(2); return;
+    }
+    if (agStep === 2){ goToAgStep(3); return; }
+    if (agStep === 3){
+      if (!selectedHorario){ showToast('Selecione um horário disponível.'); return; }
+      goToAgStep(4); return;
+    }
+    // Confirmar agendamento -> atualiza agenda + envia confirmação
+    agendamentos.unshift({
+      cliente: document.getElementById('ag-cliente').value,
+      servico: document.getElementById('ag-servico').value,
+      data: document.getElementById('ag-data').value,
+      horario: selectedHorario,
+      status: 'CONFIRMADO'
+    });
+    showToast('Agendamento confirmado! Confirmação enviada via ' + document.getElementById('ag-canal').options[document.getElementById('ag-canal').selectedIndex].text + '.');
+    selectedHorario = null;
+    document.getElementById('ag-data').value = '';
+    document.getElementById('ag-profissional').value = '';
+    document.getElementById('ag-indispo').style.display = 'none';
+    goToAgStep(1);
+  });
+
+  // ---------------------------------------------------------------
+  // PROCESSO 3 — Wizard de atendimento
+  // ---------------------------------------------------------------
+  let currentStep = 1;
+  const totalSteps = 5;
+  let selectedClient = null;
+  let selectedService = null;
+
+  function renderClientList(filter=''){
+    const list = document.getElementById('client-list');
+    list.innerHTML = '';
+    const f = filter.trim().toLowerCase();
+    clientes
+      .filter(c => !f || c.nome.toLowerCase().includes(f) || c.telefone.includes(f) || c.cpf.includes(f))
+      .forEach(c => {
+        const row = document.createElement('div');
+        row.className = 'client-row' + (selectedClient && selectedClient.id === c.id ? ' selected' : '');
+        row.innerHTML = `<span>${c.nome}</span><span class="meta">${c.telefone}</span>`;
+        row.addEventListener('click', () => { selectedClient = c; renderClientList(document.getElementById('busca-cliente').value); });
+        list.appendChild(row);
+      });
+    if (!list.children.length){
+      list.innerHTML = '<div class="empty">Nenhuma cliente encontrada. Use "+ Nova cliente" para cadastrar.</div>';
+    }
+  }
+  document.getElementById('busca-cliente').addEventListener('input', e => renderClientList(e.target.value));
+
+  document.getElementById('btn-salvar-cliente').addEventListener('click', () => {
+    const nome = document.getElementById('nc-nome').value.trim();
+    const tel = document.getElementById('nc-tel').value.trim();
+    if (!nome || !tel){ showToast('Informe nome e telefone para salvar a cliente.'); return; }
+    const novo = { id: clientes.length + 1, nome, telefone: tel, cpf: document.getElementById('nc-cpf').value.trim() };
+    clientes.unshift(novo);
+    selectedClient = novo;
+    document.getElementById('busca-cliente').value = '';
+    renderClientList();
+    populateAgendaSelects();
+    showToast('Cliente cadastrada e selecionada.');
+  });
+
+  function renderServiceGrid(){
+    const grid = document.getElementById('service-grid');
+    grid.innerHTML = '';
+    servicos.forEach(s => {
+      const card = document.createElement('div');
+      card.className = 'service-card' + (selectedService && selectedService.id === s.id ? ' selected' : '');
+      card.innerHTML = `
+        <div class="name"><span class="swatch ${catSwatch[s.categoria]}"></span>${s.nome}</div>
+        <div class="cat">${s.categoria}</div>
+        <div class="price">R$ ${s.valor.toFixed(2).replace('.', ',')}</div>`;
+      card.addEventListener('click', () => { selectedService = s; renderServiceGrid(); updatePagamentoResumo(); });
+      grid.appendChild(card);
+    });
+  }
+
+  function updatePagamentoResumo(){
+    const valor = selectedService ? selectedService.valor : 0;
+    const desconto = parseFloat(document.getElementById('desconto').value || 0);
+    const final = Math.max(valor - desconto, 0);
+    document.getElementById('resumo-valor-servico').textContent = formatMoney(valor);
+    document.getElementById('resumo-desconto').textContent = '- ' + formatMoney(desconto);
+    document.getElementById('resumo-valor-final').textContent = formatMoney(final);
+  }
+  document.getElementById('desconto').addEventListener('input', updatePagamentoResumo);
+
+  function updateConfirmacao(){
+    document.getElementById('conf-cliente').textContent = selectedClient ? selectedClient.nome : '—';
+    document.getElementById('conf-servico').textContent = selectedService ? `${selectedService.nome} (${selectedService.categoria})` : '—';
+    document.getElementById('conf-profissional').textContent = document.getElementById('profissional').value;
+    const formaSelect = document.getElementById('forma-pagamento');
+    document.getElementById('conf-pagamento').textContent = formaSelect.options[formaSelect.selectedIndex].text;
+    document.getElementById('conf-obs').textContent = document.getElementById('obs-atendimento').value.trim() || 'Nenhuma';
+    const valor = selectedService ? selectedService.valor : 0;
+    const desconto = parseFloat(document.getElementById('desconto').value || 0);
+    document.getElementById('conf-valor').textContent = formatMoney(Math.max(valor - desconto, 0));
+  }
+
+  function goToStep(step){
+    currentStep = step;
+    document.querySelectorAll('#screen-atendimento .step-panel').forEach(p => p.classList.toggle('active', Number(p.dataset.step) === step));
+    document.querySelectorAll('#step-pills .step-pill').forEach(p => {
+      const n = Number(p.dataset.step);
+      p.classList.toggle('current', n === step);
+      p.classList.toggle('done', n < step);
+    });
+    document.getElementById('btn-voltar').disabled = step === 1;
+    document.getElementById('btn-avancar').textContent = step === totalSteps ? 'Confirmar atendimento' : 'Avançar';
+    if (step === 5) updateConfirmacao();
+  }
+
+  document.getElementById('btn-voltar').addEventListener('click', () => { if (currentStep > 1) goToStep(currentStep - 1); });
+
+  document.getElementById('btn-avancar').addEventListener('click', () => {
+    if (currentStep === 1 && !selectedClient){ showToast('Selecione ou cadastre uma cliente para continuar.'); return; }
+    if (currentStep === 2 && !selectedService){ showToast('Selecione o serviço realizado.'); return; }
+
+    if (currentStep < totalSteps){ goToStep(currentStep + 1); return; }
+
+    // Confirmar atendimento -> gera lançamento financeiro
+    const valor = selectedService.valor;
+    const desconto = parseFloat(document.getElementById('desconto').value || 0);
+    const final = Math.max(valor - desconto, 0);
+    const formaSelect = document.getElementById('forma-pagamento');
+    const profissional = document.getElementById('profissional').value;
+
+    lancamentos.unshift({
+      desc: `${selectedService.nome} - ${selectedClient.nome}`,
+      cat: selectedService.categoria,
+      pagamento: formaSelect.options[formaSelect.selectedIndex].text,
+      tipo: 'RECEITA',
+      valor: final,
+      profissional
+    });
+    atendimentos.unshift({ profissional, valor: final });
+
+    showToast('Atendimento registrado. Financeiro atualizado.');
+
+    // reset wizard
+    selectedClient = null; selectedService = null;
+    document.getElementById('busca-cliente').value = '';
+    document.getElementById('desconto').value = 0;
+    document.getElementById('obs-atendimento').value = '';
+    renderClientList(); renderServiceGrid(); updatePagamentoResumo();
+    goToStep(1);
+  });
+
+  document.getElementById('btn-cancelar').addEventListener('click', () => {
+    selectedClient = null; selectedService = null;
+    document.getElementById('busca-cliente').value = '';
+    document.getElementById('desconto').value = 0;
+    document.getElementById('obs-atendimento').value = '';
+    renderClientList(); renderServiceGrid(); updatePagamentoResumo();
+    goToStep(1);
+    showToast('Registro cancelado.');
+  });
+
+  // ---------------------------------------------------------------
+  // PROCESSO 4 — Financeiro
+  // ---------------------------------------------------------------
+  function formatMoney(v){
+    return 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits:2, maximumFractionDigits:2 });
+  }
+
+  document.getElementById('btn-add-lancamento').addEventListener('click', () => {
+    const desc = document.getElementById('man-desc').value.trim();
+    const cat = document.getElementById('man-cat').value;
+    const tipo = document.getElementById('man-tipo').value;
+    const valor = parseFloat(document.getElementById('man-valor').value || 0);
+    if (!desc || !valor){ showToast('Informe descrição e valor do lançamento.'); return; }
+    lancamentos.unshift({ desc, cat, pagamento: '—', tipo, valor, profissional: null });
+    document.getElementById('man-desc').value = '';
+    document.getElementById('man-valor').value = '';
+    renderFinanceiro();
+    showToast('Lançamento adicionado.');
+  });
+
+  function renderFinanceiro(){
+    const receitas = lancamentos.filter(l => l.tipo === 'RECEITA');
+    const despesas = lancamentos.filter(l => l.tipo === 'DESPESA');
+    const faturamento = receitas.reduce((s,l) => s + l.valor, 0);
+    const totalDespesas = despesas.reduce((s,l) => s + l.valor, 0);
+    const ticket = atendimentos.length ? (atendimentos.reduce((s,a) => s + a.valor, 0) / atendimentos.length) : 0;
+
+    document.getElementById('kpi-faturamento').textContent = formatMoney(faturamento);
+    document.getElementById('kpi-atendimentos').textContent = atendimentos.length;
+    document.getElementById('kpi-ticket').textContent = formatMoney(ticket);
+    document.getElementById('kpi-despesas').textContent = formatMoney(totalDespesas);
+
+    const body = document.getElementById('ledger-body');
+    body.innerHTML = '';
+    lancamentos.forEach(l => {
+      const tr = document.createElement('tr');
+      const sinal = l.tipo === 'RECEITA' ? '' : '- ';
+      tr.innerHTML = `
+        <td>${l.desc}</td>
+        <td><span class="tag ${catClass[l.cat] || ''}">${l.cat}</span></td>
+        <td>${l.pagamento}</td>
+        <td><span class="tag ${l.tipo === 'RECEITA' ? 'receita' : 'despesa'}">${l.tipo === 'RECEITA' ? 'Receita' : 'Despesa'}</span></td>
+        <td class="num">${sinal}${formatMoney(l.valor)}</td>`;
+      body.appendChild(tr);
+    });
+
+    const porCategoria = {};
+    receitas.forEach(l => { porCategoria[l.cat] = (porCategoria[l.cat] || 0) + l.valor; });
+    renderBars('bars-categoria', porCategoria, faturamento);
+
+    const porProfissional = {};
+    atendimentos.forEach(a => { porProfissional[a.profissional] = (porProfissional[a.profissional] || 0) + a.valor; });
+    const totalAtend = Object.values(porProfissional).reduce((s,v) => s+v, 0);
+    renderBars('bars-profissional', porProfissional, totalAtend);
+  }
+
+  function renderBars(containerId, data, total){
+    const el = document.getElementById(containerId);
+    el.innerHTML = '';
+    const entries = Object.entries(data).sort((a,b) => b[1]-a[1]);
+    if (!entries.length){ el.innerHTML = '<div class="empty">Sem dados no período.</div>'; return; }
+    entries.forEach(([name, val]) => {
+      const pct = total ? (val/total*100) : 0;
+      const row = document.createElement('div');
+      row.className = 'bar-row';
+      row.innerHTML = `
+        <div class="name">${name}</div>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct.toFixed(0)}%"></div></div>
+        <div class="val">${formatMoney(val)}</div>`;
+      el.appendChild(row);
+    });
+  }
+
+  // ---------------------------------------------------------------
+  // Toast
+  // ---------------------------------------------------------------
+  let toastTimer;
+  function showToast(msg){
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  // ---------------------------------------------------------------
+  // Init
+  // ---------------------------------------------------------------
+  renderClientList();
+  renderServiceGrid();
+  updatePagamentoResumo();
+  renderFinanceiro();
+  renderInicio();
+  populateAgendaSelects();
+  goToCadStep(1);
+  goToAgStep(1);
+</script>
+
+</body>
+</html>
