@@ -28,6 +28,8 @@ O back-end, desenvolvido em Java Spring Boot, é responsável por validar os dad
 
 Após o processamento das solicitações, o sistema se comunica com o banco de dados MySQL, responsável pelo armazenamento persistente das informações da aplicação. Em seguida, a resposta é retornada ao front-end e exibida ao usuário.
 
+> **Status da implementação:** a arquitetura descrita acima já está implementada no diretório [`backend/`](../backend/) — uma aplicação Java Spring Boot 3 que expõe uma API REST (`/api/...`), persiste os dados em MySQL (esquema em [`src/db/beautyflow.sql`](../src/db/beautyflow.sql)) e serve a interface web integrada em `backend/src/main/resources/static/index.html`. Instruções de execução em [`backend/README.md`](../backend/README.md).
+
 
 
 ### 4.2. Protótipos de telas
@@ -264,5 +266,6 @@ A arquitetura do sistema BeautyFlow é composta por três camadas principais: fr
 | SGBD           | MySQL           |
 | Front end      | HTML+CSS+JS     |
 | Back end       | Java SpringBoot |
-| Deploy         | Github Pages    |
+| Versionamento  | GitHub          |
+| Execução       | Local (`mvn spring-boot:run`), conforme [`backend/README.md`](../backend/README.md) |
 
