@@ -77,10 +77,10 @@ Atualizado em: 30/04/2025
 
 | Responsável   | Tarefa/Requisito                | Iniciado em | Prazo      | Status | Terminado em |
 | ------------- | ------------------------------- | ----------- | ---------- | ------ | ------------ |
-| Giulia        | Tela de Cadastro de Clientes    | 01/04/2025  | 15/04/2025 | ✔️     | 14/04/2025   |
+| Giulia        | Maria Eduarda    | 01/04/2025  | 15/04/2025 | ✔️     | 14/04/2025   |
 | Gabriel       | Tela de Agendamento             | 01/04/2025  | 20/04/2025 | ✔️     | 18/04/2025   |
 | Alan          | Funcionalidade de Agendamento   | 01/04/2025  | 25/04/2025 | ✔️     | 24/04/2025   |
-| Maria Eduarda | Implementação do Banco de Dados | 01/04/2025  | 25/04/2025 | ✔️     | 23/04/2025   |
+
 
 ### Sprint 4
 
@@ -88,8 +88,7 @@ Atualizado em: 31/05/2025
 
 | Responsável   | Tarefa/Requisito                    | Iniciado em | Prazo      | Status | Terminado em |
 | ------------- | ----------------------------------- | ----------- | ---------- | ------ | ------------ |
-| Giulia        | Ajustes da Interface                | 02/05/2025  | 15/05/2025 | ✔️     | 14/05/2025   |
-| Gabriel       | Integração Front-end e Back-end     | 02/05/2025  | 20/05/2025 | ✔️     | 19/05/2025   |
+| Gabriel        | Ajustes da Interface                | 02/05/2025  | 15/05/2025 | ✔️     | 14/05/2025   |
 | Alan          | Implementação das Regras de Negócio | 02/05/2025  | 20/05/2025 | ✔️     | 18/05/2025   |
 | Maria Eduarda | Otimização do Banco de Dados        | 02/05/2025  | 20/05/2025 | ✔️     | 17/05/2025   |
 
@@ -99,10 +98,13 @@ Atualizado em: 30/06/2025
 
 | Responsável   | Tarefa/Requisito                     | Iniciado em | Prazo      | Status | Terminado em |
 | ------------- | ------------------------------------ | ----------- | ---------- | ------ | ------------ |
-| Alan        | Correção de Bugs                     | 02/06/2025  | 15/06/2025 | ✔️     | 14/06/2025   |
-| Maria Eduarda | Testes Finais                        | 02/06/2025  | 20/06/2025 | ✔️     | 18/06/2025   |
+| Alan        | Implementação do processo 1 e 2                 | 02/06/2025  | 15/06/2025 | ✔️     | 14/06/2025   |
+| Maria Eduarda |Interface das telas do processo 1 e 2                        | 02/06/2025  | 20/06/2025 | ✔️     | 16/06/2025   |
 | Giulia          | Documentação Final                   | 02/06/2025  | 25/06/2025 | ✔️     | 24/06/2025   |
-| Gabriel       | Preparação da Apresentação e Entrega | 02/06/2025  | 25/06/2025 | ✔️     | 23/06/2025   |
+| Gabriel       | Banco de dados do processo 1 e 2 | 02/06/2025  | 25/06/2025 | ✔️     | 23/06/2025   |
+| Alan        | Implementação do processo 3 e 4                 | 02/06/2025  | 15/06/2025 | ✔️     | 14/06/2025   |
+| Gabriel       | Banco de dados do processo 3 e 4 | 02/06/2025  | 25/06/2025 | ✔️     | 23/06/2025   |
+| Maria Eduarda |Interface das telas do processo 3 e 4                        | 02/06/2025  | 20/06/2025 | ✔️     | 18/06/2025   |
 
 ### Sprint 6
 
@@ -112,6 +114,8 @@ Atualizado em: 30/06/2025
 | Giulia        | Relatórios Gerenciais        | 06/06/2025  | 12/06/2025 | ✔️     | 11/06/2025   |
 | Maria Eduarda | Validação dos Indicadores    | 06/06/2025  | 12/06/2025 | ✔️     | 10/06/2025   |
 | Gabriel       | Implementação dos Relatórios | 06/06/2025  | 12/06/2025 | ✔️     | 11/06/2025   |
+| Giulia        | Projeto da Solução        | 06/06/2025  | 12/06/2025 | ✔️     | 11/06/2025   |
+| Gabriel       | Entregada do banco de dados com 30 registros efetuados        | 06/06/2025  | 12/06/2025 | ✔️     | 12/06/2025   |
 
 ### Sprint 7
 
