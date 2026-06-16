@@ -97,157 +97,105 @@ O Esquema Relacional corresponde à representação dos dados em tabelas juntame
 CREATE DATABASE beautyflow;
 USE beautyflow;
 
--- TABELA DE USUÁRIOS / PROFISSIONAIS
+-- TABELA DE USUÁRIOS
 CREATE TABLE usuario (
-    id_usuario INT PRIMARY KEY AUTO_INCREMENT,
+    id_usuario INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
     email VARCHAR(100) NOT NULL UNIQUE,
     senha VARCHAR(255) NOT NULL,
     telefone VARCHAR(20),
-    perfil ENUM('ADMIN', 'PROFISSIONAL', 'ATENDENTE') DEFAULT 'PROFISSIONAL',
+    perfil ENUM('ADMIN','PROFISSIONAL','ATENDENTE') DEFAULT 'PROFISSIONAL',
     data_cadastro TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 -- TABELA DE CLIENTES
 CREATE TABLE cliente (
-    id_cliente INT PRIMARY KEY AUTO_INCREMENT,
+    id_cliente INT AUTO_INCREMENT PRIMARY KEY,
     nome_completo VARCHAR(150) NOT NULL,
     telefone VARCHAR(20) NOT NULL,
-    email VARCHAR(100),
-    cpf VARCHAR(14),
+    email VARCHAR(100) NOT NULL UNIQUE,
+    senha VARCHAR(255) NOT NULL,
     data_nascimento DATE,
     observacoes TEXT,
-    data_cadastro TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
--- TABELA DE CATEGORIAS DE SERVIÇOS
-CREATE TABLE categoria_servico (
-    id_categoria INT PRIMARY KEY AUTO_INCREMENT,
-    nome_categoria VARCHAR(100) NOT NULL,
-    descricao TEXT
+    data_cadastro TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    cpf VARCHAR(14)
 );
 
 -- TABELA DE SERVIÇOS
 CREATE TABLE servico (
-    id_servico INT PRIMARY KEY AUTO_INCREMENT,
+    id_servico INT AUTO_INCREMENT PRIMARY KEY,
     nome_servico VARCHAR(100) NOT NULL,
+    categoria ENUM('MANICURE','PEDICURE','ESTETICA') NOT NULL,
     descricao TEXT,
     valor DECIMAL(10,2) NOT NULL,
-    duracao_minutos INT,
-    id_categoria INT,
-
-    CONSTRAINT fk_servico_categoria
-        FOREIGN KEY (id_categoria)
-        REFERENCES categoria_servico(id_categoria)
+    duracao_minutos INT NOT NULL,
+    ativo BOOLEAN DEFAULT TRUE
 );
 
 -- TABELA DE AGENDAMENTOS
 CREATE TABLE agendamento (
-    id_agendamento INT PRIMARY KEY AUTO_INCREMENT,
+    id_agendamento INT AUTO_INCREMENT PRIMARY KEY,
     id_cliente INT NOT NULL,
     id_servico INT NOT NULL,
     id_profissional INT,
     data_agendamento DATE NOT NULL,
     horario TIME NOT NULL,
-    canal_agendamento ENUM('SISTEMA', 'WHATSAPP', 'TELEFONE', 'PRESENCIAL') DEFAULT 'SISTEMA',
-    status_agendamento ENUM('PENDENTE', 'CONFIRMADO', 'CANCELADO', 'FINALIZADO') DEFAULT 'PENDENTE',
+    canal_agendamento ENUM('SISTEMA','WHATSAPP','TELEFONE','PRESENCIAL') DEFAULT 'SISTEMA',
+    status_agendamento ENUM('PENDENTE','CONFIRMADO','CANCELADO','FINALIZADO') DEFAULT 'PENDENTE',
     observacoes TEXT,
     data_criacao TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-
-    CONSTRAINT fk_agendamento_cliente
-        FOREIGN KEY (id_cliente)
-        REFERENCES cliente(id_cliente),
-
-    CONSTRAINT fk_agendamento_servico
-        FOREIGN KEY (id_servico)
-        REFERENCES servico(id_servico),
-
-    CONSTRAINT fk_agendamento_profissional
-        FOREIGN KEY (id_profissional)
-        REFERENCES usuario(id_usuario)
+    CONSTRAINT fk_agendamento_cliente FOREIGN KEY (id_cliente) REFERENCES cliente(id_cliente),
+    CONSTRAINT fk_agendamento_servico FOREIGN KEY (id_servico) REFERENCES servico(id_servico),
+    CONSTRAINT fk_agendamento_profissional FOREIGN KEY (id_profissional) REFERENCES usuario(id_usuario)
 );
 
 -- TABELA DE ATENDIMENTOS
 CREATE TABLE atendimento (
-    id_atendimento INT PRIMARY KEY AUTO_INCREMENT,
+    id_atendimento INT AUTO_INCREMENT PRIMARY KEY,
     id_cliente INT NOT NULL,
     id_servico INT NOT NULL,
     id_profissional INT NOT NULL,
     id_agendamento INT,
-    valor_servico DECIMAL(10,2) NOT NULL,
     desconto DECIMAL(10,2) DEFAULT 0,
+    valor_original DECIMAL(10,2) NOT NULL,
     valor_final DECIMAL(10,2) NOT NULL,
-    forma_pagamento ENUM('DINHEIRO', 'PIX', 'CARTAO_CREDITO', 'CARTAO_DEBITO') NOT NULL,
+    forma_pagamento ENUM('DINHEIRO','PIX','CARTAO_CREDITO','CARTAO_DEBITO') NOT NULL,
     observacoes TEXT,
     data_atendimento TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-
-    CONSTRAINT fk_atendimento_cliente
-        FOREIGN KEY (id_cliente)
-        REFERENCES cliente(id_cliente),
-
-    CONSTRAINT fk_atendimento_servico
-        FOREIGN KEY (id_servico)
-        REFERENCES servico(id_servico),
-
-    CONSTRAINT fk_atendimento_profissional
-        FOREIGN KEY (id_profissional)
-        REFERENCES usuario(id_usuario),
-
-    CONSTRAINT fk_atendimento_agendamento
-        FOREIGN KEY (id_agendamento)
-        REFERENCES agendamento(id_agendamento)
+    CONSTRAINT fk_atendimento_cliente FOREIGN KEY (id_cliente) REFERENCES cliente(id_cliente),
+    CONSTRAINT fk_atendimento_servico FOREIGN KEY (id_servico) REFERENCES servico(id_servico),
+    CONSTRAINT fk_atendimento_profissional FOREIGN KEY (id_profissional) REFERENCES usuario(id_usuario),
+    CONSTRAINT fk_atendimento_agendamento FOREIGN KEY (id_agendamento) REFERENCES agendamento(id_agendamento)
 );
 
 -- TABELA FINANCEIRA
 CREATE TABLE financeiro (
-    id_lancamento INT PRIMARY KEY AUTO_INCREMENT,
+    id_lancamento INT AUTO_INCREMENT PRIMARY KEY,
     id_atendimento INT,
     descricao VARCHAR(255) NOT NULL,
     categoria VARCHAR(100) NOT NULL,
-    forma_pagamento ENUM('DINHEIRO', 'PIX', 'CARTAO_CREDITO', 'CARTAO_DEBITO') NOT NULL,
+    forma_pagamento ENUM('DINHEIRO','PIX','CARTAO_CREDITO','CARTAO_DEBITO') NOT NULL,
+    tipo_lancamento ENUM('RECEITA','DESPESA') NOT NULL,
     valor DECIMAL(10,2) NOT NULL,
-    data_lancamento TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    tipo_lancamento ENUM('RECEITA', 'DESPESA') DEFAULT 'RECEITA',
+    profissional VARCHAR(100),
     observacoes TEXT,
-
-    CONSTRAINT fk_financeiro_atendimento
-        FOREIGN KEY (id_atendimento)
-        REFERENCES atendimento(id_atendimento)
+    data_lancamento TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_financeiro_atendimento FOREIGN KEY (id_atendimento) REFERENCES atendimento(id_atendimento)
 );
 
--- TABELA DE CONFIRMAÇÕES DE AGENDAMENTO
-CREATE TABLE confirmacao_agendamento (
-    id_confirmacao INT PRIMARY KEY AUTO_INCREMENT,
-    id_agendamento INT NOT NULL,
-    canal_envio ENUM('WHATSAPP', 'EMAIL', 'SMS') DEFAULT 'WHATSAPP',
-    mensagem TEXT,
-    data_envio TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    status_envio ENUM('ENVIADO', 'PENDENTE', 'ERRO') DEFAULT 'ENVIADO',
-
-    CONSTRAINT fk_confirmacao_agendamento
-        FOREIGN KEY (id_agendamento)
-        REFERENCES agendamento(id_agendamento)
-);
 
 ```
 
 ## Explicação do Modelo Físico
 
 O modelo físico do sistema BeautyFlow foi desenvolvido utilizando o SGBD MySQL e contempla todas as entidades necessárias para o funcionamento da aplicação.
-
-A tabela `cliente` armazena os dados cadastrais das clientes do salão. A tabela `usuario` representa as profissionais e usuários do sistema.
-
-Os serviços disponíveis são cadastrados na tabela `servico`, que possui relacionamento com a tabela `categoria_servico`, permitindo organizar os serviços por categorias.
-
-A tabela `agendamento` controla os horários marcados pelas clientes, vinculando cliente, serviço e profissional responsável.
-
-A tabela `atendimento` registra os serviços efetivamente realizados, armazenando informações financeiras, forma de pagamento e observações.
-
-O módulo financeiro é representado pela tabela `financeiro`, responsável pelo controle automatizado das receitas geradas pelos atendimentos.
-
-Por fim, a tabela `confirmacao_agendamento` permite registrar o envio de confirmações automáticas aos clientes.
-
-Todas as tabelas utilizam chaves primárias e estrangeiras para garantir a integridade e o relacionamento adequado entre os dados do sistema.
+A tabela usuario representa as profissionais e demais usuários internos do sistema, com controle de perfil de acesso definido pelo campo perfil, que pode assumir os valores ADMIN, PROFISSIONAL ou ATENDENTE.
+A tabela cliente armazena os dados cadastrais das clientes do salão, incluindo nome completo, telefone, e-mail, senha e data de nascimento, além de um campo de observações para registrar preferências e informações relevantes.
+Os serviços disponíveis são cadastrados na tabela servico, que organiza cada serviço por categoria (MANICURE, PEDICURE ou ESTETICA), valor, duração em minutos e status de ativação.
+A tabela agendamento controla os horários marcados pelas clientes, vinculando cliente, serviço e profissional responsável. Registra também o canal pelo qual o agendamento foi realizado — Sistema, WhatsApp, Telefone ou Presencial — e o status do agendamento: Pendente, Confirmado, Cancelado ou Finalizado.
+A tabela atendimento registra os serviços efetivamente realizados, armazenando valor original, desconto aplicado, valor final, forma de pagamento e observações. Pode estar vinculada a um agendamento prévio ou registrada de forma avulsa.
+O módulo financeiro é representado pela tabela financeiro, responsável pelo controle de receitas e despesas. Cada lançamento possui tipo (RECEITA ou DESPESA), categoria, forma de pagamento e pode ser gerado automaticamente a partir de um atendimento ou inserido manualmente.
+Todas as tabelas utilizam chaves primárias auto-incrementadas e chaves estrangeiras para garantir a integridade referencial e o relacionamento adequado entre os dados do sistema.
 
 
 </code>
