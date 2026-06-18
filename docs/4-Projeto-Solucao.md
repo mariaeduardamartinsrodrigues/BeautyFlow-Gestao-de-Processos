@@ -84,9 +84,6 @@ As referências abaixo irão auxiliá-lo na geração do artefato “Modelo ER�
 
 <img width="653" height="824" alt="image" src="https://github.com/user-attachments/assets/78273ccb-6f5f-440d-bdb4-6112eb90e335" />
 
-<img width="835" height="837" alt="image" src="https://github.com/user-attachments/assets/6df93aa4-187b-4fea-9c48-173fe2e92792" />
-
-
 ---
 
 
@@ -114,12 +111,12 @@ CREATE TABLE cliente (
     id_cliente INT AUTO_INCREMENT PRIMARY KEY,
     nome_completo VARCHAR(150) NOT NULL,
     telefone VARCHAR(20) NOT NULL,
-    email VARCHAR(100) NOT NULL UNIQUE,
-    senha VARCHAR(255) NOT NULL,
+    email VARCHAR(100) UNIQUE,
+    senha VARCHAR(255),
+    cpf VARCHAR(14) UNIQUE,
     data_nascimento DATE,
     observacoes TEXT,
-    data_cadastro TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    cpf VARCHAR(14)
+    data_cadastro TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 -- TABELA DE SERVIÇOS
@@ -130,7 +127,8 @@ CREATE TABLE servico (
     descricao TEXT,
     valor DECIMAL(10,2) NOT NULL,
     duracao_minutos INT NOT NULL,
-    ativo BOOLEAN DEFAULT TRUE
+    ativo BOOLEAN DEFAULT TRUE,
+    UNIQUE (nome_servico, categoria)
 );
 
 -- TABELA DE AGENDAMENTOS
@@ -173,15 +171,16 @@ CREATE TABLE atendimento (
 CREATE TABLE financeiro (
     id_lancamento INT AUTO_INCREMENT PRIMARY KEY,
     id_atendimento INT,
+    id_profissional INT,
     descricao VARCHAR(255) NOT NULL,
     categoria VARCHAR(100) NOT NULL,
     forma_pagamento ENUM('DINHEIRO','PIX','CARTAO_CREDITO','CARTAO_DEBITO') NOT NULL,
     tipo_lancamento ENUM('RECEITA','DESPESA') NOT NULL,
     valor DECIMAL(10,2) NOT NULL,
-    profissional VARCHAR(100),
     observacoes TEXT,
     data_lancamento TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    CONSTRAINT fk_financeiro_atendimento FOREIGN KEY (id_atendimento) REFERENCES atendimento(id_atendimento)
+    CONSTRAINT fk_financeiro_atendimento FOREIGN KEY (id_atendimento) REFERENCES atendimento(id_atendimento),
+    CONSTRAINT fk_financeiro_profissional FOREIGN KEY (id_profissional) REFERENCES usuario(id_usuario)
 );
 
 
