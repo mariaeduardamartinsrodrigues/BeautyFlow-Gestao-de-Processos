@@ -1,8 +1,6 @@
 
 # 6. Interface do Sistema
 
-<img width="1901" height="870" alt="image" src="https://github.com/user-attachments/assets/e68cd0d7-b950-484b-97fe-b1c39d46505d" />
-
 <span style="color:red">Pré-requisitos: <a href="4-Projeto-Solucao.md"> Projeto da Solução</a></span>
 
 _Visão geral da interação do usuário por meio das telas do sistema. Apresente as principais interfaces da plataforma._
@@ -13,6 +11,8 @@ _Visão geral da interação do usuário por meio das telas do sistema. Apresent
 
 ## 6.1. Tela principal do sistema
 
+<img width="1901" height="870" alt="image" src="https://github.com/user-attachments/assets/e68cd0d7-b950-484b-97fe-b1c39d46505d" />
+
 [`Tela principal (Início)`](../src/interface-beautyflow.html)
 
 <img width="1100" alt="Tela principal (Início) do BeautyFlow" src="images/06-tela-principal.png" />
@@ -22,13 +22,6 @@ A tela principal apresenta uma visão geral do dia para a profissional logada, f
 No topo são exibidos quatro indicadores: **faturamento do dia**, **atendimentos realizados**, **quantidade de próximos agendamentos** e **despesas do dia** — calculados a partir dos lançamentos registrados nos processos 3 e 4.
 
 Abaixo, a seção **Próximos agendamentos** lista os agendamentos pendentes ou confirmados (cliente, serviço, data, horário e status), alimentada pelo processo 2.
-
-Na lateral, os **atalhos** permitem acesso direto a:
-
-- Cadastrar nova cliente (processo 1)
-- Novo agendamento (processo 2)
-- Registrar atendimento (processo 3)
-- Ver financeiro (processo 4)
 
 ## 6.2. Telas do processo 1 — Cadastro de Clientes
 
