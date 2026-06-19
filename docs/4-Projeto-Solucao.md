@@ -155,10 +155,6 @@ CREATE TABLE financeiro (
 
 O modelo físico do banco de dados BeautyFlow foi implementado em MySQL e é composto por seis tabelas que representam as entidades principais do sistema de gerenciamento de um salão de beleza. A tabela usuario armazena os profissionais, atendentes e administradores do sistema, contendo informações como nome, e-mail, senha e perfil de acesso, sendo o e-mail definido como único para evitar duplicidade de cadastro. A tabela cliente registra os dados dos clientes do salão, como nome completo, telefone, CPF e data de nascimento, com restrições de unicidade aplicadas ao e-mail e ao CPF. A tabela servico contém o catálogo de serviços oferecidos, classificados por categoria entre Manicure, Pedicure e Estética, com controle de valor, duração e disponibilidade do serviço. A tabela agendamento registra as solicitações de agendamento feitas pelos clientes, referenciando o cliente, o serviço e o profissional responsável por meio de chaves estrangeiras, além de controlar o canal de origem e o status do agendamento. A tabela atendimento representa o serviço efetivamente realizado, armazenando os valores original e final cobrados, o desconto aplicado e a forma de pagamento utilizada, podendo estar vinculada a um agendamento previamente cadastrado. Por fim, a tabela financeiro centraliza os lançamentos financeiros do estabelecimento, registrando tanto receitas quanto despesas, e referencia o atendimento que originou o lançamento e o profissional envolvido, garantindo rastreabilidade completa das movimentações do salão.
 
-</code>
-
-Este script deverá ser incluído em um arquivo .sql na pasta src\bd.
-
 
 ### 4.4. Tecnologias
 
