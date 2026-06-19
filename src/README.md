@@ -1,8 +1,5 @@
 # Código-fonte do projeto
 
-
-# BeautyFlow
-
 ## Pre-requisitos
 
 Antes de rodar o projeto, voce precisa ter instalado:
