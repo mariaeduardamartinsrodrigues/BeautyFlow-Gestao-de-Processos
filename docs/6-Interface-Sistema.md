@@ -11,11 +11,10 @@ _Visão geral da interação do usuário por meio das telas do sistema. Apresent
 
 ## 6.1. Tela principal do sistema
 
-<img width="1901" height="870" alt="image" src="https://github.com/user-attachments/assets/e68cd0d7-b950-484b-97fe-b1c39d46505d" />
 
 [`Tela principal (Início)`](../src/interface-beautyflow.html)
 
-<img width="1100" alt="Tela principal (Início) do BeautyFlow" src="images/06-tela-principal.png" />
+<img width="1901" height="870" alt="image" src="https://github.com/user-attachments/assets/e68cd0d7-b950-484b-97fe-b1c39d46505d" />
 
 A tela principal apresenta uma visão geral do dia para a profissional logada, funcionando como ponto de partida para os demais processos.
 
