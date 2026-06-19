@@ -41,8 +41,6 @@ Visão geral da interação do usuário pelas telas do sistema e protótipo inte
 Apresente as principais interfaces da plataforma. Discuta como ela foi elaborada de forma a atender os requisitos funcionais, não funcionais e histórias de usuário abordados nas <a href="2-Especificação.md"> Especificação do Projeto</a>.
 A partir das atividades de usuário identificadas na seção anterior, elabore o protótipo de tela de cada uma delas.
 
-<img width="400" height="500" alt="image" src="https://github.com/user-attachments/assets/3ffbdb9f-dee0-48a0-b58a-1cbfb3f39391" />
-<img width="400" height="677" alt="image" src="https://github.com/user-attachments/assets/25469cc7-6b35-43ca-a425-820f2e408bc9" />
 <img width="400" height="528" alt="image" src="https://github.com/user-attachments/assets/a0f97d25-97ad-4290-bf30-f83423d77983" />
 <img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/5efe4e9c-c0e7-4d27-a12d-7cd54f9fd5f3" />
 <img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/a6254c62-9af9-4333-b7ea-79474d329e11" />
