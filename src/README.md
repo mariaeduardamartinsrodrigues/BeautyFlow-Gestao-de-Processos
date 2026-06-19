@@ -3,10 +3,6 @@
 
 # BeautyFlow
 
-Sistema de gerenciamento para saloes de beleza, desenvolvido com HTML, CSS, JavaScript e PHP, utilizando MySQL como banco de dados e XAMPP como servidor local.
-
----
-
 ## Pre-requisitos
 
 Antes de rodar o projeto, voce precisa ter instalado:
