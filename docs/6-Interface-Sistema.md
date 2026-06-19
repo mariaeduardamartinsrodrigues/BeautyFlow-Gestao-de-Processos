@@ -91,7 +91,7 @@ A tela de Registro de Atendimento foi implementada como um assistente (wizard) d
 
 [`Wizard de Registro de Atendimento`](../src/interface-beautyflow.html)
 
-<img width="1100" alt="Etapa 1 - Selecionar cliente no Registro de Atendimento" src="images/06-processo3-atendimento-cliente.png" />
+<img width="1863" height="860" alt="image" src="https://github.com/user-attachments/assets/bc365215-ab3f-4d4a-af0f-806376298e87" />
 
 ### Etapa 1 — Selecionar cliente
 
