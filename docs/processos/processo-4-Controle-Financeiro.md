@@ -29,13 +29,14 @@ Dessa forma, o processo proposto garante maior confiabilidade dos dados, automat
 ---
 
 ## 1. Acessar módulo financeiro
+👤 Tarefa do Usuário
 
 **Descrição:**  
 A profissional acessa o módulo financeiro do sistema BeautyFlow para visualizar e gerenciar os lançamentos do dia.
 
 ### Campos
 
-| Campo            | Tipo   | Obrigatório | Descrição                           |
+| Visualizar            | Tipo   | Obrigatório | Descrição                           |
 |------------------|--------|------------|-------------------------------------|
 | E-mail/Login     | Texto  | Sim        | Identificação da profissional       |
 | Senha            | Senha  | Sim        | Credencial de acesso                |
@@ -49,13 +50,14 @@ A profissional acessa o módulo financeiro do sistema BeautyFlow para visualizar
 ---
 
 ## 2. Visualizar lançamentos automáticos do dia
+⚙️ Tarefa de Sistema
 
 **Descrição:**  
 O sistema exibe automaticamente os lançamentos financeiros gerados a partir dos atendimentos registrados.
 
 ### Campos
 
-| Campo                | Tipo   | Obrigatório | Descrição                                  |
+| Visualizar                | Tipo   | Obrigatório | Descrição                                  |
 |----------------------|--------|------------|----------------------------------------------|
 | Data                 | Data   | Sim        | Data dos lançamentos                         |
 | Lista de lançamentos | Lista  | Sim        | Atendimentos registrados no dia              |
@@ -74,13 +76,14 @@ O sistema exibe automaticamente os lançamentos financeiros gerados a partir dos
 ---
 
 ## 3. Adicionar ou ajustar lançamento manual
+👤 Tarefa do Usuário
 
 **Descrição:**  
 Caso necessário, a profissional pode inserir ou corrigir lançamentos manualmente.
 
 ### Campos
 
-| Campo              | Tipo            | Obrigatório | Descrição                         |
+| Visualizar              | Tipo            | Obrigatório | Descrição                         |
 |--------------------|-----------------|------------|-----------------------------------|
 | Descrição          | Texto           | Sim        | Descrição do lançamento           |
 | Categoria          | Lista suspensa  | Sim        | Tipo de serviço ou receita        |
@@ -99,13 +102,14 @@ Caso necessário, a profissional pode inserir ou corrigir lançamentos manualmen
 ---
 
 ## 4. Classificar por categoria e forma de pagamento
+⚙️ Tarefa de Sistema
 
 **Descrição:**  
 O sistema organiza automaticamente os lançamentos por categoria de serviço e forma de pagamento.
 
 ### Campos
 
-| Campo                    | Tipo            | Obrigatório | Descrição                         |
+| Visualizar                    | Tipo            | Obrigatório | Descrição                         |
 |--------------------------|-----------------|------------|-----------------------------------|
 | Categoria do serviço     | Lista suspensa  | Sim        | Ex: cabelo, unha, estética        |
 | Forma de pagamento       | Lista suspensa  | Sim        | Ex: pix, cartão, dinheiro         |
@@ -122,13 +126,14 @@ O sistema organiza automaticamente os lançamentos por categoria de serviço e f
 ---
 
 ## 5. Confirmar e salvar lançamentos
+👤 Tarefa do Usuário
 
 **Descrição:**  
 Após a validação dos dados, os lançamentos são confirmados e armazenados no sistema.
 
 ### Campos gerados
 
-| Campo                  | Descrição                     |
+| Visualizar                  | Descrição                     |
 |------------------------|------------------------------|
 | Data do lançamento     | Data registrada              |
 | Valor final            | Valor consolidado            |
@@ -145,15 +150,17 @@ Após a validação dos dados, os lançamentos são confirmados e armazenados no
 ---
 
 ## 6. Gerar relatórios financeiros
+⚙️ Tarefa de Sistema
 
 **Descrição:**  
 O sistema gera relatórios automáticos com base nos dados financeiros registrados.
 
 ### Campos
 
-| Campo                 | Tipo  | Obrigatório | Descrição                        |
+| Visualizar                 | Tipo  | Obrigatório | Descrição                        |
 |-----------------------|-------|------------|----------------------------------|
-| Período               | Data  | Sim        | Intervalo do relatório           |
+|Data inicial              | Data  | Sim        | Início do período do relatório           |
+|Data final              | Data  | Sim        | Fim do período do relatório           |
 | Faturamento bruto     | Moeda | Sim        | Total de receitas                |
 | Descontos             | Moeda | Não        | Total de descontos               |
 | Total líquido         | Moeda | Sim        | Receita final                    |
@@ -168,13 +175,14 @@ O sistema gera relatórios automáticos com base nos dados financeiros registrad
 ---
 
 ## 7. Analisar desempenho financeiro
+⚙️ Tarefa de Sistema
 
 **Descrição:**  
 O sistema apresenta indicadores financeiros para análise estratégica.
 
 ### Campos
 
-| Campo                    | Tipo   | Descrição                          |
+| Visualizar                    | Tipo   | Descrição                          |
 |--------------------------|--------|-----------------------------------|
 | Total de atendimentos    | Número | Quantidade no período             |
 | Ticket médio             | Moeda  | Média de valor por atendimento    |
