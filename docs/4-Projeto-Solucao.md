@@ -23,7 +23,7 @@ Visão geral da interação do usuário pelas telas do sistema com as funcionali
 
 O diagrama de classes ilustra graficamente como será a estrutura do software, e como cada uma das classes da sua estrutura estarão interligadas. Essas classes servem de modelo para materializar os objetos que executarão na memória.
 
-<img width="810" height="726" alt="image" src="https://github.com/user-attachments/assets/c7a8f9b5-49f3-4db8-9fbb-b99b0b3fe331" />
+
 
 
 <img width="1144" height="733" alt="image" src="https://github.com/user-attachments/assets/c3e06f3c-9867-48f1-b059-c82069a42b67" />
