@@ -42,9 +42,6 @@ O Modelo ER representa através de um diagrama como as entidades (coisas, objeto
 <img width="1126" height="705" alt="image" src="https://github.com/user-attachments/assets/afb166f2-12c5-4077-9569-1d89de8fe360" />
 
 
-<img width="1536" height="1024" alt="2478c06f-e324-4fe4-bafe-d1a023470c50" src="https://github.com/user-attachments/assets/36cbde68-c8f5-4dfb-90e2-45125493c817" />
-
-
 #### 4.3.2 Esquema Relacional
 
 <img width="653" height="824" alt="image" src="https://github.com/user-attachments/assets/78273ccb-6f5f-440d-bdb4-6112eb90e335" />
@@ -155,19 +152,6 @@ CREATE TABLE financeiro (
 
 O modelo físico do banco de dados BeautyFlow foi implementado em MySQL e é composto por seis tabelas que representam as entidades principais do sistema de gerenciamento de um salão de beleza. A tabela usuario armazena os profissionais, atendentes e administradores do sistema, contendo informações como nome, e-mail, senha e perfil de acesso, sendo o e-mail definido como único para evitar duplicidade de cadastro. A tabela cliente registra os dados dos clientes do salão, como nome completo, telefone, CPF e data de nascimento, com restrições de unicidade aplicadas ao e-mail e ao CPF. A tabela servico contém o catálogo de serviços oferecidos, classificados por categoria entre Manicure, Pedicure e Estética, com controle de valor, duração e disponibilidade do serviço. A tabela agendamento registra as solicitações de agendamento feitas pelos clientes, referenciando o cliente, o serviço e o profissional responsável por meio de chaves estrangeiras, além de controlar o canal de origem e o status do agendamento. A tabela atendimento representa o serviço efetivamente realizado, armazenando os valores original e final cobrados, o desconto aplicado e a forma de pagamento utilizada, podendo estar vinculada a um agendamento previamente cadastrado. Por fim, a tabela financeiro centraliza os lançamentos financeiros do estabelecimento, registrando tanto receitas quanto despesas, e referencia o atendimento que originou o lançamento e o profissional envolvido, garantindo rastreabilidade completa das movimentações do salão.
 
-
-### 4.4. Tecnologias
-
-A arquitetura do sistema BeautyFlow é composta por três camadas principais: front-end, back-end e banco de dados. O usuário acessa o sistema através da interface web desenvolvida em HTML, CSS e JavaScript. As requisições realizadas pelo usuário são processadas pelo back-end desenvolvido em Java Spring Boot, responsável pelas regras de negócio e integração com o banco de dados MySQL. Após o processamento das informações, os dados retornam ao usuário através da interface do sistema, permitindo o gerenciamento eficiente dos serviços oferecidos pelo salão de beleza.
-
-
-| **Dimensão**   | **Tecnologia**  |
-| ---            | ---             |
-| SGBD           | MySQL           |
-| Front end      | HTML+CSS+JS     |
-| Back end       | Java SpringBoot |
-| Versionamento  | GitHub          |
-| Execução       | Local (`mvn spring-boot:run`), conforme [`backend/README.md`](../backend/README.md) |
 
 ### 4.4. Tecnologias
 A arquitetura do sistema BeautyFlow é composta por três camadas principais: front-end, servidor local e banco de dados. O usuário acessa o sistema através da interface web desenvolvida em HTML, CSS e JavaScript, utilizando o Visual Studio Code como ambiente de desenvolvimento. As requisições realizadas pelo usuário são processadas pelo servidor local configurado com XAMPP, utilizando Apache e PHP para execução das regras de negócio e integração com o banco de dados MySQL. Após o processamento das informações, os dados retornam ao usuário através da interface do sistema, permitindo o gerenciamento eficiente dos serviços oferecidos pelo salão de beleza.
