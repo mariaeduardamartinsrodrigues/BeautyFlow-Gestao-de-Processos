@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BeautyFlow — Protótipo do Sistema</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <h1>BeautyFlow</h1>
+    <span class="tag">v1.0 · sprint 5</span>
+  </div>
+  <nav class="tabs" id="main-nav" role="tablist" aria-label="Navegação principal" style="display:none;">
+    <button class="tab-btn active" data-screen="inicio" role="tab" aria-selected="true">Início</button>
+    <button class="tab-btn" data-screen="cadastro" role="tab" aria-selected="false">Cadastro</button>
+    <button class="tab-btn" data-screen="agenda" role="tab" aria-selected="false">Agenda</button>
+    <button class="tab-btn" data-screen="atendimento" role="tab" aria-selected="false">Atendimento</button>
+    <button class="tab-btn" data-screen="financeiro" role="tab" aria-selected="false">Financeiro</button>
+  </nav>
+  <div class="user-chip" id="user-chip" style="display:none;">
+    <div class="avatar" id="user-avatar">?</div>
+    <span id="user-info">Usuário</span>
+  </div>
+</header>
+
+<main>
+
+  <!-- ======================= TELA PRINCIPAL ======================= -->
+      <section class="screen" id="screen-inicio" style="display:none;">
+    <p class="eyebrow">Tela principal</p>
+    <h2>Visão geral do salão</h2>
+    <p class="lead">Resumo do dia e acesso rápido aos processos do sistema. Os indicadores são atualizados automaticamente conforme os registros de atendimento e financeiro.</p>
+
+    <div class="kpi-grid">
+      <div class="kpi receita">
+        <div class="label">Faturamento do dia</div>
+        <div class="value" id="home-kpi-faturamento">R$ 0,00</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Atendimentos hoje</div>
+        <div class="value" id="home-kpi-atendimentos">0</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Próximos agendamentos</div>
+        <div class="value" id="home-kpi-agendamentos">0</div>
+      </div>
+      <div class="kpi despesa">
+        <div class="label">Despesas do dia</div>
+        <div class="value" id="home-kpi-despesas">R$ 0,00</div>
+      </div>
+    </div>
+
+    <div class="home-grid">
+      <div>
+        <h3 class="section-title" style="margin-top:0;">Próximos agendamentos</h3>
+        <table class="ledger">
+          <thead>
+            <tr><th>Cliente</th><th>Serviço</th><th>Data</th><th>Horário</th><th>Status</th></tr>
+          </thead>
+          <tbody id="home-agenda-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= PROCESSO 1 — CADASTRO DE CLIENTES ======================= -->
+  <section class="screen" id="screen-cadastro">
+    <p class="eyebrow">Processo 1</p>
+    <h2>Cadastro de clientes</h2>
+    <p class="lead">Ponto de entrada do sistema. O cadastro digital substitui as anotações manuais e serve de base para os demais processos.</p>
+
+    <div class="steps" id="cad-step-pills">
+      <div class="step-pill current" data-step="1"><span class="num">1</span> Acessar sistema</div>
+      <div class="step-pill" data-step="2"><span class="num">2</span> Formulário de cadastro</div>
+      <div class="step-pill" data-step="3"><span class="num">3</span> Confirmação</div>
+    </div>
+
+    <div class="card">
+
+      <!-- Atividade 1: Acessar o sistema -->
+      <div class="step-panel active" data-step="1">
+        <h3>Acessar o sistema</h3>
+        <p class="hint">Clientes já cadastradas entram com e-mail e senha. Novas clientes podem iniciar o cadastro.</p>
+        <div class="grid-2" style="margin-top:14px;">
+          <div class="field">
+            <label for="cad-email">E-mail</label>
+            <input type="email" id="cad-email" placeholder="nome@email.com" />
+          </div>
+          <div class="field">
+            <label for="cad-senha">Senha</label>
+            <input type="password" id="cad-senha" placeholder="mínimo 6 caracteres" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Atividade 2: Formulário de cadastro -->
+      <div class="step-panel" data-step="2">
+        <h3>Preencher formulário de cadastro</h3>
+        <div class="grid-2" style="margin-top:14px;">
+          <div class="field">
+            <label for="cad-nome">Nome completo</label>
+            <input type="text" id="cad-nome" placeholder="Nome da cliente" />
+          </div>
+          <div class="field">
+            <label for="cad-tel">Telefone</label>
+            <input type="tel" id="cad-tel" placeholder="(31) 90000-0000" />
+          </div>
+          <div class="field">
+            <label for="cad-email2">E-mail</label>
+            <input type="email" id="cad-email2" placeholder="nome@email.com" />
+          </div>
+          <div class="field">
+            <label for="cad-nasc">Data de nascimento</label>
+            <input type="date" id="cad-nasc" />
+          </div>
+          <div class="field" style="grid-column:1 / -1;">
+            <label for="cad-obs">Observações (opcional)</label>
+            <textarea id="cad-obs" placeholder="Preferências, alergias, etc."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Atividade 3: Confirmação -->
+      <div class="step-panel" data-step="3">
+        <div class="success-box">
+          <div class="check">✓</div>
+          <h3>Cadastro realizado com sucesso!</h3>
+          <p id="cad-confirma-nome">Cliente cadastrada.</p>
+          <div class="actions">
+            <button class="btn primary" type="button" id="cad-btn-agendar" data-go="agenda">Agendar serviço</button>
+            <button class="btn" type="button" id="cad-btn-inicio" data-go="inicio">Voltar ao início</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions" id="cad-nav-actions">
+        <button class="btn ghost" id="cad-btn-voltar" type="button">Voltar</button>
+        <div style="display:flex; gap:10px;">
+          <button class="btn" id="cad-btn-cancelar" type="button">Cancelar</button>
+          <button class="btn primary" id="cad-btn-avancar" type="button">Cadastre-se</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================= PROCESSO 2 — AGENDAMENTO ======================= -->
+  <section class="screen" id="screen-agenda">
+    <p class="eyebrow">Processo 2</p>
+    <h2>Agendamento de atendimento</h2>
+    <p class="lead">Permite agendar um serviço de forma digital, verificando automaticamente a disponibilidade de horários e enviando confirmação à cliente.</p>
+
+    <!-- LISTA DE AGENDAMENTOS PENDENTES — visível só para profissional -->
+    <div id="agenda-gestao" style="display:none;">
+      <div class="agenda-gestao-header">
+        <h3 class="section-title" style="margin:0;">Agendamentos recebidos</h3>
+        <div class="agenda-filtro-data">
+          <div class="fin-filtro-group">
+            <label class="fin-filtro-label" for="ag-filtro-data">Data</label>
+            <input type="date" id="ag-filtro-data" class="fin-input" />
+          </div>
+          <button class="btn ghost" id="ag-filtro-data-limpar" type="button">Limpar</button>
+        </div>
+        <div class="agenda-filtro-tabs">
+          <button class="agenda-tab-btn active" data-filtro="PENDENTE">Pendentes</button>
+          <button class="agenda-tab-btn" data-filtro="CONFIRMADO">Confirmados</button>
+          <button class="agenda-tab-btn" data-filtro="TODOS">Todos</button>
+        </div>
+      </div>
+
+      <div id="agenda-lista-cards"></div>
+
+      <div class="agenda-gestao-divider" id="ag-novo-agendamento-divisor">
+        <span>Novo agendamento</span>
+      </div>
+    </div>
+
+    <!-- Fluxo "Novo agendamento" (pills + card) — oculto especificamente na conta da Fernanda (ver isFernanda() em script.js) -->
+    <div id="ag-novo-agendamento-bloco">
+
+    <div class="steps" id="ag-step-pills">
+      <div class="step-pill current" data-step="1"><span class="num">1</span> Dados do agendamento</div>
+      <div class="step-pill" data-step="2"><span class="num">2</span> Canal</div>
+      <div class="step-pill" data-step="3"><span class="num">3</span> Horários disponíveis</div>
+      <div class="step-pill" data-step="4"><span class="num">4</span> Confirmação</div>
+    </div>
+
+    <div class="card">
+
+      <!-- Atividade 3: Informar dados do agendamento -->
+      <div class="step-panel active" data-step="1">
+        <h3>Informar dados do agendamento</h3>
+        <div class="grid-3" style="margin-top:14px;">
+          <div class="field">
+            <label for="ag-cliente">Cliente</label>
+            <select id="ag-cliente"></select>
+          </div>
+          <div class="field">
+            <label for="ag-servico">Serviço desejado</label>
+            <select id="ag-servico"></select>
+          </div>
+          <div class="field">
+            <label for="ag-profissional">Profissional (opcional)</label>
+            <select id="ag-profissional">
+              <option value="">Sem preferência</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="ag-data">Data desejada</label>
+          <input type="date" id="ag-data" />
+        </div>
+      </div>
+
+      <!-- Atividade 4: Selecionar canal de agendamento -->
+      <div class="step-panel" data-step="2">
+        <h3>Selecionar canal de agendamento</h3>
+        <p class="hint">Define como o agendamento está sendo realizado. Por padrão, o sistema assume "Sistema".</p>
+        <div class="field" style="margin-top:14px;">
+          <label for="ag-canal">Canal</label>
+          <select id="ag-canal">
+            <option value="SISTEMA">Sistema</option>
+            <option value="WHATSAPP">WhatsApp</option>
+            <option value="TELEFONE">Telefone</option>
+            <option value="PRESENCIAL">Presencial</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Atividade 5/6/7/8: Exibir horários, selecionar, verificar disponibilidade -->
+      <div class="step-panel" data-step="3">
+        <h3>Horários disponíveis</h3>
+        <p class="hint">Horários marcados com risco já estão ocupados. Ao selecionar um horário ocupado, o sistema informa a indisponibilidade e sugere alternativas.</p>
+        <div class="time-grid" id="ag-time-grid"></div>
+        <div class="indispo-box" id="ag-indispo" style="display:none;">
+          Horário indisponível. Selecione outro horário entre as opções livres acima.
+        </div>
+      </div>
+
+      <!-- Atividade 9/10/11: Registrar agendamento, atualizar agenda, enviar confirmação -->
+      <div class="step-panel" data-step="4">
+        <h3>Confirmar agendamento</h3>
+        <table class="summary-table" style="margin-top:14px;">
+          <tr><td>Cliente</td><td id="ag-conf-cliente">—</td></tr>
+          <tr><td>Serviço</td><td id="ag-conf-servico">—</td></tr>
+          <tr><td>Profissional</td><td id="ag-conf-profissional">—</td></tr>
+          <tr><td>Data</td><td id="ag-conf-data">—</td></tr>
+          <tr><td>Horário</td><td id="ag-conf-horario">—</td></tr>
+          <tr><td>Canal</td><td id="ag-conf-canal">—</td></tr>
+        </table>
+        <p class="hint" style="margin-top:10px;">Ao confirmar, a agenda é atualizada e uma mensagem de confirmação é enviada automaticamente à cliente.</p>
+      </div>
+
+      <div class="actions">
+        <button class="btn ghost" id="ag-btn-voltar" type="button">Voltar</button>
+        <div style="display:flex; gap:10px;">
+          <button class="btn" id="ag-btn-cancelar" type="button">Cancelar</button>
+          <button class="btn primary" id="ag-btn-avancar" type="button">Continuar</button>
+        </div>
+      </div>
+
+    </div>
+    </div>
+  </section>
+
+  <!-- ======================= PROCESSO 3 — REGISTRO DE ATENDIMENTO ======================= -->
+  <section class="screen" id="screen-atendimento">
+    <p class="eyebrow">Processo 3</p>
+    <h2>Registro de atendimento</h2>
+    <p class="lead">Vincule o serviço realizado à cliente atendida. O valor é preenchido automaticamente e o lançamento financeiro é gerado ao confirmar.</p>
+
+    <div class="steps" id="step-pills">
+      <div class="step-pill current" data-step="1"><span class="num">1</span> Cliente</div>
+      <div class="step-pill" data-step="2"><span class="num">2</span> Serviço</div>
+      <div class="step-pill" data-step="3"><span class="num">3</span> Pagamento</div>
+      <div class="step-pill" data-step="4"><span class="num">4</span> Observações</div>
+      <div class="step-pill" data-step="5"><span class="num">5</span> Confirmação</div>
+    </div>
+
+    <div class="card">
+
+      <!-- STEP 1: cliente -->
+      <div class="step-panel active" data-step="1">
+        <h3>Selecionar cliente</h3>
+        <p class="hint">Pesquise por nome, telefone ou CPF. Se a cliente ainda não estiver cadastrada, use "Nova cliente".</p>
+        <div class="field" style="margin-top:14px;">
+          <label for="busca-cliente">Buscar cliente</label>
+          <input type="text" id="busca-cliente" placeholder="Ex.: Ana, (31) 99111..." />
+        </div>
+        <div class="client-list" id="client-list"></div>
+
+        <details style="margin-top:16px;">
+          <summary style="cursor:pointer; font-size:13px; color:var(--berry-dark); font-weight:500;">+ Nova cliente</summary>
+          <div class="grid-2" style="margin-top:14px;">
+            <div class="field">
+              <label for="nc-nome">Nome completo</label>
+              <input type="text" id="nc-nome" placeholder="Nome da cliente" />
+            </div>
+            <div class="field">
+              <label for="nc-tel">Telefone</label>
+              <input type="tel" id="nc-tel" placeholder="(31) 90000-0000" />
+            </div>
+            <div class="field">
+              <label for="nc-cpf">CPF (opcional)</label>
+              <input type="text" id="nc-cpf" placeholder="000.000.000-00" />
+            </div>
+            <div class="field">
+              <label for="nc-nasc">Data de nascimento (opcional)</label>
+              <input type="date" id="nc-nasc" />
+            </div>
+            <div class="field" style="grid-column:1 / -1;">
+              <label for="nc-obs">Observações da cliente</label>
+              <textarea id="nc-obs" placeholder="Preferências, alergias, etc."></textarea>
+            </div>
+          </div>
+          <button class="btn primary" type="button" id="btn-salvar-cliente">Salvar cliente</button>
+        </details>
+      </div>
+
+      <!-- STEP 2: serviço -->
+      <div class="step-panel" data-step="2">
+        <h3>Selecionar serviço realizado</h3>
+        <p class="hint">O valor do serviço é associado automaticamente. A categoria indica o módulo do financeiro afetado.</p>
+        <div class="service-grid" id="service-grid" style="margin-top:14px;"></div>
+        <div class="field" style="margin-top:18px;">
+          <label for="profissional">Profissional responsável</label>
+          <select id="profissional">
+            <option value="">Selecione</option>
+          </select>
+        </div>
+        <div class="field" style="margin-top:18px;">
+          <label for="atd-data">Data do atendimento</label>
+          <input type="date" id="atd-data" />
+        </div>
+      </div>
+
+      <!-- STEP 3: pagamento -->
+      <div class="step-panel" data-step="3">
+        <h3>Pagamento e desconto</h3>
+        <div class="grid-2" style="margin-top:14px;">
+          <div class="field">
+            <label for="forma-pagamento">Forma de pagamento</label>
+            <select id="forma-pagamento">
+              <option value="DINHEIRO">Dinheiro</option>
+              <option value="PIX">Pix</option>
+              <option value="CARTAO_DEBITO">Cartão de débito</option>
+              <option value="CARTAO_CREDITO">Cartão de crédito</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="desconto">Desconto (R$)</label>
+            <input type="number" id="desconto" min="0" step="0.5" value="0" />
+          </div>
+        </div>
+        <div class="card" style="background:var(--cream); border-style:dashed;">
+          <table class="summary-table">
+            <tr><td>Valor do serviço</td><td id="resumo-valor-servico">R$ 0,00</td></tr>
+            <tr><td>Desconto aplicado</td><td id="resumo-desconto">- R$ 0,00</td></tr>
+            <tr><td>Valor final</td><td id="resumo-valor-final">R$ 0,00</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- STEP 4: observações -->
+      <div class="step-panel" data-step="4">
+        <h3>Observações do atendimento</h3>
+        <p class="hint">Opcional. Detalhes específicos do serviço prestado nesta visita.</p>
+        <div class="field" style="margin-top:14px;">
+          <label for="obs-atendimento">Observações</label>
+          <textarea id="obs-atendimento" placeholder="Ex.: decoração personalizada, pedido especial..."></textarea>
+        </div>
+      </div>
+
+      <!-- STEP 5: confirmação -->
+      <div class="step-panel" data-step="5">
+        <h3>Confirmar registro</h3>
+        <p class="hint">Revise as informações antes de salvar. Ao confirmar, o histórico da cliente e o financeiro são atualizados automaticamente.</p>
+        <table class="summary-table" style="margin-top:14px;">
+          <tr><td>Data do atendimento</td><td id="conf-data">—</td></tr>
+          <tr><td>Cliente</td><td id="conf-cliente">—</td></tr>
+          <tr><td>Serviço</td><td id="conf-servico">—</td></tr>
+          <tr><td>Profissional</td><td id="conf-profissional">—</td></tr>
+          <tr><td>Forma de pagamento</td><td id="conf-pagamento">—</td></tr>
+          <tr><td>Observações</td><td id="conf-obs">—</td></tr>
+          <tr><td>Valor final</td><td id="conf-valor">R$ 0,00</td></tr>
+        </table>
+      </div>
+
+      <div class="actions">
+        <button class="btn ghost" id="btn-voltar" type="button">Voltar</button>
+        <div style="display:flex; gap:10px;">
+          <button class="btn" id="btn-cancelar" type="button">Cancelar</button>
+          <button class="btn primary" id="btn-avancar" type="button">Avançar</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================= PROCESSO 4 — CONTROLE FINANCEIRO ======================= -->
+  <section class="screen" id="screen-financeiro">
+    <p class="eyebrow">Processo 4</p>
+    <h2>Controle financeiro</h2>
+    <p class="lead">Lançamentos gerados automaticamente pelos atendimentos, ajustes manuais e indicadores de desempenho do salão.</p>
+
+    <!-- FILTRO DE PERÍODO -->
+    <div class="fin-filtro-bar">
+      <div class="fin-filtro-group">
+        <label class="fin-filtro-label" for="fin-modo-periodo">Visualizar por</label>
+        <select id="fin-modo-periodo" class="fin-select">
+          <option value="mes">Mês</option>
+          <option value="dia">Dia</option>
+          <option value="todos">Todos os registros</option>
+        </select>
+      </div>
+      <div class="fin-filtro-group" id="fin-grupo-mes">
+        <label class="fin-filtro-label" for="fin-mes">Mês</label>
+        <input type="month" id="fin-mes" class="fin-input" />
+      </div>
+      <div class="fin-filtro-group" id="fin-grupo-dia" style="display:none;">
+        <label class="fin-filtro-label" for="fin-dia">Data</label>
+        <input type="date" id="fin-dia" class="fin-input" />
+      </div>
+      <button class="btn primary" id="fin-btn-filtrar" type="button">Filtrar</button>
+    </div>
+
+    <!-- KPIs -->
+    <div class="kpi-grid">
+      <div class="kpi receita">
+        <div class="label">Faturamento bruto</div>
+        <div class="value" id="kpi-faturamento">R$ 0,00</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Total de atendimentos</div>
+        <div class="value" id="kpi-atendimentos">0</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Ticket médio</div>
+        <div class="value" id="kpi-ticket">R$ 0,00</div>
+      </div>
+      <div class="kpi despesa">
+        <div class="label">Despesas</div>
+        <div class="value" id="kpi-despesas">R$ 0,00</div>
+      </div>
+    </div>
+
+    <!-- LANÇAMENTOS -->
+    <h3 class="section-title">Lançamentos do período</h3>
+    <table class="ledger">
+      <thead>
+        <tr>
+          <th>Data</th>
+          <th>Descrição</th>
+          <th>Categoria</th>
+          <th>Pagamento</th>
+          <th>Tipo</th>
+          <th style="text-align:right;">Valor</th>
+        </tr>
+      </thead>
+      <tbody id="ledger-body"></tbody>
+    </table>
+
+    <!-- ADICIONAR LANÇAMENTO MANUAL -->
+    <h3 class="section-title">Adicionar lançamento manual</h3>
+    <div class="manual-form manual-form-new">
+      <div class="field">
+        <label for="man-data">Data</label>
+        <input type="date" id="man-data" />
+      </div>
+      <div class="field">
+        <label for="man-desc">Descrição</label>
+        <input type="text" id="man-desc" placeholder="Ex.: Compra de produtos" />
+      </div>
+      <div class="field">
+        <label for="man-cat">Categoria</label>
+        <select id="man-cat">
+          <option>Suprimentos</option>
+          <option>Manutenção</option>
+          <option>Marketing</option>
+          <option>Outros</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="man-tipo">Tipo</label>
+        <select id="man-tipo">
+          <option value="DESPESA">Despesa</option>
+          <option value="RECEITA">Receita</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="man-pagamento">Pagamento</label>
+        <select id="man-pagamento">
+          <option value="DINHEIRO">Dinheiro</option>
+          <option value="PIX">Pix</option>
+          <option value="CARTAO_DEBITO">Cartão débito</option>
+          <option value="CARTAO_CREDITO">Cartão crédito</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="man-valor">Valor (R$)</label>
+        <input type="number" id="man-valor" min="0" step="0.5" placeholder="0,00" />
+      </div>
+      <button class="btn primary" id="btn-add-lancamento" type="button">Salvar</button>
+    </div>
+
+    <!-- ANÁLISES — só aparecem no perfil PROFISSIONAL -->
+    <div id="fin-analises-profissional" style="display:none;">
+
+      <!-- LINHA 1: Desempenho por profissional + Indicadores de pagamento -->
+      <div class="two-col" style="margin-top:34px;">
+        <div class="fin-card-analise">
+          <h3 class="section-title" style="margin-top:0;">Desempenho por profissional</h3>
+          <p class="fin-analise-hint">Receita gerada por cada profissional no período</p>
+          <div class="bars" id="bars-profissional"></div>
+        </div>
+        <div class="fin-card-analise">
+          <h3 class="section-title" style="margin-top:0;">Indicadores de pagamento</h3>
+          <p class="fin-analise-hint">Distribuição por forma de pagamento</p>
+          <div class="bars" id="bars-pagamento"></div>
+        </div>
+      </div>
+
+      <!-- LINHA 2: Serviços mais lucrativos + Evolução do faturamento -->
+      <div class="two-col" style="margin-top:28px;">
+        <div class="fin-card-analise" id="fin-card-servicos">
+          <h3 class="section-title" style="margin-top:0;">Serviços mais lucrativos</h3>
+          <p class="fin-analise-hint">Receita e participação por tipo de serviço</p>
+          <div class="bars" id="bars-servicos"></div>
+        </div>
+        <!-- "Evolução do faturamento" — oculto especificamente na conta da Fernanda (ver isFernanda() em script.js) -->
+        <div class="fin-card-analise" id="fin-card-evolucao">
+          <h3 class="section-title" style="margin-top:0;">Evolução do faturamento</h3>
+          <p class="fin-analise-hint" id="fin-evolucao-hint">Receita acumulada por período</p>
+          <div id="chart-evolucao" class="evolucao-chart"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Gráfico de categoria — mantido para outros perfis mas oculto quando mostrar analises -->
+    <div id="fin-analises-basicas">
+      <div class="two-col" style="margin-top:34px;">
+        <div>
+          <h3 class="section-title" style="margin-top:0;">Faturamento por categoria</h3>
+          <div class="bars" id="bars-categoria"></div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ======================= LOGIN ======================= -->
+  <section class="screen active" id="login-screen" style="display:block;">
+
+    <p class="eyebrow">LOGIN</p>
+    <h2>Acesse o BeautyFlow</h2>
+
+    <!-- Abas: Login / Cadastro cliente -->
+    <div id="login-tabs" style="display:flex; gap:0; max-width:400px; margin-bottom:20px; border-radius:10px; overflow:hidden; border:1px solid #ddd;">
+      <button id="tab-login" style="flex:1; padding:12px; border:none; cursor:pointer; font-weight:600; background:#7D2E46; color:#fff;">Entrar</button>
+      <button id="tab-cadastro-cliente" style="flex:1; padding:12px; border:none; cursor:pointer; font-weight:500; background:#f5f0f4; color:#555;">Criar conta</button>
+    </div>
+
+    <!-- Painel: Login -->
+    <div id="painel-login" style="max-width:400px; display:flex; flex-direction:column; gap:14px;">
+      <p class="hint" style="margin:0 0 4px;">Entre com seu e-mail e senha. Funciona tanto para clientes quanto para a equipe do salão.</p>
+      <form id="formLogin" style="display:flex; flex-direction:column; gap:14px;">
+        <input type="email" name="email" placeholder="Digite seu e-mail" required style="padding:14px; border-radius:10px; border:1px solid #ccc;">
+        <input type="password" name="senha" placeholder="Digite sua senha" required style="padding:14px; border-radius:10px; border:1px solid #ccc;">
+        <button type="submit" style="padding:14px; border:none; border-radius:10px; cursor:pointer; background:var(--berry,#7c3d6e); color:#fff; font-weight:600;">Entrar</button>
+      </form>
+    </div>
+
+    <!-- Painel: Cadastro de cliente (nova conta) -->
+    <div id="painel-cadastro-cliente" style="display:none; max-width:400px;">
+      <p class="hint" style="margin:0 0 14px;">Preencha seus dados para criar uma conta de cliente.</p>
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <input type="text" id="reg-nome" placeholder="Nome completo" style="padding:14px; border-radius:10px; border:1px solid #ccc;">
+        <input type="tel" id="reg-tel" placeholder="Telefone (31) 90000-0000" style="padding:14px; border-radius:10px; border:1px solid #ccc;">
+        <input type="email" id="reg-email" placeholder="E-mail" style="padding:14px; border-radius:10px; border:1px solid #ccc;">
+        <input type="password" id="reg-senha" placeholder="Senha (mínimo 6 caracteres)" style="padding:14px; border-radius:10px; border:1px solid #ccc;">
+        <input type="date" id="reg-nasc" placeholder="Data de nascimento" style="padding:14px; border-radius:10px; border:1px solid #ccc;">
+        <textarea id="reg-obs" placeholder="Observações: preferências, alergias, etc. (opcional)" style="padding:14px; border-radius:10px; border:1px solid #ccc; resize:vertical; min-height:80px;"></textarea>
+        <button type="button" id="btn-registrar-cliente" style="padding:14px; border:none; border-radius:10px; cursor:pointer; background:var(--berry,#7c3d6e); color:#fff; font-weight:600;">Criar minha conta</button>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js?v=4"></script>
+</body>
+</html>
