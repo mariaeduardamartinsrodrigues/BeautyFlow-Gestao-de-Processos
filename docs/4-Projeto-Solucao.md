@@ -9,34 +9,7 @@ A arquitetura da solução do sistema BeautyFlow foi projetada seguindo o modelo
 **Exemplo do diagrama de arquitetura:**:
 <img width="759" height="629" alt="image" src="https://github.com/user-attachments/assets/abe3f281-22b7-473e-9ca0-83fedd5a8d3b" />
 
-
-
-A arquitetura da solução do sistema BeautyFlow foi projetada seguindo o modelo de aplicação web em camadas, separando as responsabilidades entre interface do usuário, regras de negócio e armazenamento de dados.
-
-O sistema contará com um front-end desenvolvido utilizando HTML, CSS e JavaScript, responsável pela interação entre o usuário e a plataforma, permitindo acesso às funcionalidades de cadastro, login, agendamento e gerenciamento dos serviços.
-
-O back-end será desenvolvido utilizando Java com o framework Spring Boot, responsável pelo processamento das regras de negócio, autenticação dos usuários, integração com o banco de dados e gerenciamento das informações do sistema.
-
-Para o armazenamento dos dados será utilizado o SGBD MySQL, responsável por armazenar informações como usuários, agendamentos, serviços, profissionais e pagamentos.
-
-O versionamento do projeto será realizado através do GitHub, permitindo o gerenciamento colaborativo do desenvolvimento da aplicação. A solução poderá ser disponibilizada futuramente em ambiente web através de serviços de deploy e hospedagem.
-
-A comunicação entre as camadas ocorrerá através de requisições HTTP, nas quais o front-end enviará solicitações ao back-end, que processará as informações e realizará operações no banco de dados antes de retornar uma resposta ao usuário.
-
- **Exemplo do diagrama de Arquitetura**:
- 
- <img width="1564" height="1006" alt="image" src="https://github.com/user-attachments/assets/3bf5a1b1-8c29-47fa-ab44-4fcdce37b27b" />
-
- 
-O diagrama apresentado demonstra a estrutura da solução proposta para o sistema BeautyFlow. O usuário acessa a aplicação através da interface web desenvolvida em HTML, CSS e JavaScript. As ações realizadas pelo usuário são enviadas ao back-end por meio de requisições HTTP.
-
-O back-end, desenvolvido em Java Spring Boot, é responsável por validar os dados, executar as regras de negócio e realizar operações de cadastro, consulta, edição e exclusão das informações do sistema.
-
-Após o processamento das solicitações, o sistema se comunica com o banco de dados MySQL, responsável pelo armazenamento persistente das informações da aplicação. Em seguida, a resposta é retornada ao front-end e exibida ao usuário.
-
-> **Status da implementação:** a arquitetura descrita acima já está implementada no diretório [`backend/`](../backend/) — uma aplicação Java Spring Boot 3 que expõe uma API REST (`/api/...`), persiste os dados em MySQL (esquema em [`src/db/beautyflow.sql`](../src/db/beautyflow.sql)) e serve a interface web integrada em `backend/src/main/resources/static/index.html`. Instruções de execução em [`backend/README.md`](../backend/README.md).
-
-
+O diagrama apresentado demonstra a estrutura da solução desenvolvida para o sistema BeautyFlow. O usuário acessa a aplicação através da interface web construída em HTML, CSS e JavaScript, desenvolvida no Visual Studio Code. As ações realizadas pelo usuário são enviadas ao servidor local por meio de requisições HTTP. O servidor, configurado através do XAMPP com Apache e PHP, é responsável por validar os dados, executar as regras de negócio e realizar operações de cadastro, consulta, edição e exclusão das informações do sistema. Após o processamento das solicitações, o sistema se comunica com o banco de dados MySQL, gerenciado por meio do MySQL Workbench, responsável pelo armazenamento persistente das informações da aplicação. Em seguida, a resposta é retornada ao front-end e exibida ao usuário.
 
 ### 4.2. Protótipos de telas
 
