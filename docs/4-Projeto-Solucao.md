@@ -25,14 +25,7 @@ A partir das atividades de usuário identificadas na seção anterior, elabore o
 
 O diagrama de classes ilustra graficamente como será a estrutura do software, e como cada uma das classes da sua estrutura estarão interligadas. Essas classes servem de modelo para materializar os objetos que executarão na memória.
 
-As referências abaixo irão auxiliá-lo na geração do artefato “Diagrama de Classes”.
-
-> - [Diagramas de Classes - Documentação da IBM](https://www.ibm.com/docs/pt-br/rational-soft-arch/9.6.1?topic=diagrams-class)
-> - [O que é um diagrama de classe UML? | Lucidchart](https://www.lucidchart.com/pages/pt/o-que-e-diagrama-de-classe-uml)
-
 <img width="1144" height="733" alt="image" src="https://github.com/user-attachments/assets/c3e06f3c-9867-48f1-b059-c82069a42b67" />
-
-
 
 ## Modelo ER
 
@@ -51,10 +44,6 @@ O Modelo ER representa através de um diagrama como as entidades (coisas, objeto
 
 <img width="1536" height="1024" alt="2478c06f-e324-4fe4-bafe-d1a023470c50" src="https://github.com/user-attachments/assets/36cbde68-c8f5-4dfb-90e2-45125493c817" />
 
-
-As referências abaixo irão auxiliá-lo na geração do artefato “Modelo ER”.
-
-> - [Como fazer um diagrama entidade relacionamento | Lucidchart](https://www.lucidchart.com/pages/pt/como-fazer-um-diagrama-entidade-relacionamento)
 
 #### 4.3.2 Esquema Relacional
 
@@ -171,7 +160,6 @@ O modelo físico do banco de dados BeautyFlow foi implementado em MySQL e é com
 Este script deverá ser incluído em um arquivo .sql na pasta src\bd.
 
 
-
 ### 4.4. Tecnologias
 
 A arquitetura do sistema BeautyFlow é composta por três camadas principais: front-end, back-end e banco de dados. O usuário acessa o sistema através da interface web desenvolvida em HTML, CSS e JavaScript. As requisições realizadas pelo usuário são processadas pelo back-end desenvolvido em Java Spring Boot, responsável pelas regras de negócio e integração com o banco de dados MySQL. Após o processamento das informações, os dados retornam ao usuário através da interface do sistema, permitindo o gerenciamento eficiente dos serviços oferecidos pelo salão de beleza.
@@ -184,4 +172,3 @@ A arquitetura do sistema BeautyFlow é composta por três camadas principais: fr
 | Back end       | Java SpringBoot |
 | Versionamento  | GitHub          |
 | Execução       | Local (`mvn spring-boot:run`), conforme [`backend/README.md`](../backend/README.md) |
-
