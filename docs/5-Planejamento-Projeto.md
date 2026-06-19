@@ -77,7 +77,7 @@ Atualizado em: 30/04/2025
 
 | Responsável   | Tarefa/Requisito                | Iniciado em | Prazo      | Status | Terminado em |
 | ------------- | ------------------------------- | ----------- | ---------- | ------ | ------------ |
-| Giulia        | Maria Eduarda    | 01/04/2025  | 15/04/2025 | ✔️     | 14/04/2025   |
+| Giulia        | Tela de Cadastro de Clientes    | 01/04/2025  | 15/04/2025 | ✔️     | 14/04/2025   |
 | Gabriel       | Tela de Agendamento             | 01/04/2025  | 20/04/2025 | ✔️     | 18/04/2025   |
 | Alan          | Funcionalidade de Agendamento   | 01/04/2025  | 25/04/2025 | ✔️     | 24/04/2025   |
 
