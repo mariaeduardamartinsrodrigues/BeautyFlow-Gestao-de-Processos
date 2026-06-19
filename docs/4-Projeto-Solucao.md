@@ -39,6 +39,8 @@ _Apresente o modelo de dados por meio de um modelo relacional que contemple todo
 #### 4.3.1 Modelo ER
 
 O Modelo ER representa através de um diagrama como as entidades (coisas, objetos) se relacionam entre si na aplicação interativa.]
+<img width="1126" height="705" alt="image" src="https://github.com/user-attachments/assets/afb166f2-12c5-4077-9569-1d89de8fe360" />
+
 
 <img width="1536" height="1024" alt="2478c06f-e324-4fe4-bafe-d1a023470c50" src="https://github.com/user-attachments/assets/36cbde68-c8f5-4dfb-90e2-45125493c817" />
 
@@ -166,3 +168,16 @@ A arquitetura do sistema BeautyFlow é composta por três camadas principais: fr
 | Back end       | Java SpringBoot |
 | Versionamento  | GitHub          |
 | Execução       | Local (`mvn spring-boot:run`), conforme [`backend/README.md`](../backend/README.md) |
+
+### 4.4. Tecnologias
+A arquitetura do sistema BeautyFlow é composta por três camadas principais: front-end, servidor local e banco de dados. O usuário acessa o sistema através da interface web desenvolvida em HTML, CSS e JavaScript, utilizando o Visual Studio Code como ambiente de desenvolvimento. As requisições realizadas pelo usuário são processadas pelo servidor local configurado com XAMPP, utilizando Apache e PHP para execução das regras de negócio e integração com o banco de dados MySQL. Após o processamento das informações, os dados retornam ao usuário através da interface do sistema, permitindo o gerenciamento eficiente dos serviços oferecidos pelo salão de beleza.
+
+| *Dimensão*   | *Tecnologia*  |
+| ---            | ---             |
+| SGBD           | MySQL           |
+| Gerenciamento do BD     | MySQL Workbench   |
+| Front-end      | HTML + CSS + JavaScript |
+| Servidor local      | XAMPP (Apache + PHP) |
+| Versionamento  | GitHub          |
+| Ambiente de desenvolvimento  | Visual Studio Code          |
+| Execução       | Local via XAMPP — requer instalação do XAMPP e importação do banco de dados MySQL |
