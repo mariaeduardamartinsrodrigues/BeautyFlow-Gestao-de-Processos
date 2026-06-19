@@ -26,6 +26,7 @@ Dessa forma, o processo proposto elimina a descentralização das informações,
 ---
 
 ## 1. Acessar sistema BeautyFlow
+👤 Tarefa do Usuário
 
 **Descrição:**  
 A profissional acessa o sistema BeautyFlow para iniciar o registro do atendimento realizado.
@@ -48,6 +49,7 @@ A profissional acessa o sistema BeautyFlow para iniciar o registro do atendiment
 ---
 
 ## 2. Selecionar cliente
+👤 Tarefa do Usuário
 
 **Descrição:**  
 A profissional busca e seleciona a cliente atendida. Caso a cliente não esteja cadastrada, poderá realizar o cadastro.
@@ -70,6 +72,7 @@ A profissional busca e seleciona a cliente atendida. Caso a cliente não esteja 
 ---
 
 ## 3. Realizar cadastro da cliente
+👤 Tarefa do Usuário
 
 **Descrição:**  
 Caso a cliente ainda não exista no sistema, a profissional realiza o cadastro antes de continuar.
@@ -95,6 +98,7 @@ Caso a cliente ainda não exista no sistema, a profissional realiza o cadastro a
 ---
 
 ## 4. Selecionar serviço realizado
+👤 Tarefa do Usuário
 
 **Descrição:**  
 A profissional escolhe o serviço prestado a partir da lista cadastrada no BeautyFlow.
@@ -117,6 +121,7 @@ A profissional escolhe o serviço prestado a partir da lista cadastrada no Beaut
 ---
 
 ## 5. Associar valor automaticamente ao serviço
+⚙️ Tarefa de Sistema
 
 **Descrição:**  
 Após a seleção do serviço, o sistema busca automaticamente o valor cadastrado e associa ao atendimento.
@@ -140,6 +145,7 @@ Após a seleção do serviço, o sistema busca automaticamente o valor cadastrad
 ---
 
 ## 6. Adicionar observações
+👤 Tarefa do Usuário
 
 **Descrição:**  
 A profissional pode registrar informações adicionais sobre o atendimento.
@@ -160,6 +166,7 @@ A profissional pode registrar informações adicionais sobre o atendimento.
 ---
 
 ## 7. Confirmar registro do atendimento
+👤 Tarefa do Usuário
 
 **Descrição:**  
 A profissional confere os dados preenchidos e confirma o registro.
@@ -185,6 +192,7 @@ A profissional confere os dados preenchidos e confirma o registro.
 ---
 
 ## 8. Armazenar no histórico da cliente
+⚙️ Tarefa de Sistema
 
 **Descrição:**  
 O sistema salva automaticamente o atendimento no histórico da cliente.
@@ -208,6 +216,7 @@ O sistema salva automaticamente o atendimento no histórico da cliente.
 ---
 
 ## 9. Atualizar módulo financeiro
+⚙️ Tarefa de Sistema
 
 **Descrição:**  
 O sistema atualiza automaticamente o financeiro do salão.
