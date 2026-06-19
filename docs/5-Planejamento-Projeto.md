@@ -111,9 +111,9 @@ Atualizado em: 05/06/2026
 | Alan        | Implementação do processo 1 e 2                 | 02/06/2025  | 15/06/2025 | ✔️     | 14/06/2025   |
 | Maria Eduarda |Interface das telas do processo 1 e 2                        | 02/06/2025  | 20/06/2025 | ✔️     | 16/06/2025   |
 | Giulia          | Documentação Final                   | 02/06/2025  | 25/06/2025 | ✔️     | 24/06/2025   |
-| Gabriel       | Banco de dados do processo 1 e 2 | 02/06/2025  | 25/06/2025 | ✔️     | 23/06/2025   |
+| Gabriel Santos  | Banco de dados do processo 1 e 2 | 02/06/2025  | 25/06/2025 | ✔️     | 23/06/2025   |
 | Alan        | Implementação do processo 3 e 4                 | 02/06/2025  | 15/06/2025 | ✔️     | 14/06/2025   |
-| Gabriel       | Banco de dados do processo 3 e 4 | 02/06/2025  | 25/06/2025 | ✔️     | 23/06/2025   |
+| Gabriel Vitor    | Banco de dados do processo 3 e 4 | 02/06/2025  | 25/06/2025 | ✔️     | 23/06/2025   |
 | Maria Eduarda |Interface das telas do processo 3 e 4                        | 02/06/2025  | 20/06/2025 | ✔️     | 18/06/2025   |
 
 ### Sprint 6
