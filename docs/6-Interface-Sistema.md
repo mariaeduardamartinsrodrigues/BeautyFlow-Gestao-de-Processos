@@ -1,6 +1,8 @@
 
 # 6. Interface do Sistema
 
+<img width="1901" height="870" alt="image" src="https://github.com/user-attachments/assets/e68cd0d7-b950-484b-97fe-b1c39d46505d" />
+
 <span style="color:red">Pré-requisitos: <a href="4-Projeto-Solucao.md"> Projeto da Solução</a></span>
 
 _Visão geral da interação do usuário por meio das telas do sistema. Apresente as principais interfaces da plataforma._
