@@ -4,6 +4,9 @@
 
 ## 4.1. Arquitetura da solução
 
+A arquitetura da solução do sistema BeautyFlow foi projetada seguindo o modelo de aplicação web em camadas, separando as responsabilidades entre interface do usuário, regras de negócio e armazenamento de dados. O sistema conta com um front-end desenvolvido utilizando HTML, CSS e JavaScript, responsável pela interação entre o usuário e a plataforma, permitindo acesso às funcionalidades de cadastro, login, agendamento e gerenciamento dos serviços. O desenvolvimento foi realizado utilizando o Visual Studio Code como ambiente de desenvolvimento. Para o processamento das requisições e execução das regras de negócio, a aplicação utiliza PHP em conjunto com o servidor local XAMPP, que integra o Apache e o MySQL em um único ambiente, viabilizando a comunicação entre o front-end e o banco de dados durante o desenvolvimento. Para o armazenamento dos dados é utilizado o SGBD MySQL, gerenciado por meio do MySQL Workbench, responsável por armazenar informações como usuários, agendamentos, serviços, profissionais e pagamentos. A comunicação entre as camadas ocorre por meio de requisições HTTP, nas quais o front-end envia solicitações ao servidor Apache configurado no XAMPP, que processa as informações via PHP e realiza as operações necessárias no banco de dados MySQL, retornando a resposta ao usuário.
+
+
 
 A arquitetura da solução do sistema BeautyFlow foi projetada seguindo o modelo de aplicação web em camadas, separando as responsabilidades entre interface do usuário, regras de negócio e armazenamento de dados.
 
