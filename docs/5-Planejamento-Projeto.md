@@ -17,23 +17,23 @@
 ### Sprint 3
 
 * Scrum Master: Alan
-* Desenvolvedor Front-end: Giulia
+* Desenvolvedor Front-end: Maria Eduarda
 * Desenvolvedor Back-end: Gabriel
-* Documentação: Maria Eduarda
+* Documentação: Giulia
 
 ### Sprint 4
 
-* Scrum Master: Maria Eduarda
+* Scrum Master: Giulia
 * Banco de Dados: Gabriel
 * Testes: Alan
-* Desenvolvedor Front-end: Giulia
+* Desenvolvedor Front-end: Maria Eduarda
 
 ### Sprint 5
 
 * Scrum Master: Gabriel
-* Correção de Bugs: Giulia
+* Correção de Bugs: Alan
 * Testes Finais: Maria Eduarda
-* Documentação Final: Alan
+* Documentação Final: Giulia
 
 ###  Sprint 6
 * Scrum Master: Alan
