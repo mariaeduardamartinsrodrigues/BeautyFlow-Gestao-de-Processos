@@ -99,7 +99,7 @@ Permite buscar uma cliente já cadastrada por nome, telefone ou CPF, exibindo a 
 
 ### Etapa 2 — Selecionar serviço realizado
 
-<img width="1100" alt="Etapa 2 - Selecionar serviço no Registro de Atendimento" src="images/06-processo3-atendimento-servico.png" />
+<img width="1868" height="802" alt="image" src="https://github.com/user-attachments/assets/a6899b2b-217e-49dd-befa-b2b7c79091f1" />
 
 Apresenta os serviços cadastrados em formato de cartões, organizados por categoria (Manicure, Pedicure e Estética), cada uma identificada por um indicador de cor. Ao selecionar um serviço, o sistema associa automaticamente o valor cadastrado, eliminando a digitação manual prevista na Atividade 5. Nesta etapa também é selecionada a profissional responsável pelo atendimento.
 
