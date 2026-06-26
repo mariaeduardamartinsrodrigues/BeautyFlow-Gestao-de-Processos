@@ -17,8 +17,8 @@
 
 ## Slides
 
-(https://docs.google.com/presentation/d/1xXt52o2Yip0Te2yYYud5_KWuRu0u90YmImV84ujOzoE/edit?slide=id.p3#slide=id.p3)
-
+[(https://docs.google.com/presentation/d/1xXt52o2Yip0Te2yYYud5_KWuRu0u90YmImV84ujOzoE/edit?slide=id.p3#slide=id.p3)
+](https://docs.google.com/presentation/d/1xXt52o2Yip0Te2yYYud5_KWuRu0u90YmImV84ujOzoE/edit?usp=sharing)
 ## Vídeo
 
 Link do vídeo da apresentação: https://youtu.be/asZvwkQDgak
