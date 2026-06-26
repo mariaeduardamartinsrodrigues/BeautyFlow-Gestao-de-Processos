@@ -4,7 +4,7 @@
 
 ## Personas
 
-### Persona 1 — **Carla, a Proprietária, Gestora do Salão**
+### Persona 1 — **Fernanda, a Proprietária, Gestora do Salão**
 - **Idade:** 38 anos
 - **Profissão:** Manicure, pedicure, proprietária e gestora do salão.
 - **Objetivos:** Organizar melhor os atendimentos, registrar clientes e controlar o financeiro do salão.
@@ -12,7 +12,7 @@
 - **Comportamento:** Realiza atendimentos no salão e precisa consultar a agenda com frequência. Prefere soluções simples e rápidas.
 - **Tecnologias:** Utiliza principalmente smartphone e, eventualmente, computador.
 
-### Persona 2 — **Juliana, a Colaboradora do Salão**
+### Persona 2 — **Juliana, a Gerente do Salão**
 - **Idade:** 27 anos
 - **Profissão:** Manicure, pedicure, colaboradora do salão.
 - **Objetivos:** Organizar seus horários e registrar os serviços realizados de forma prática.
@@ -20,7 +20,7 @@
 - **Comportamento:** Agenda atendimentos principalmente por WhatsApp e redes sociais. Como é responsável por todas as atividades do salão, precisa organizar horários, registrar serviços e controlar o financeiro do salão.
 - **Tecnologias:** Utiliza smartphone durante o trabalho.
 
-### Persona 3 — **Ana, a Cliente do Salão**
+### Persona 3 — **Solange, a Cliente do Salão**
 - **Idade:** 32 anos
 - **Profissão:** Assistente administrativa
 - **Objetivos:** Agendar serviços com facilidade e rapidez, além de ter um atendimento organizado.
@@ -34,12 +34,12 @@
 
 |EU COMO... `PERSONA`| QUERO/PRECISO ... `FUNCIONALIDADE` |PARA ... `MOTIVO/VALOR`|
 |--------------------|------------------------------------|------------------------|
-|Carla, proprietária do salão| Cadastrar e gerenciar clientes | Manter um histórico organizado de atendimentos |
-|Carla, gestora do salão| Visualizar relatórios financeiros | Acompanhar o desempenho do negócio |
-|Juliana, colaboradora| Visualizar seus agendamentos | Organizar seus horários de trabalho |
-|Juliana, colaboradora| Registrar serviços realizados | Manter controle dos atendimentos feitos |
-|Ana, cliente do salão| Agendar atendimentos | Garantir praticidade e rapidez no atendimento |
-|Ana, cliente do salão| Receber confirmação de agendamento | Evitar esquecimentos ou erros de horário |
+|Fernanda, proprietária do salão| Cadastrar e gerenciar clientes | Manter um histórico organizado de atendimentos |
+|Fernanda, proprietária do salão| Visualizar relatórios financeiros | Acompanhar o desempenho do negócio |
+|Juliana, gerente| Visualizar seus agendamentos | Organizar seus horários de trabalho |
+|Juliana, gerente| Registrar serviços realizados | Manter controle dos atendimentos feitos |
+|Solange, cliente do salão| Agendar atendimentos | Garantir praticidade e rapidez no atendimento |
+|Solange, cliente do salão| Receber confirmação de agendamento | Evitar esquecimentos ou erros de horário |
 
 ---
 
