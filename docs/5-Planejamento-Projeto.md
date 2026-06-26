@@ -134,9 +134,9 @@ Atualizado em: 18/06/2026
 | Responsável   | Tarefa/Requisito                            | Iniciado em | Prazo      | Status | Terminado em |
 | ------------- | ------------------------------------------- | ----------- | ---------- | ------ | ------------ |
 | Giulia        | Documentação Final no GitHub Classroom      | 13/06/2025  | 26/06/2025 | ✔️     | 25/06/2025   |
-| Maria Eduarda | Revisão Geral da Documentação               | 13/06/2025  | 26/06/2025 | ❌     | 24/06/2025   |
-| Gabriel Vitor      | Apresentação Final                          | 13/06/2025  | 26/06/2025 | ❌     | 25/06/2025   |
-| Alan   | Repositório do Github                          | 13/06/2025  | 26/06/2025 | ❌     | 25/06/2025   |
+| Maria Eduarda | Revisão Geral da Documentação               | 13/06/2025  | 26/06/2025 | ✔️     | 24/06/2025   |
+| Gabriel Vitor      | Apresentação Final                          | 13/06/2025  | 26/06/2025 | ✔️     | 25/06/2025   |
+| Alan   | Repositório do Github                          | 13/06/2025  | 26/06/2025 | ✔️      | 25/06/2025   |
 
 
 Legenda:
