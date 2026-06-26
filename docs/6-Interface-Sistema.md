@@ -7,8 +7,6 @@ _Visão geral da interação do usuário por meio das telas do sistema. Apresent
 
 > O protótipo navegável referente a este documento está disponível em [`src/interface-beautyflow.html`](../src/interface-beautyflow.html). Ele implementa a tela principal e as telas dos processos 1, 2, 3 e 4, integradas ao modelo de dados apresentado no item 4.3 e à carga de dados em [`src/db/beautyflow.sql`](../src/db/beautyflow.sql). A navegação entre telas é feita pelas abas no topo: **Início**, **Cadastro**, **Agenda**, **Atendimento** e **Financeiro**.
 
-> **Aplicação real:** as mesmas telas descritas abaixo foram implementadas como uma aplicação completa (frontend + API Java Spring Boot + MySQL) em [`backend/`](../backend/), substituindo os dados fixos do protótipo por persistência real no banco de dados. Veja [`backend/README.md`](../backend/README.md) para executar.
-
 ## 6.1. Tela principal do sistema
 
 
@@ -28,7 +26,9 @@ A tela de Cadastro de Clientes foi implementada como um fluxo de 3 etapas, segui
 
 [`Fluxo de Cadastro de Clientes`](../src/interface-beautyflow.html)
 
-<img width="1100" alt="Tela de acesso ao sistema - Cadastro de Clientes" src="images/06-processo1-cadastro.png" />
+<img width="916" height="489" alt="image" src="https://github.com/user-attachments/assets/95e6ee57-694a-4218-a7bd-8ced7ee888fd" />
+<img width="958" height="742" alt="image" src="https://github.com/user-attachments/assets/fbef3dd3-f98f-4444-8e33-8f7d1f53b2aa" />
+
 
 ### Atividade 1 — Acessar o sistema
 
@@ -57,7 +57,7 @@ A tela de Agendamento foi implementada como um fluxo de 4 etapas, seguindo o det
 
 [`Fluxo de Agendamento de Atendimento`](../src/interface-beautyflow.html)
 
-<img width="1100" alt="Tela de dados do agendamento" src="images/06-processo2-agendamento-dados.png" />
+<img width="1888" height="645" alt="image" src="https://github.com/user-attachments/assets/e8112350-8ddf-4430-ba36-aa3e89dae156" />
 
 ### Etapa 1 — Informar dados do agendamento (Atividade 3)
 
@@ -73,7 +73,7 @@ Define como o agendamento está sendo realizado: **Sistema** (valor padrão), **
 
 ### Etapa 3 — Exibir horários disponíveis (Atividades 5, 6, 7 e 8)
 
-<img width="1100" alt="Tela de horários disponíveis para agendamento" src="images/06-processo2-agendamento-horarios.png" />
+<img width="1908" height="632" alt="image" src="https://github.com/user-attachments/assets/1c0c452e-5fbb-470e-bfef-f1869fc63eba" />
 
 A tela apresenta uma grade com os horários do dia. Horários já ocupados são exibidos com texto tachado e não podem ser selecionados — ao tentar selecioná-los, o sistema exibe a mensagem de **indisponibilidade** (Atividade 8) e orienta a escolha de outro horário entre os disponíveis (Atividade 7 — verificação de disponibilidade). Ao escolher um horário livre, ele é destacado e o fluxo avança.
 
@@ -126,7 +126,9 @@ A tela de Controle Financeiro foi implementada como um painel (dashboard), confo
 
 [`Painel de Controle Financeiro`](../src/interface-beautyflow.html)
 
-<img width="1100" alt="Painel de Controle Financeiro" src="images/06-processo4-financeiro.png" />
+<img width="1870" height="892" alt="image" src="https://github.com/user-attachments/assets/f4a46c5e-020d-4096-bc13-cf7e1e403b87" />
+<img width="1879" height="855" alt="image" src="https://github.com/user-attachments/assets/371f5ba4-00d9-4a94-8a43-9b95ab14eede" />
+
 
 ### Indicadores (KPIs)
 
