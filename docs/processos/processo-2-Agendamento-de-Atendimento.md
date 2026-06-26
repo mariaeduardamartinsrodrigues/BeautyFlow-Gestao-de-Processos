@@ -171,6 +171,8 @@ Atividade 4: Selecionar canal de agendament
 |---------------|----------------------|----------|
 | Finalizar     | Cliente (fim do processo)     | default  |
 
-<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/e9344f9c-968c-4430-8f89-ef3fe79e6f43" />
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/b8e7ceb2-03e1-4f9c-a7ba-cf0c02a3d9f1" />
+
+
 
 
