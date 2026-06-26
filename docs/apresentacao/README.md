@@ -21,4 +21,4 @@ Coloque aqui os slides da apresentação
 
 ## Vídeo
 
-No caso de apresentação gravada, insira aqui o link do vídeo de apresentação.
+Link do vídeo da apresentação: https://youtu.be/asZvwkQDgak
