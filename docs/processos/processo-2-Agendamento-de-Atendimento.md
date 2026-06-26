@@ -24,9 +24,9 @@ Por fim, o sistema atualiza automaticamente a agenda e envia uma confirmação d
 - Melhoria na experiência do cliente com maior agilidade no atendimento
 - Apoio à organização da agenda dos profissionais
 - Base de dados estruturada para futuras análises e tomada de decisão
+<img width="1672" height="940" alt="image" src="https://github.com/user-attachments/assets/244ac6e9-b1bf-4e6d-bcb0-a7bee60e7d07" />
 
 
-<img width="1693" height="929" alt="image" src="https://github.com/user-attachments/assets/dc2abd05-ed53-4518-adb1-544f2759c366" />
 
 
 
