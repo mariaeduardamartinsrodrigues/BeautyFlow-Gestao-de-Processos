@@ -17,7 +17,7 @@
 
 ## Slides
 
-Coloque aqui os slides da apresentação
+(https://docs.google.com/presentation/d/1xXt52o2Yip0Te2yYYud5_KWuRu0u90YmImV84ujOzoE/edit?slide=id.p3#slide=id.p3)
 
 ## Vídeo
 
